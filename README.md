@@ -1,58 +1,57 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bumalo — Alur Proses Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Bumalo adalah website ecommerce sepatu. Pelanggan dapat mencari dan membeli produk, sedangkan admin mengelola katalog, pesanan, voucher, dan pesan pelanggan.
 
-## About Laravel
+## Alur pelanggan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1. **Jelajahi katalog** — Pengunjung membuka halaman Beranda atau Produk, lalu mencari produk dan menyaring katalog berdasarkan kategori maupun brand.
+2. **Lihat detail produk** — Pilih kartu produk untuk melihat informasi, foto, harga, pilihan ukuran, dan stok setiap ukuran.
+3. **Atur keranjang** — Tambahkan produk dengan ukuran dan jumlah yang tersedia. Isi keranjang dapat diperbarui atau dihapus; voucher dapat diterapkan bila tersedia.
+4. **Masuk atau daftar** — Checkout memerlukan akun pelanggan. Pengunjung dapat masuk atau membuat akun sebelum melanjutkan.
+5. **Checkout** — Pelanggan mengisi nama, nomor telepon, alamat, catatan, metode pengiriman, dan metode pembayaran. Sistem memeriksa ulang harga dan stok sebelum membuat pesanan.
+6. **Pantau pesanan** — Pesanan memiliki nomor dan status. Pelanggan dapat melihat riwayat serta detail pesanan, mengunggah bukti pembayaran untuk transfer manual, atau membatalkan pesanan sesuai status yang diizinkan.
+7. **Fitur akun lainnya** — Pelanggan yang masuk dapat mengelola profil dan password, menyimpan produk ke wishlist, serta menulis ulasan.
+8. **Hubungi toko** — Pengunjung dapat mengirim pesan melalui halaman Kontak dan berlangganan newsletter.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Alur admin
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Admin masuk melalui halaman **`/admin/login`**.
+2. Dashboard admin menyediakan akses ke pengelolaan produk, pesanan, voucher, dan pesan pelanggan.
+3. Admin dapat menambah, mengubah, dan menghapus produk; mengatur brand, kategori, harga, gambar, status aktif, serta stok terpisah untuk setiap ukuran.
+4. Admin memeriksa pesanan dan memperbarui statusnya. Perubahan status pembayaran dan pesanan ditampilkan kepada pelanggan di halaman pesanan.
+5. Admin dapat membuat atau mengubah status voucher serta membaca dan menghapus pesan kontak.
 
-## Learning Laravel
+## Akun admin lokal
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Seeder proyek menyiapkan akun berikut:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Email: `admin@bumalo.id`
+- Password awal: `AdminBumalo123!`
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Ganti password awal setelah masuk ke aplikasi.
 
-## Agentic Development
+## Menjalankan aplikasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan PHP, Composer, Node.js, dan database sudah tersedia. Dari direktori proyek:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atur koneksi database di `.env`, lalu jalankan:
 
-## Contributing
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buka alamat lokal yang ditampilkan oleh `php artisan serve`. Untuk pengembangan aset frontend, gunakan `npm run dev` di terminal terpisah.
 
-## Code of Conduct
+## Reset password admin
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Gunakan tautan **Lupa password?** di halaman login admin. Tautan reset memakai konfigurasi email Laravel. Pada konfigurasi lokal dengan mailer `log`, pesan reset ditulis ke `storage/logs/laravel.log`; atur SMTP pada `.env` agar email dikirim ke inbox.
