@@ -1,707 +1,516 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Home - Toko Bumalo')
+@section('title', 'Bumalo.ID | Sepatu Nyaman untuk Setiap Langkah')
+@section('meta_description', 'Temukan sepatu olahraga pria, wanita, dan anak di Bumalo.ID. Koleksi terkurasi, stok ukuran real-time, dan promo menarik.')
 
 @section('content')
-    <!-- ***** Header Area End ***** -->
+    <style>
+        .home-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 64px 0 76px;
+            background:
+                radial-gradient(circle at 86% 18%, rgba(182, 92, 55, .14), transparent 34%),
+                radial-gradient(circle at 12% 88%, rgba(30, 29, 26, .05), transparent 32%),
+                var(--bumalo-paper);
+        }
+        .home-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 16px;
+            color: var(--bumalo-accent);
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        .home-eyebrow::before { width: 24px; height: 1.5px; background: currentColor; content: ''; }
+        .home-hero h1 {
+            margin: 0 0 18px;
+            font-size: clamp(36px, 4.8vw, 60px);
+            font-weight: 800;
+            letter-spacing: -.045em;
+            line-height: 1.06;
+            color: var(--bumalo-ink);
+        }
+        .home-hero h1 span { color: var(--bumalo-accent); }
+        .home-hero-lead {
+            max-width: 500px;
+            margin: 0 0 26px;
+            color: var(--bumalo-muted);
+            font-size: 15.5px;
+            line-height: 1.75;
+        }
+        .home-search {
+            display: flex;
+            max-width: 530px;
+            gap: 8px;
+            padding: 7px;
+            border: 1px solid #e3dbd1;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 16px 38px rgba(30, 29, 26, .08);
+        }
+        .home-search input {
+            min-width: 0;
+            flex: 1;
+            height: 46px;
+            padding: 0 14px;
+            border: 0;
+            outline: 0;
+            font-size: 14px;
+            color: var(--bumalo-ink);
+            background: transparent;
+        }
+        .home-search button {
+            height: 46px;
+            padding: 0 22px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--bumalo-ink);
+            color: #fff;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .home-search button:hover { background: var(--bumalo-accent); }
+        .home-quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .home-quick-tags span { font-size: 12px; color: var(--bumalo-muted); font-weight: 600; }
+        .home-quick-tag {
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid #dfd7cc;
+            background: rgba(255, 255, 255, .82);
+            color: #46423d;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .home-quick-tag:hover { border-color: var(--bumalo-accent); color: var(--bumalo-accent); background: #fff; }
+        .home-hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(30, 29, 26, .09);
+        }
+        .home-hero-stat strong { display: block; font-size: 22px; font-weight: 800; color: var(--bumalo-ink); }
+        .home-hero-stat span { font-size: 12.5px; color: var(--bumalo-muted); }
 
-    <!-- ***** Main Banner Area Start ***** -->
-    <div class="main-banner" id="top">
-        <div class="container-fluid">
-            <div class="row">
+        .home-hero-visual { position: relative; padding: 10px 10px 26px 26px; }
+        .home-hero-photo {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 28px 68px rgba(36, 28, 20, .18);
+        }
+        .home-floating-card {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            max-width: 270px;
+            padding: 15px 18px;
+            border: 1px solid rgba(255, 255, 255, .9);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 18px 42px rgba(30, 29, 26, .14);
+        }
+        .home-floating-card i {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            border-radius: 12px;
+            background: var(--bumalo-accent-soft);
+            color: var(--bumalo-accent);
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+        }
+        .home-floating-card strong { display: block; font-size: 13px; color: var(--bumalo-ink); }
+        .home-floating-card span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--bumalo-muted); }
+
+        .home-benefits {
+            padding: 24px 0;
+            background: #fff;
+            border-bottom: 1px solid var(--bumalo-border);
+        }
+        .home-benefit {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 8px 0;
+        }
+        .home-benefit-icon {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            border-radius: 12px;
+            background: var(--bumalo-paper);
+            color: var(--bumalo-accent);
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+        }
+        .home-benefit strong { display: block; font-size: 13.5px; font-weight: 700; color: var(--bumalo-ink); }
+        .home-benefit span { display: block; font-size: 12px; color: var(--bumalo-muted); }
+
+        .home-section { padding: 72px 0; }
+        .home-section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        .home-section-head h2 {
+            margin: 0 0 6px;
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -.035em;
+        }
+        .home-section-head p { margin: 0; color: var(--bumalo-muted); font-size: 14px; }
+        .home-link-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--bumalo-border);
+            background: #fff;
+            color: var(--bumalo-ink);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .home-link-pill:hover { border-color: var(--bumalo-accent); color: var(--bumalo-accent); }
+
+        .home-category-card {
+            position: relative;
+            display: block;
+            height: 270px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #ddd;
+            color: #fff;
+        }
+        .home-category-card::after {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(20, 19, 17, .06) 25%, rgba(20, 19, 17, .82) 100%);
+            content: '';
+        }
+        .home-category-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+        .home-category-card:hover img { transform: scale(1.06); }
+        .home-category-copy { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 20px; }
+        .home-category-count {
+            display: inline-block;
+            padding: 4px 10px;
+            margin-bottom: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .18);
+            backdrop-filter: blur(8px);
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .home-category-copy strong { display: block; font-size: 22px; font-weight: 800; color: #fff; }
+        .home-category-copy span { font-size: 12.5px; color: rgba(255, 255, 255, .82); }
+
+        .home-promo-banner {
+            padding: 36px clamp(22px, 4vw, 44px);
+            border-radius: 22px;
+            background: linear-gradient(135deg, #211f1c 0%, #3a271f 100%);
+            color: #fff;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            box-shadow: 0 24px 55px rgba(30, 29, 26, .16);
+        }
+        .home-promo-banner .eyebrow { color: #f4b393; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+        .home-promo-banner h3 { margin: 8px 0 6px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #fff; }
+        .home-promo-banner p { margin: 0; color: rgba(255, 255, 255, .74); font-size: 14px; max-width: 520px; }
+        .home-voucher-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px 10px 18px;
+            border-radius: 14px;
+            border: 1px dashed rgba(244, 179, 147, .55);
+            background: rgba(255, 255, 255, .07);
+        }
+        .home-voucher-code { font-size: 18px; font-weight: 800; letter-spacing: .08em; color: #f4b393; }
+        .home-voucher-copy {
+            padding: 9px 15px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--bumalo-accent);
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .home-voucher-copy:hover { background: #fff; color: var(--bumalo-ink); }
+
+        .home-story-card {
+            padding: 44px;
+            border-radius: 22px;
+            background: var(--bumalo-paper);
+            border: 1px solid var(--bumalo-border);
+        }
+        .home-story-card h2 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.03em; }
+        .home-story-card p { color: var(--bumalo-muted); font-size: 14.5px; line-height: 1.8; margin: 0; }
+
+        @media (max-width: 991px) {
+            .home-hero { padding: 42px 0 54px; }
+            .home-hero-visual { padding: 12px 0 22px; margin-top: 28px; }
+            .home-hero-photo { height: 340px; }
+            .home-section { padding: 54px 0; }
+        }
+        @media (max-width: 575px) {
+            .home-search { flex-direction: column; padding: 8px; }
+            .home-search button { width: 100%; }
+            .home-hero-photo { height: 270px; }
+            .home-section-head { flex-direction: column; align-items: flex-start; }
+            .home-category-card { height: 215px; }
+            .home-story-card { padding: 26px 20px; }
+        }
+    </style>
+
+    @if (session('status'))
+        <div class="container pt-4">
+            <div class="shop-alert shop-success mb-0"><i class="fa fa-check-circle"></i> {{ session('status') }}</div>
+        </div>
+    @endif
+
+    <section class="home-hero">
+        <div class="container">
+            <div class="row align-items-center">
                 <div class="col-lg-6">
-                    <div class="left-content">
-                        <div class="thumb">
-                            <div class="inner-content">
-                                <h4>We Are Hexashop</h4>
+                    <span class="home-eyebrow">Bumalo.ID · Pekanbaru</span>
+                    <h1>Langkah nyaman, <span>gaya makin yakin.</span></h1>
+                    <p class="home-hero-lead">
+                        Koleksi sepatu olahraga dan harian terkurasi untuk pria, wanita, hingga anak-anak. Cek stok ukuran secara langsung dan pesan dalam hitungan menit.
+                    </p>
 
-                                <div class="main-border-button">
-                                    <a href="{{ route('products', ['kategori' => 'All Products']) }}">Purchase Now!</a>
-                                </div>
-                            </div>
-                            <img src="{{ asset('assets/images/left-banner-image.jpg') }}" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="right-content">
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <div class="right-first-image">
-                                    <div class="thumb">
-                                        <div class="inner-content">
-                                            <h4>Women</h4>
-                                            <span>Best Clothes For Women</span>
-                                        </div>
-                                        <div class="hover-content">
-                                            <div class="inner">
-                                                <h4>Women</h4>
-                                                <p>Lorem ipsum dolor sit amet, conservisii ctetur adipiscing elit incid.</p>
-                                                <div class="main-border-button">
-                                                    <a href="{{ route('women', ['kategori' => 'Women']) }}">Discover
-                                                        More</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <img src="{{ asset('assets/images/baner-right-image-01.jpg') }}" alt="">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="right-first-image">
-                                    <div class="thumb">
-                                        <div class="inner-content">
-                                            <h4>Men</h4>
-                                            <span>Best Clothes For Men</span>
-                                        </div>
-                                        <div class="hover-content">
-                                            <div class="inner">
-                                                <h4>Men</h4>
-                                                <p>Lorem ipsum dolor sit amet, conservisii ctetur adipiscing elit incid.</p>
-                                                <div class="main-border-button">
-                                                    <a href="{{ route('men', ['kategori' => 'Men']) }}">Discover More</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <img src="{{ asset('assets/images/baner-right-image-02.jpg') }}" alt="">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="right-first-image">
-                                    <div class="thumb">
-                                        <div class="inner-content">
-                                            <h4>Kids</h4>
-                                            <span>Best Clothes For Kids</span>
-                                        </div>
-                                        <div class="hover-content">
-                                            <div class="inner">
-                                                <h4>Kids</h4>
-                                                <p>Lorem ipsum dolor sit amet, conservisii ctetur adipiscing elit incid.</p>
-                                                <div class="main-border-button">
-                                                    <a href="{{ route('kids', ['kategori' => 'Anak-anak']) }}">Discover
-                                                        More</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <img src="{{ asset('assets/images/baner-right-image-03.jpg') }}" alt="">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="right-first-image">
-                                    <div class="thumb">
-                                        <div class="inner-content">
-                                            <h4>Accessories</h4>
-                                            <span>Best Trend Accessories</span>
-                                        </div>
-                                        <div class="hover-content">
-                                            <div class="inner">
-                                                <h4>Accessories</h4>
-                                                <p>Lorem ipsum dolor sit amet, conservisii ctetur adipiscing elit incid.</p>
-                                                <div class="main-border-button">
-                                                    <a href="{{ route('accessories', ['kategori' => 'Accessories']) }}">Discover
-                                                        More</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <img src="{{ asset('assets/images/baner-right-image-04.jpg') }}" alt="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ***** Main Banner Area End ***** -->
-
-    <!-- ***** Men Area Starts ***** -->
-    <section class="section" id="men">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="section-heading">
-                        <h2>Koleksi Pria Terbaru</h2>
-                        <span>Tampil maksimal di setiap langkah dengan pilihan gaya dan kualitas terbaik dari
-                            BUMALO.ID..</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="men-item-carousel">
-                        <div class="owl-men-item owl-carousel">
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a></li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a></li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/men-01.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Classic Spring</h4>
-                                    <span>$120.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a></li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a></li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/men-02.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Air Force 1 X</h4>
-                                    <span>$90.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/men-03.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Love Nana ‘20</h4>
-                                    <span>$150.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/men-01.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Classic Spring</h4>
-                                    <span>$120.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ***** Men Area Ends ***** -->
-
-    <!-- ***** Women Area Starts ***** -->
-    <section class="section" id="women">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="section-heading">
-                        <h2>Koleksi Wanita Terbaru</h2>
-                        <span>Tampil anggun dan percaya diri di setiap momen dengan tren fashion dan sepatu wanita terkini
-                            dari BUMALO.ID.</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="women-item-carousel">
-                        <div class="owl-women-item owl-carousel">
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/women-01.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>New Green Jacket</h4>
-                                    <span>$75.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/women-02.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Classic Dress</h4>
-                                    <span>$45.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/women-03.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Spring Collection</h4>
-                                    <span>$130.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/women-01.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Classic Spring</h4>
-                                    <span>$120.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ***** Women Area Ends ***** -->
-
-    <!-- ***** Kids Area Starts ***** -->
-    <section class="section" id="kids">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="section-heading">
-                        <h2>Koleksi Anak Terbaru</h2>
-                        <span>Bebas bergerak dan bermain sepanjang hari dengan pakaian serta sepatu anak yang nyaman dari
-                            BUMALO.ID.</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="kid-item-carousel">
-                        <div class="owl-kid-item owl-carousel">
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/kid-01.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>School Collection</h4>
-                                    <span>$80.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/kid-02.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Summer Cap</h4>
-                                    <span>$12.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/kid-03.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Classic Kid</h4>
-                                    <span>$30.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="thumb">
-                                    <div class="hover-content">
-                                        <ul>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-eye"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i class="fa fa-star"></i></a>
-                                            </li>
-                                            <li><a href="{{ route('product.detail') }}"><i
-                                                        class="fa fa-shopping-cart"></i></a></li>
-                                        </ul>
-                                    </div>
-                                    <img src="{{ asset('assets/images/kid-01.jpg') }}" alt="">
-                                </div>
-                                <div class="down-content">
-                                    <h4>Classic Spring</h4>
-                                    <span>$120.00</span>
-                                    <ul class="stars">
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                        <li><i class="fa fa-star"></i></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ***** Kids Area Ends ***** -->
-
-    <!-- ***** Explore Area Starts ***** -->
-    <section class="section" id="explore">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="left-content">
-                        <h2>Jelajahi Koleksi Kami</h2>
-                        <span>Bumalo.id menghadirkan sepatu pilihan dari Nike, Adidas, Puma, Mills, Ortuseight, dan Asics
-                            untuk pria, wanita, dan anak-anak.</span>
-
-                        <div class="quote">
-                            <i class="fa fa-quote-left"></i>
-                            <p>Sepatu yang pas membuat setiap langkah terasa lebih nyaman.</p>
-                        </div>
-
-                        <p>Pilih ukuran dan warna favoritmu, tambahkan ke keranjang, lalu selesaikan pesanan dengan mudah.
-                            Produk dikirim ke seluruh Indonesia.</p>
-                        <p>Bingung memilih ukuran atau ingin cek stok? <a href="https://wa.me/6281234567890"
-                                target="_blank" rel="noopener">Hubungi kami lewat WhatsApp</a>, kami siap membantu.</p>
-
-                        <div class="main-border-button">
-                            <a href="{{ route('products') }}">Lihat Semua Produk</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="right-content">
-                        <div class="row">
-                            <div class="col-lg-6">
-                                <div class="leather">
-                                    <h4>Sneakers</h4>
-                                    <span>Koleksi Terbaru</span>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="first-image">
-                                    <img src="{{ asset('assets/images/explore-image-01.jpg') }}" alt="Sneakers terbaru">
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="second-image">
-                                    <img src="{{ asset('assets/images/explore-image-02.jpg') }}" alt="Koleksi sepatu">
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
-        </div>
-    </section>
-    <!-- ***** Explore Area Ends ***** -->
-
-    <!-- ***** Social Area Starts ***** -->
-    <section class="section" id="social">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="section-heading">
-                        <h2>Social Media</h2>
-                        <span>Ikuti keseharian dan inspirasi gaya terbaru dari komunitas BUMALO.ID di media sosial.
-
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row images">
-                <div class="col-2">
-                    <div class="thumb">
-                        <div class="icon">
-                            <a href="http://instagram.com">
-                                <h6>Fashion</h6>
-                                <i class="fa fa-instagram"></i>
-                            </a>
-                        </div>
-                        <img src="{{ asset('assets/images/instagram-01.jpg') }}" alt="">
-                    </div>
-                </div>
-                <div class="col-2">
-                    <div class="thumb">
-                        <div class="icon">
-                            <a href="http://instagram.com">
-                                <h6>New</h6>
-                                <i class="fa fa-instagram"></i>
-                            </a>
-                        </div>
-                        <img src="{{ asset('assets/images/instagram-02.jpg') }}" alt="">
-                    </div>
-                </div>
-                <div class="col-2">
-                    <div class="thumb">
-                        <div class="icon">
-                            <a href="http://instagram.com">
-                                <h6>Brand</h6>
-                                <i class="fa fa-instagram"></i>
-                            </a>
-                        </div>
-                        <img src="{{ asset('assets/images/instagram-03.jpg') }}" alt="">
-                    </div>
-                </div>
-                <div class="col-2">
-                    <div class="thumb">
-                        <div class="icon">
-                            <a href="http://instagram.com">
-                                <h6>Makeup</h6>
-                                <i class="fa fa-instagram"></i>
-                            </a>
-                        </div>
-                        <img src="{{ asset('assets/images/instagram-04.jpg') }}" alt="">
-                    </div>
-                </div>
-                <div class="col-2">
-                    <div class="thumb">
-                        <div class="icon">
-                            <a href="http://instagram.com">
-                                <h6>Leather</h6>
-                                <i class="fa fa-instagram"></i>
-                            </a>
-                        </div>
-                        <img src="{{ asset('assets/images/instagram-05.jpg') }}" alt="">
-                    </div>
-                </div>
-                <div class="col-2">
-                    <div class="thumb">
-                        <div class="icon">
-                            <a href="http://instagram.com">
-                                <h6>Bag</h6>
-                                <i class="fa fa-instagram"></i>
-                            </a>
-                        </div>
-                        <img src="{{ asset('assets/images/instagram-06.jpg') }}" alt="">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ***** Social Area Ends ***** -->
-
-    <!-- ***** Subscribe Area Starts ***** -->
-    <div class="subscribe">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8">
-                    <div class="section-heading">
-                        <h2>Berlangganan Newsletter Kami dan Dapatkan Diskon 30%</h2>
-                        <span>Jadilah yang pertama tahu tentang koleksi terbaru, penawaran eksklusif, dan promo spesial dari
-                            BUMALO.ID.</span>
-                    </div>
-                    <form id="subscribe" action="" method="get">
-                        <div class="row">
-                            <div class="col-lg-5">
-                                <fieldset>
-                                    <input name="name" type="text" id="name" placeholder="Your Name"
-                                        required="">
-                                </fieldset>
-                            </div>
-                            <div class="col-lg-5">
-                                <fieldset>
-                                    <input name="email" type="text" id="email" pattern="[^ @]*@[^ @]*"
-                                        placeholder="Your Email Address" required="">
-                                </fieldset>
-                            </div>
-                            <div class="col-lg-2">
-                                <fieldset>
-                                    <button type="submit" id="form-submit" class="main-dark-button"><i
-                                            class="fa fa-paper-plane"></i></button>
-                                </fieldset>
-                            </div>
-                        </div>
+                    <form class="home-search" method="GET" action="{{ route('products') }}" role="search">
+                        <input type="search" name="q" placeholder="Cari Nike, Adidas, sepatu lari, atau ukuran..." aria-label="Cari produk" maxlength="120">
+                        <button type="submit"><i class="fa fa-search mr-1" aria-hidden="true"></i> Cari Sepatu</button>
                     </form>
-                </div>
-                <div class="col-lg-4">
-                    <div class="row">
-                        <div class="col-6">
-                            <ul>
-                                <li>Store Location:<br><span>Jl Durian Depan Stasiun TVRI, Pekanbaru</span></li>
-                                <li>Phone:<br><span>010-020-0340</span></li>
 
-                            </ul>
+                    @if ($brands->isNotEmpty())
+                        <div class="home-quick-tags">
+                            <span>Populer:</span>
+                            @foreach ($brands->take(4) as $brandTag)
+                                <a class="home-quick-tag" href="{{ route('products', ['brand' => $brandTag]) }}">{{ $brandTag }}</a>
+                            @endforeach
                         </div>
-                        <div class="col-6">
-                            <ul>
-                                <li>Buka dari jam:<br><span>07:30 - 22:00 PM Setiap Hari</span></li>
-                                <li>Email:<br><span>Bumaloid@gmail.com</span></li>
-                                <li>Social Media:<br><span><a href="#">Facebook</a>, <a
-                                            href="https://www.instagram.com/bumalo.id?jplx=MXBqMm50OHpleGUwbQ==">Instagram</a>,
-                                        <a href="#">Linkedin</a></span></li>
-                            </ul>
+                    @endif
+
+                    <div class="home-hero-stats">
+                        <div class="home-hero-stat">
+                            <strong>{{ number_format($productCount) }}+</strong>
+                            <span>Model Sepatu Aktif</span>
+                        </div>
+                        <div class="home-hero-stat">
+                            <strong>Real-Time</strong>
+                            <span>Stok Per Ukuran</span>
+                        </div>
+                        <div class="home-hero-stat">
+                            <strong>Gratis</strong>
+                            <span>Ambil di Toko Pekanbaru</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="home-hero-visual">
+                        <img class="home-hero-photo" src="{{ asset('assets/images/single-product-01.jpg') }}" alt="Koleksi sepatu pilihan Bumalo.ID">
+                        <div class="home-floating-card">
+                            <i class="fa fa-shield" aria-hidden="true"></i>
+                            <div>
+                                <strong>Stok Terjamin & Jelas</strong>
+                                <span>Pilih ukuran favoritmu tanpa ragu</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- ***** Subscribe Area Ends ***** -->
+    </section>
 
+    <section class="home-benefits" aria-label="Keunggulan Bumalo">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-2 mb-md-0">
+                    <div class="home-benefit">
+                        <div class="home-benefit-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></div>
+                        <div>
+                            <strong>Kualitas Terkurasi</strong>
+                            <span>Dipilih langsung untuk lari, gym, dan aktivitas harian.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-2 mb-md-0">
+                    <div class="home-benefit">
+                        <div class="home-benefit-icon"><i class="fa fa-truck" aria-hidden="true"></i></div>
+                        <div>
+                            <strong>Opsi Kirim Fleksibel</strong>
+                            <span>Ambil di toko, kurir lokal Pekanbaru, atau ekspedisi.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="home-benefit">
+                        <div class="home-benefit-icon"><i class="fa fa-comments-o" aria-hidden="true"></i></div>
+                        <div>
+                            <strong>Konsultasi Ukuran Mudah</strong>
+                            <span>Tim lokal siap membantu pilih ukuran paling pas.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="container">
+            <div class="home-section-head">
+                <div>
+                    <span class="home-eyebrow">Jelajahi Kategori</span>
+                    <h2>Pilih sesuai aktivitasmu</h2>
+                    <p>Temukan koleksi terbaik berdasarkan kategori pengguna.</p>
+                </div>
+                <a class="home-link-pill" href="{{ route('products') }}">Semua Koleksi <i class="fa fa-arrow-right"></i></a>
+            </div>
+
+            <div class="row">
+                @php
+                    $categories = [
+                        ['name' => 'Pria', 'subtitle' => 'Lari, gym & kasual', 'image' => 'assets/images/men-01.jpg'],
+                        ['name' => 'Wanita', 'subtitle' => 'Ringan & stylish', 'image' => 'assets/images/women-01.jpg'],
+                        ['name' => 'Anak-anak', 'subtitle' => 'Nyaman untuk si aktif', 'image' => 'assets/images/kid-01.jpg'],
+                        ['name' => 'Unisex', 'subtitle' => 'Cocok untuk semua gaya', 'image' => 'assets/images/men-03.jpg'],
+                    ];
+                @endphp
+                @foreach ($categories as $cat)
+                    <div class="col-lg-3 col-sm-6 mb-4">
+                        <a class="home-category-card" href="{{ route('products', ['category' => $cat['name']]) }}">
+                            <img src="{{ asset($cat['image']) }}" alt="Koleksi sepatu {{ $cat['name'] }}" loading="lazy">
+                            <div class="home-category-copy">
+                                <span class="home-category-count">{{ $categoryCounts[$cat['name']] ?? 0 }} produk</span>
+                                <strong>{{ $cat['name'] }}</strong>
+                                <span>{{ $cat['subtitle'] }}</span>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    @if ($activeVoucher)
+        <section class="pb-4">
+            <div class="container">
+                <div class="home-promo-banner">
+                    <div>
+                        <span class="eyebrow">Voucher Spesial Bumalo</span>
+                        <h3>{{ $activeVoucher->name }}</h3>
+                        <p>
+                            Gunakan kode di keranjang atau checkout untuk hemat lebih banyak.
+                            @if ((float) $activeVoucher->min_purchase > 0)
+                                Minimal belanja Rp {{ number_format((float) $activeVoucher->min_purchase, 0, ',', '.') }}.
+                            @endif
+                        </p>
+                    </div>
+                    <div class="home-voucher-box">
+                        <span class="home-voucher-code" id="promo-voucher-code">{{ $activeVoucher->code }}</span>
+                        <button type="button" class="home-voucher-copy" data-copy-code="{{ $activeVoucher->code }}">
+                            <i class="fa fa-copy mr-1"></i> Salin Kode
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <section class="home-section" style="background: #fff;">
+        <div class="container">
+            <div class="home-section-head">
+                <div>
+                    <span class="home-eyebrow">Pilihan Terbaru</span>
+                    <h2>Koleksi unggulan Bumalo</h2>
+                    <p>{{ number_format($productCount) }} produk siap menemani langkahmu hari ini.</p>
+                </div>
+                <a class="home-link-pill" href="{{ route('products') }}">Lihat Semua <i class="fa fa-arrow-right"></i></a>
+            </div>
+
+            @if ($featuredProducts->isNotEmpty())
+                <div class="row">
+                    @foreach ($featuredProducts as $product)
+                        <div class="col-xl-3 col-lg-4 col-sm-6 mb-4">
+                            @include('bumalo.partials.product-card', ['product' => $product, 'wishlistedIds' => $wishlistedIds])
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="p-5 text-center border rounded" style="border-style: dashed !important; background: var(--bumalo-cream);">
+                    <h3 class="h5 font-weight-bold">Koleksi terbaru sedang disiapkan</h3>
+                    <p class="text-muted mb-3">Katalog Bumalo.ID akan segera hadir dengan pilihan sepatu terbaru.</p>
+                    <a href="{{ route('contact') }}" class="home-link-pill">Hubungi Tim Bumalo <i class="fa fa-arrow-right"></i></a>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    <section class="home-section">
+        <div class="container">
+            <div class="home-story-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mb-4 mb-lg-0">
+                        <span class="home-eyebrow">Cerita Bumalo.ID</span>
+                        <h2>Dari Pekanbaru, untuk setiap langkah yang penuh percaya diri.</h2>
+                        <p>
+                            Kami percaya sepatu yang tepat membuat aktivitas terasa lebih ringan dan menyenangkan. Baik untuk lari pagi, sesi gym, sekolah, maupun jalan santai, Bumalo.ID hadir dengan layanan ramah dan pilihan ukuran yang transparan.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-right">
+                        <a href="{{ route('about') }}" class="nav-pill-btn primary" style="height: 48px; padding: 0 22px;">
+                            Kenali Bumalo.ID <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 @endsection
+
+@push('scripts')
+    <script>
+        document.querySelectorAll('[data-copy-code]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const code = btn.dataset.copyCode;
+                try {
+                    await navigator.clipboard.writeText(code);
+                    window.showBumaloToast(`Kode voucher ${code} berhasil disalin!`);
+                } catch {
+                    window.showBumaloToast(`Gunakan kode ${code} di halaman keranjang.`);
+                }
+            });
+        });
+    </script>
+@endpush

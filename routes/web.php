@@ -1,39 +1,111 @@
 <?php
 
+use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\VoucherController as AdminVoucherController;
+use App\Http\Controllers\AdminPasswordResetController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CustomerOrderController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\ProductDetailController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('bumalo.index');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/about', function () {
     return view('bumalo.about');
 })->name('about');
 
-Route::get('/products', function () {
-    return view('bumalo.products');
-})->name('products');
-
-Route::get('/men', function () {
-    return view('bumalo.men');
-})->name('men');
-
-Route::get('/women', function () {
-    return view('bumalo.women');
-})->name('women');
-
-Route::get('/kids', function () {
-    return view('bumalo.kids');
-})->name('kids');
-
-Route::get('/accessories', function () {
-    return view('bumalo.accessories');
-})->name('accessories');
-
-Route::get('/product-detail', function () {
-    return view('bumalo.single-product');
-})->name('product.detail');
-
 Route::get('/contact', function () {
     return view('bumalo.contact');
 })->name('contact');
+
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1')->name('contact.store');
+Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('throttle:10,1')->name('newsletter.store');
+
+Route::get('/products', [CatalogController::class, 'index'])->name('products');
+Route::get('/products/{product}', [ProductDetailController::class, 'show'])->name('products.show');
+
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
+Route::patch('/cart/items', [CartController::class, 'update'])->name('cart.items.update');
+Route::delete('/cart/items', [CartController::class, 'destroy'])->name('cart.items.destroy');
+Route::post('/cart/voucher', [CartController::class, 'applyVoucher'])->name('cart.voucher.apply');
+Route::delete('/cart/voucher', [CartController::class, 'removeVoucher'])->name('cart.voucher.remove');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+    Route::post('/wishlist/{product}', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
+    Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
+    Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+    Route::get('/orders', [CustomerOrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}', [CustomerOrderController::class, 'show'])->name('orders.show');
+    Route::post('/orders/{order}/payment-proof', [CustomerOrderController::class, 'uploadPaymentProof'])->name('orders.payment-proof');
+    Route::post('/orders/{order}/cancel', [CustomerOrderController::class, 'cancel'])->name('orders.cancel');
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'customerLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'customerLogin'])->middleware('throttle:10,1')->name('login.store');
+    Route::get('/register', [AuthController::class, 'registerForm'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.store');
+    Route::get('/admin/login', [AuthController::class, 'adminLoginForm'])->name('admin.login');
+    Route::post('/admin/login', [AuthController::class, 'adminLogin'])->middleware('throttle:5,1')->name('admin.login.store');
+    Route::get('/admin/password/reset', [AdminPasswordResetController::class, 'requestForm'])->name('password.request');
+    Route::post('/admin/password/email', [AdminPasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/admin/password/reset/{token}', [AdminPasswordResetController::class, 'resetForm'])->name('password.reset');
+    Route::post('/admin/password/reset', [AdminPasswordResetController::class, 'reset'])->middleware('throttle:5,1')->name('password.update');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', DashboardController::class)->name('dashboard');
+    Route::resource('products', AdminProductController::class)->except('show');
+    Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
+    Route::get('/vouchers', [AdminVoucherController::class, 'index'])->name('vouchers.index');
+    Route::post('/vouchers', [AdminVoucherController::class, 'store'])->name('vouchers.store');
+    Route::patch('/vouchers/{voucher}/toggle', [AdminVoucherController::class, 'toggle'])->name('vouchers.toggle');
+    Route::delete('/vouchers/{voucher}', [AdminVoucherController::class, 'destroy'])->name('vouchers.destroy');
+    Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages.index');
+    Route::patch('/messages/{message}/read', [AdminContactMessageController::class, 'markRead'])->name('messages.read');
+    Route::delete('/messages/{message}', [AdminContactMessageController::class, 'destroy'])->name('messages.destroy');
+});
+
+Route::get('/men', function () {
+    return redirect()->route('products', ['category' => 'Pria']);
+})->name('men');
+
+Route::get('/women', function () {
+    return redirect()->route('products', ['category' => 'Wanita']);
+})->name('women');
+
+Route::get('/kids', function () {
+    return redirect()->route('products', ['category' => 'Anak-anak']);
+})->name('kids');
+
+Route::get('/accessories', function () {
+    return redirect()->route('products');
+})->name('accessories');
+
+Route::get('/product-detail', function () {
+    return redirect()->route('products');
+})->name('product.detail');

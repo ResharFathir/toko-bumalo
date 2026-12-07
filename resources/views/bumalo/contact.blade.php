@@ -1,130 +1,140 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Contact Us - Toko Bumalo')
+@section('title', 'Hubungi Kami | Bumalo.ID')
+@section('meta_description', 'Hubungi tim Bumalo.ID di Jl. Durian, Pekanbaru untuk konsultasi ukuran sepatu, info stok, atau status pesanan.')
 
 @section('content')
-    <!-- ***** Header Area End ***** -->
+    <style>
+        .contact-hero { padding: 54px 0 42px; background: var(--bumalo-paper); border-bottom: 1px solid var(--bumalo-border); }
+        .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 28px; align-items: start; }
+        .contact-card { padding: 26px; border: 1px solid var(--bumalo-border); border-radius: 18px; background: #fff; }
+        .contact-info-list { display: grid; gap: 14px; margin-bottom: 22px; }
+        .contact-info-item { display: flex; align-items: flex-start; gap: 13px; }
+        .contact-info-icon {
+            width: 40px; height: 40px; flex: 0 0 40px; border-radius: 11px;
+            background: var(--bumalo-accent-soft); color: var(--bumalo-accent); display: grid; place-items: center;
+        }
+        .contact-info-item strong { display: block; font-size: 13.5px; color: var(--bumalo-ink); }
+        .contact-info-item span { font-size: 13px; color: var(--bumalo-muted); }
+        .contact-map iframe { width: 100%; height: 260px; border: 0; border-radius: 14px; }
+        .contact-form { display: grid; gap: 15px; }
+        .contact-field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--bumalo-ink); }
+        .contact-field input, .contact-field textarea {
+            width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--bumalo-border);
+            border-radius: 10px; background: var(--bumalo-cream); font: inherit; font-size: 13.5px; font-weight: 500;
+        }
+        .contact-field textarea { min-height: 120px; resize: vertical; }
+        @media (max-width: 991px) { .contact-grid { grid-template-columns: 1fr; } }
+    </style>
 
-    <!-- ***** Main Banner Area Start ***** -->
-    <div class="page-heading about-page-heading" id="top">
+    <section class="contact-hero">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="inner-content">
-                        <h2>Contact Us</h2>
-                        <span></span>
-                    </div>
-                </div>
+            <div class="shop-page-heading mb-0">
+                <span class="eyebrow">Hubungi Bumalo.ID</span>
+                <h1>Ada pertanyaan? Tim kami siap membantu.</h1>
+                <p>Tanyakan ketersediaan ukuran, konsultasi model sepatu, atau kunjungi langsung toko kami di Pekanbaru.</p>
             </div>
         </div>
-    </div>
-    <!-- ***** Main Banner Area End ***** -->
+    </section>
 
-    <!-- ***** Contact Area Starts ***** -->
-    <div class="contact-us">
+    <main class="shop-page">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div id="map">
+            @if (session('status'))
+                <div class="shop-alert shop-success"><i class="fa fa-check-circle"></i> {{ session('status') }}</div>
+            @endif
+            @if ($errors->any())
+                <div class="shop-alert" role="alert"><i class="fa fa-exclamation-circle"></i> {{ $errors->first() }}</div>
+            @endif
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h2 class="h5 font-weight-bold mb-3">Informasi Toko Pekanbaru</h2>
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fa fa-map-marker"></i></div>
+                            <div>
+                                <strong>Alamat Toko</strong>
+                                <span>Jl. Durian, Pekanbaru, Riau</span>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fa fa-clock-o"></i></div>
+                            <div>
+                                <strong>Jam Operasional</strong>
+                                <span>Setiap hari, 09.00 – 21.00 WIB</span>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fa fa-envelope-o"></i></div>
+                            <div>
+                                <strong>Email</strong>
+                                <span>bumaloid@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fa fa-instagram"></i></div>
+                            <div>
+                                <strong>Instagram & WhatsApp</strong>
+                                <span>@bumalo.id · Chat cepat via WhatsApp</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <a href="https://wa.me/6281275001234" target="_blank" rel="noopener" class="shop-primary-button" style="background: #1f7a4c;">
+                            <i class="fa fa-whatsapp"></i> Chat Langsung via WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="contact-map">
                         <iframe
-                            src="https://www.google.com/maps/place/BUMALO.ID/@0.5166651,101.4299196,17z/data=!3m1!4b1!4m6!3m5!1s0x31d5abffb832fd71:0x63ed5bfad507981c!8m2!3d0.5166651!4d101.4324945!16s%2Fg%2F11vwgp38pp?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D"
-                            width="100%" height="400px" frameborder="0" style="border:0" allowfullscreen></iframe>
-                        <!-- You can simply copy and paste "Embed a map" code from Google Maps for any location. -->
-
+                            title="Lokasi Toko Bumalo.ID Pekanbaru"
+                            src="https://maps.google.com/maps?q=0.5166651,101.4324945&z=16&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
                     </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="section-heading">
-                        <h2>Say Hello. Don't Be Shy!</h2>
-                        <span>Details to details is what makes Hexashop different from the other themes.</span>
-                    </div>
-                    <form id="contact" action="" method="post">
+
+                <div class="contact-card">
+                    <h2 class="h5 font-weight-bold mb-1">Kirim Pesan ke Tim Bumalo</h2>
+                    <p class="text-muted mb-4" style="font-size: 13px;">Pesanmu akan langsung masuk ke dashboard admin kami untuk segera ditindaklanjuti.</p>
+
+                    <form class="contact-form" method="POST" action="{{ route('contact.store') }}">
+                        @csrf
                         <div class="row">
-                            <div class="col-lg-6">
-                                <fieldset>
-                                    <input name="name" type="text" id="name" placeholder="Your name"
-                                        required="">
-                                </fieldset>
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label class="contact-field">Nama Lengkap
+                                    <input type="text" name="name" value="{{ old('name', auth()->user()?->name) }}" placeholder="Nama kamu" maxlength="120" required>
+                                </label>
                             </div>
-                            <div class="col-lg-6">
-                                <fieldset>
-                                    <input name="email" type="text" id="email" placeholder="Your email"
-                                        required="">
-                                </fieldset>
-                            </div>
-                            <div class="col-lg-12">
-                                <fieldset>
-                                    <textarea name="message" rows="6" id="message" placeholder="Your message" required=""></textarea>
-                                </fieldset>
-                            </div>
-                            <div class="col-lg-12">
-                                <fieldset>
-                                    <button type="submit" id="form-submit" class="main-dark-button"><i
-                                            class="fa fa-paper-plane"></i></button>
+                            <div class="col-md-6">
+                                <label class="contact-field">Email
+                                    <input type="email" name="email" value="{{ old('email', auth()->user()?->email) }}" placeholder="email@contoh.com" maxlength="255" required>
+                                </label>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label class="contact-field">Nomor WhatsApp (Opsional)
+                                    <input type="text" name="phone" value="{{ old('phone', auth()->user()?->phone) }}" placeholder="0812..." maxlength="25">
+                                </label>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="contact-field">Subjek
+                                    <input type="text" name="subject" value="{{ old('subject') }}" placeholder="Contoh: Tanya stok ukuran 42" maxlength="160" required>
+                                </label>
+                            </div>
+                        </div>
+                        <label class="contact-field">Pesan
+                            <textarea name="message" placeholder="Tulis pertanyaan atau pesanmu di sini..." maxlength="3000" required>{{ old('message') }}</textarea>
+                        </label>
+                        <button type="submit" class="shop-primary-button">
+                            <i class="fa fa-paper-plane"></i> Kirim Pesan
+                        </button>
                     </form>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- ***** Contact Area Ends ***** -->
-
-    <!-- ***** Subscribe Area Starts ***** -->
-    <div class="subscribe">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8">
-                    <div class="section-heading">
-                        <h2>By Subscribing To Our Newsletter You Can Get 30% Off</h2>
-                        <span>Details to details is what makes Hexashop different from the other themes.</span>
-                    </div>
-                    <form id="subscribe" action="" method="get">
-                        <div class="row">
-                            <div class="col-lg-5">
-                                <fieldset>
-                                    <input name="name" type="text" id="name" placeholder="Your Name"
-                                        required="">
-                                </fieldset>
-                            </div>
-                            <div class="col-lg-5">
-                                <fieldset>
-                                    <input name="email" type="text" id="email" pattern="[^ @]*@[^ @]*"
-                                        placeholder="Your Email Address" required="">
-                                </fieldset>
-                            </div>
-                            <div class="col-lg-2">
-                                <fieldset>
-                                    <button type="submit" id="form-submit" class="main-dark-button"><i
-                                            class="fa fa-paper-plane"></i></button>
-                                </fieldset>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="col-lg-4">
-                    <div class="row">
-                        <div class="col-6">
-                            <ul>
-                                <li>Store Location:<br><span>Sunny Isles Beach, FL 33160, United States</span></li>
-                                <li>Phone:<br><span>010-020-0340</span></li>
-                                <li>Office Location:<br><span>North Miami Beach</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-6">
-                            <ul>
-                                <li>Work Hours:<br><span>07:30 AM - 9:30 PM Daily</span></li>
-                                <li>Email:<br><span>info@company.com</span></li>
-                                <li>Social Media:<br><span><a href="#">Facebook</a>, <a href="#">Instagram</a>,
-                                        <a href="#">Behance</a>, <a href="#">Linkedin</a></span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ***** Subscribe Area Ends ***** -->
-
-    <!-- ***** Footer Start ***** -->
+    </main>
 @endsection
