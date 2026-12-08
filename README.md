@@ -1,48 +1,132 @@
-# Bumalo — Alur Proses Website
+# Bumalo.ID
 
-Bumalo adalah website ecommerce sepatu. Pelanggan dapat mencari dan membeli produk, sedangkan admin mengelola katalog, pesanan, voucher, dan pesan pelanggan.
+Bumalo.ID adalah aplikasi toko online sepatu olahraga dan kasual berbasis Laravel. Website ini melayani katalog produk dan transaksi pelanggan, sementara admin mengelola produk, stok, pesanan, promo, permintaan restock, dan komunikasi pelanggan.
 
-## Alur pelanggan
+## Gambaran alur bisnis
 
-1. **Jelajahi katalog** — Pengunjung membuka halaman Beranda atau Produk, lalu mencari produk dan menyaring katalog berdasarkan kategori maupun brand.
-2. **Lihat detail produk** — Pilih kartu produk untuk melihat informasi, foto, harga, pilihan ukuran, dan stok setiap ukuran.
-3. **Atur keranjang** — Tambahkan produk dengan ukuran dan jumlah yang tersedia. Isi keranjang dapat diperbarui atau dihapus; voucher dapat diterapkan bila tersedia.
-4. **Masuk atau daftar** — Checkout memerlukan akun pelanggan. Pengunjung dapat masuk atau membuat akun sebelum melanjutkan.
-5. **Checkout** — Pelanggan mengisi nama, nomor telepon, alamat, catatan, metode pengiriman, dan metode pembayaran. Sistem memeriksa ulang harga dan stok sebelum membuat pesanan.
-6. **Pantau pesanan** — Pesanan memiliki nomor dan status. Pelanggan dapat melihat riwayat serta detail pesanan, mengunggah bukti pembayaran untuk transfer manual, atau membatalkan pesanan sesuai status yang diizinkan.
-7. **Fitur akun lainnya** — Pelanggan yang masuk dapat mengelola profil dan password, menyimpan produk ke wishlist, serta menulis ulasan.
-8. **Hubungi toko** — Pengunjung dapat mengirim pesan melalui halaman Kontak dan berlangganan newsletter.
+### Alur pelanggan
 
-## Alur admin
+1. **Menemukan produk**
+   - Pengunjung melihat halaman beranda atau katalog.
+   - Katalog menyediakan pencarian serta filter kategori, brand, ukuran, stok tersedia, rentang harga, dan produk diskon. Produk juga dapat diurutkan.
+   - Pengunjung membuka halaman detail untuk melihat foto, harga, stok per ukuran, ulasan, dan produk serupa.
+2. **Memilih ukuran**
+   - Stok dikelola untuk setiap ukuran; ukuran yang stoknya habis tidak bisa dimasukkan ke keranjang.
+   - Panduan ukuran menampilkan perkiraan berdasarkan panjang kaki dan konversi EU/US. Kalkulator mencakup perkiraan anak 18–20,5 cm (EU 29–33) dan dewasa 23–27,5 cm (EU 37–44); hasilnya bersifat umum dan ukuran aktual dapat berbeda antar-merek.
+   - Jika ukuran habis, pengunjung mengisi alamat email dan ukuran yang diminati. Permintaan disimpan untuk ditindaklanjuti admin; sistem tidak mengirim email restock otomatis.
+3. **Menyusun keranjang**
+   - Produk dan jumlah dipilih berdasarkan ukuran.
+   - Keranjang dapat diubah atau dikosongkan. Pelanggan dapat memasukkan kode voucher yang masih berlaku.
+4. **Checkout**
+   - Checkout memerlukan akun pelanggan. Pengunjung dapat mendaftar atau masuk sebelum melanjutkan.
+   - Pelanggan mengisi nama, nomor telepon, alamat, catatan, pilihan pengiriman, dan metode pembayaran.
+   - Sistem memeriksa ulang harga dan stok saat pesanan dibuat. Pembuatan pesanan dan pengurangan stok dijalankan dalam transaksi database.
+5. **Pembayaran dan pemrosesan**
+   - Metode pembayaran yang tersedia adalah **COD** dan **transfer bank manual**; website tidak memakai payment gateway.
+   - Untuk transfer manual, pelanggan mengunggah bukti pembayaran. Admin memeriksa bukti dan memperbarui status pembayaran.
+6. **Pengiriman dan pelacakan**
+   - Pelanggan melihat riwayat, status, rincian, dan informasi pengiriman dari halaman pesanan.
+   - Admin memasukkan kurir, nomor resi, dan tautan pelacakan HTTPS secara manual. Pelanggan kemudian dapat membuka tautan tersebut.
+   - Pesanan berstatus **Menunggu konfirmasi** dapat dibatalkan pelanggan. Jika dibatalkan, stok dikembalikan.
+7. **Setelah pembelian**
+   - Pelanggan dapat menyimpan produk ke wishlist, mengelola profil dan password, serta memberi rating/ulasan. Ulasan diberi penanda pembelian terverifikasi jika pelanggan memiliki pesanan produk yang tidak dibatalkan.
+   - Pengunjung dapat mengirim pesan melalui halaman kontak dan mendaftar newsletter.
 
-1. Admin masuk melalui halaman **`/admin/login`**.
-2. Dashboard admin menyediakan akses ke pengelolaan produk, pesanan, voucher, dan pesan pelanggan.
-3. Admin dapat menambah, mengubah, dan menghapus produk; mengatur brand, kategori, harga, gambar, status aktif, serta stok terpisah untuk setiap ukuran.
-4. Admin memeriksa pesanan dan memperbarui statusnya. Perubahan status pembayaran dan pesanan ditampilkan kepada pelanggan di halaman pesanan.
-5. Admin dapat membuat atau mengubah status voucher serta membaca dan menghapus pesan kontak.
+### Pilihan pengiriman
 
-## Akun admin lokal
+| Opsi | Biaya | Perkiraan |
+| --- | ---: | --- |
+| Ambil di toko, Pekanbaru | Gratis | Siap dalam 2 jam kerja |
+| Kurir lokal Pekanbaru | Rp 15.000 | Same day / 1 hari kerja |
+| Ekspedisi reguler nasional | Rp 25.000 | 2–5 hari kerja |
 
-Seeder proyek menyiapkan akun berikut:
+Biaya dan estimasi merupakan nilai yang dikonfigurasi aplikasi; admin dapat mengubah implementasinya melalui `app/Services/ShippingService.php`.
 
-- Email: `admin@bumalo.id`
-- Password awal: `AdminBumalo123!`
+### Alur admin
 
-Ganti password awal setelah masuk ke aplikasi.
+Admin masuk dari `/admin/login`. Area admin dibatasi untuk akun dengan peran `admin`, dan mencakup:
 
-## Menjalankan aplikasi
+- **Dashboard** — ringkasan operasional toko.
+- **Produk** — membuat, mengubah, menonaktifkan, dan menghapus produk; mengelola nama, brand, kategori, foto, harga jual, harga sebelum diskon, serta stok tiap ukuran.
+- **Pesanan** — mencari dan memfilter pesanan, memperbarui status pesanan/pembayaran, serta memasukkan detail pelacakan.
+- **Permintaan restock** — melihat email dan ukuran yang diminta pelanggan, lalu menandai permintaan sebagai telah ditindaklanjuti.
+- **Voucher promo** — membuat, mengaktifkan/nonaktifkan, dan menghapus voucher.
+- **Pesan pelanggan** — membaca, menandai telah dibaca, dan menghapus pesan kontak.
 
-Pastikan PHP, Composer, Node.js, dan database sudah tersedia. Dari direktori proyek:
+## Aturan bisnis utama
 
-```bash
+- Hanya produk aktif yang ditampilkan dan dapat dibeli.
+- Harga katalog dan rincian produk menggunakan harga jual. Harga sebelum diskon yang lebih tinggi digunakan untuk menampilkan label dan filter diskon.
+- Stok produk merupakan total stok seluruh ukuran; stok setiap ukuran menjadi acuan ketika menambahkan ke keranjang dan checkout.
+- Stok diperiksa ulang saat checkout untuk mencegah pembelian melebihi stok atau menggunakan harga yang sudah berubah.
+- Voucher dapat berupa potongan persentase atau nominal. Voucher mengikuti masa berlaku, kuota penggunaan, minimum belanja, dan batas maksimum diskon jika diatur.
+- Status pesanan: `pending` (menunggu konfirmasi), `confirmed` (diproses), `shipped` (dikirim), `completed` (selesai), dan `cancelled` (dibatalkan).
+- Status pembayaran: `pending`, `paid`, atau `refunded`.
+- Permintaan restock hanya untuk ukuran yang memang milik produk dan stoknya habis. Data permintaan hanya dikelola melalui area admin.
+- Tautan pelacakan pesanan menerima URL HTTPS agar tautan yang ditampilkan kepada pelanggan menggunakan koneksi aman.
+
+## Bagian aplikasi
+
+| Area | Route utama | Akses |
+| --- | --- | --- |
+| Beranda dan katalog | `/`, `/products` | Publik |
+| Detail produk | `/products/{product}` | Publik |
+| Permintaan restock | `POST /products/{product}/stock-alerts` | Publik, dibatasi rate limit |
+| Keranjang | `/cart` | Publik |
+| Registrasi dan login pelanggan | `/register`, `/login` | Pengunjung |
+| Checkout dan pesanan | `/checkout`, `/orders` | Pelanggan masuk |
+| Profil dan wishlist | `/profile`, `/wishlist` | Pelanggan masuk |
+| Login dan dashboard admin | `/admin/login`, `/admin` | Admin |
+| Pengelolaan katalog dan pesanan | `/admin/products`, `/admin/orders` | Admin |
+| Permintaan restock admin | `/admin/stock-alerts` | Admin |
+| Voucher dan pesan | `/admin/vouchers`, `/admin/messages` | Admin |
+
+Route lengkap berada di `routes/web.php`.
+
+## Teknologi dan struktur kode
+
+- **Backend:** Laravel 13, PHP 8.3+, Eloquent ORM, dan PHPUnit.
+- **Tampilan:** Blade; storefront memakai Bootstrap/CSS aplikasi, sedangkan aset proyek dibangun melalui Vite dan Tailwind CSS.
+- **Database:** SQLite untuk konfigurasi contoh; MySQL/MariaDB dapat dipilih melalui `.env`.
+- `app/Http/Controllers/` — alur HTTP pelanggan dan admin.
+- `app/Models/` — entitas produk, ukuran/stok, pesanan, voucher, pengguna, dan ulasan.
+- `app/Services/` — perhitungan keranjang, pengiriman, dan voucher.
+- `database/migrations/`, `database/factories/`, `database/seeders/` — skema dan data contoh.
+- `resources/views/` — halaman storefront, autentikasi, dan dashboard admin.
+
+## Data penting
+
+- **Users** — akun pelanggan dan admin, dibedakan oleh peran.
+- **Products** dan **Product sizes** — informasi katalog, harga, harga pembanding, serta stok per ukuran.
+- **Carts** — keranjang belanja disimpan di session browser sebelum checkout.
+- **Orders** dan **Order items** — snapshot transaksi, item, harga, status, pembayaran, dan pelacakan.
+- **Vouchers** — kode promo, jenis/nilai diskon, syarat belanja, masa berlaku, serta batas pemakaian.
+- **Stock alerts** — permintaan pemberitahuan ukuran habis dan catatan tindak lanjut admin.
+- **Reviews**, **wishlists**, **contact messages**, dan **newsletter subscribers** — fitur pendukung pelanggan.
+
+## Persyaratan dan instalasi lokal
+
+Persyaratan utama: PHP **8.3 atau lebih baru**, Composer, Node.js/npm, dan database yang didukung Laravel. Konfigurasi contoh menggunakan SQLite; MySQL/MariaDB dapat digunakan dengan mengganti pengaturan database pada `.env`.
+
+### Windows PowerShell
+
+Jalankan dari folder proyek:
+
+```powershell
 composer install
-copy .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 php artisan key:generate
 ```
 
-Atur koneksi database di `.env`, lalu jalankan:
+Konfigurasi `.env.example` menggunakan SQLite. Untuk SQLite, buat file database bila belum ada:
 
-```bash
+```powershell
+if (-not (Test-Path database\database.sqlite)) { New-Item -ItemType File -Path database\database.sqlite | Out-Null }
+```
+
+Jika menggunakan MySQL/MariaDB, buat database terlebih dahulu dan sesuaikan `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, serta `DB_PASSWORD` di `.env`. Setelah konfigurasi database siap:
+
+```powershell
 php artisan migrate --seed
 php artisan storage:link
 npm install
@@ -50,8 +134,47 @@ npm run build
 php artisan serve
 ```
 
-Buka alamat lokal yang ditampilkan oleh `php artisan serve`. Untuk pengembangan aset frontend, gunakan `npm run dev` di terminal terpisah.
+Buka URL yang ditampilkan oleh `php artisan serve` (biasanya `http://127.0.0.1:8000`). Di Laragon, aplikasi juga dapat dijalankan melalui virtual host Laragon setelah konfigurasi `.env` dan database selesai. Untuk mengembangkan aset, jalankan `npm run dev` di terminal terpisah.
+
+### Database dan seeder
+
+`php artisan migrate --seed` menjalankan migrasi dan `DatabaseSeeder`. Seeder membuat akun contoh, voucher contoh, serta memastikan katalog memiliki **minimal 100 produk**. Jika migrasi sudah dijalankan dan hanya perlu mengisi katalog:
+
+```powershell
+php artisan db:seed --class="Database\Seeders\ProductSeeder" --no-interaction
+```
+
+Seeder produk dirancang untuk dapat dijalankan ulang dan menambah produk bila jumlahnya belum mencapai 100. Jangan gunakan `php artisan migrate:fresh` pada database yang berisi data penting karena perintah tersebut menghapus semua tabel dan data.
+
+### Akun dan voucher contoh
+
+Akun berikut dibuat oleh `DatabaseSeeder` untuk penggunaan lokal:
+
+| Peran | Email | Password awal |
+| --- | --- | --- |
+| Admin | `admin@bumalo.id` | `AdminBumalo123!` |
+| Pelanggan uji | `test@example.com` | `password` |
+
+**Jangan gunakan kredensial contoh di lingkungan produksi.** Ganti password admin atau hapus akun uji sebelum aplikasi dibuka untuk pengguna umum.
+
+Voucher contoh juga tersedia setelah menjalankan seeder:
+
+| Kode | Promo | Minimum belanja |
+| --- | --- | ---: |
+| `BUMALO10` | Diskon 10%, maksimum Rp 150.000 | Rp 500.000 |
+| `LANGKAH50` | Potongan Rp 50.000 | Rp 750.000 |
+| `PEKANBARU25` | Potongan Rp 25.000 | Rp 300.000 |
+
+## Pengujian
+
+Jalankan suite tes dengan:
+
+```powershell
+php artisan test
+```
+
+Konfigurasi PHPUnit saat ini menggunakan database MySQL khusus `laravel_tokobumalo_test`. Siapkan database tes terpisah sebelum menjalankan tes; jangan arahkan konfigurasi tes ke database produksi atau database yang berisi data penting.
 
 ## Reset password admin
 
-Gunakan tautan **Lupa password?** di halaman login admin. Tautan reset memakai konfigurasi email Laravel. Pada konfigurasi lokal dengan mailer `log`, pesan reset ditulis ke `storage/logs/laravel.log`; atur SMTP pada `.env` agar email dikirim ke inbox.
+Gunakan tautan **Lupa password?** di halaman login admin. Secara lokal, mailer `log` menulis tautan reset ke `storage/logs/laravel.log`. Untuk mengirim email sungguhan, konfigurasikan SMTP pada `.env`.
