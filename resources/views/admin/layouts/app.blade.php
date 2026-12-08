@@ -126,6 +126,9 @@
                     <a href="{{ route('admin.orders.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.orders.*') ? 'text-primary!' : '' }}">
                         <span aria-hidden="true">#</span> Pesanan
                     </a>
+                    <a href="{{ route('admin.stock-alerts.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.stock-alerts.*') ? 'text-primary!' : '' }}">
+                        <span aria-hidden="true">↻</span> Permintaan Restock
+                    </a>
                     <a href="{{ route('admin.vouchers.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.vouchers.*') ? 'text-primary!' : '' }}">
                         <span aria-hidden="true">%</span> Voucher Promo
                     </a>

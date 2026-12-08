@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageCo
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\StockAlertController as AdminStockAlertController;
 use App\Http\Controllers\Admin\VoucherController as AdminVoucherController;
 use App\Http\Controllers\AdminPasswordResetController;
 use App\Http\Controllers\AuthController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProductDetailController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\StockAlertController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,6 +37,9 @@ Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('
 
 Route::get('/products', [CatalogController::class, 'index'])->name('products');
 Route::get('/products/{product}', [ProductDetailController::class, 'show'])->name('products.show');
+Route::post('/products/{product}/stock-alerts', [StockAlertController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('stock-alerts.store');
 
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/items', [CartController::class, 'store'])->name('cart.items.store');
@@ -81,6 +86,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::resource('products', AdminProductController::class)->except('show');
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
+    Route::get('/stock-alerts', [AdminStockAlertController::class, 'index'])->name('stock-alerts.index');
+    Route::patch('/stock-alerts/{stockAlert}/handle', [AdminStockAlertController::class, 'handle'])->name('stock-alerts.handle');
     Route::get('/vouchers', [AdminVoucherController::class, 'index'])->name('vouchers.index');
     Route::post('/vouchers', [AdminVoucherController::class, 'store'])->name('vouchers.store');
     Route::patch('/vouchers/{voucher}/toggle', [AdminVoucherController::class, 'toggle'])->name('vouchers.toggle');

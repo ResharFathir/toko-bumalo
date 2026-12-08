@@ -4,27 +4,43 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\ProductSize;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CatalogController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:120'],
             'category' => ['nullable', 'string', 'max:80'],
             'brand' => ['nullable', 'string', 'max:100'],
             'size' => ['nullable', 'string', 'max:20'],
+            'min_price' => ['nullable', 'numeric', 'min:0'],
+            'max_price' => ['nullable', 'numeric', 'min:0'],
             'in_stock' => ['nullable', 'boolean'],
+            'discounted' => ['nullable', 'boolean'],
             'sort' => ['nullable', 'in:latest,price_asc,price_desc,rating'],
         ]);
+
+        if (
+            isset($filters['min_price'], $filters['max_price'])
+            && (float) $filters['max_price'] < (float) $filters['min_price']
+        ) {
+            return back()
+                ->withErrors(['max_price' => 'Harga maksimum harus sama atau lebih tinggi dari harga minimum.'])
+                ->withInput();
+        }
 
         $search = trim($filters['q'] ?? '');
         $category = $filters['category'] ?? '';
         $brand = $filters['brand'] ?? '';
         $size = trim($filters['size'] ?? '');
+        $minPrice = $filters['min_price'] ?? null;
+        $maxPrice = $filters['max_price'] ?? null;
         $inStockOnly = $request->boolean('in_stock');
+        $discountedOnly = $request->boolean('discounted');
         $sort = $filters['sort'] ?? 'latest';
 
         $query = Product::query()
@@ -44,6 +60,9 @@ class CatalogController extends Controller
             })
             ->when($category !== '', fn ($query) => $query->where('category', $category))
             ->when($brand !== '', fn ($query) => $query->where('brand', $brand))
+            ->when($minPrice !== null, fn ($query) => $query->where('price', '>=', $minPrice))
+            ->when($maxPrice !== null, fn ($query) => $query->where('price', '<=', $maxPrice))
+            ->when($discountedOnly, fn ($query) => $query->whereNotNull('compare_at_price')->whereColumn('compare_at_price', '>', 'price'))
             ->when($size !== '', function ($query) use ($size): void {
                 $query->where(function ($subQuery) use ($size): void {
                     $subQuery->whereHas('sizeStocks', fn ($sizeQuery) => $sizeQuery->where('size', $size)->where('stock', '>', 0))
@@ -78,7 +97,10 @@ class CatalogController extends Controller
             'category' => $category,
             'brand' => $brand,
             'size' => $size,
+            'minPrice' => $minPrice,
+            'maxPrice' => $maxPrice,
             'inStockOnly' => $inStockOnly,
+            'discountedOnly' => $discountedOnly,
             'sort' => $sort,
             'brands' => Product::query()->where('is_active', true)->whereNotNull('brand')->distinct()->orderBy('brand')->pluck('brand'),
             'availableSizes' => $availableSizes,

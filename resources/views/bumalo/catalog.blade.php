@@ -56,11 +56,12 @@
         }
         .catalog-filter-grid {
             display: grid;
-            grid-template-columns: minmax(200px, 1.8fr) repeat(3, minmax(120px, 1fr)) minmax(150px, 1fr) auto;
+            grid-template-columns: minmax(200px, 1.8fr) repeat(3, minmax(120px, 1fr)) minmax(150px, 1fr) repeat(2, minmax(120px, .8fr)) auto;
             gap: 10px;
             align-items: center;
         }
         .catalog-filter-grid input[type="search"],
+        .catalog-filter-grid input[type="number"],
         .catalog-filter-grid select {
             height: 44px;
             width: 100%;
@@ -115,7 +116,7 @@
             text-align: center;
         }
 
-        @media (max-width: 1199px) {
+        @media (max-width: 1280px) {
             .catalog-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .catalog-filter-grid .filter-q { grid-column: 1 / -1; }
         }
@@ -138,11 +139,23 @@
                 <p>Jelajahi sepatu olahraga dan kasual untuk pria, wanita, anak-anak, dan unisex.</p>
             @endif
 
+            @php
+                $preservedFilters = array_filter([
+                    'q' => $search,
+                    'brand' => $brand,
+                    'size' => $size,
+                    'min_price' => $minPrice,
+                    'max_price' => $maxPrice,
+                    'in_stock' => $inStockOnly ? 1 : null,
+                    'discounted' => $discountedOnly ? 1 : null,
+                    'sort' => $sort !== 'latest' ? $sort : null,
+                ], fn ($value) => $value !== null && $value !== '');
+            @endphp
             <div class="catalog-category-pills">
-                <a href="{{ route('products', array_filter(['q' => $search, 'brand' => $brand, 'size' => $size, 'sort' => $sort !== 'latest' ? $sort : null])) }}"
+                <a href="{{ route('products', $preservedFilters) }}"
                    class="catalog-pill {{ $category === '' ? 'active' : '' }}">Semua</a>
                 @foreach (['Pria', 'Wanita', 'Anak-anak', 'Unisex'] as $catOption)
-                    <a href="{{ route('products', array_filter(['category' => $catOption, 'q' => $search, 'brand' => $brand, 'size' => $size, 'sort' => $sort !== 'latest' ? $sort : null])) }}"
+                    <a href="{{ route('products', $preservedFilters + ['category' => $catOption]) }}"
                        class="catalog-pill {{ $category === $catOption ? 'active' : '' }}">{{ $catOption }}</a>
                 @endforeach
             </div>
@@ -183,8 +196,15 @@
                         <option value="rating" @selected($sort === 'rating')>Rating Tertinggi</option>
                     </select>
 
+                    <input type="number" name="min_price" value="{{ $minPrice }}" min="0" step="1000" placeholder="Min. harga" aria-label="Harga minimum">
+                    <input type="number" name="max_price" value="{{ $maxPrice }}" min="0" step="1000" placeholder="Maks. harga" aria-label="Harga maksimum">
+
                     <button type="submit"><i class="fa fa-filter mr-1"></i> Terapkan</button>
                 </div>
+
+                @error('max_price')
+                    <div class="text-danger mt-2" role="alert">{{ $message }}</div>
+                @enderror
 
                 <div class="catalog-filter-extra">
                     <div class="d-flex flex-wrap align-items-center" style="gap: 16px;">
@@ -192,7 +212,11 @@
                             <input type="checkbox" name="in_stock" value="1" @checked($inStockOnly) onchange="this.form.submit()">
                             Hanya tampilkan stok tersedia
                         </label>
-                        @if ($search !== '' || $category !== '' || $brand !== '' || $size !== '' || $inStockOnly || $sort !== 'latest')
+                        <label class="catalog-stock-check">
+                            <input type="checkbox" name="discounted" value="1" @checked($discountedOnly) onchange="this.form.submit()">
+                            Hanya tampilkan produk diskon
+                        </label>
+                        @if ($search !== '' || $category !== '' || $brand !== '' || $size !== '' || $minPrice !== null || $maxPrice !== null || $inStockOnly || $discountedOnly || $sort !== 'latest')
                             <a href="{{ route('products') }}" class="catalog-reset-link"><i class="fa fa-times-circle mr-1"></i>Reset semua filter</a>
                         @endif
                     </div>

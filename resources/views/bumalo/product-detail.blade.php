@@ -153,7 +153,13 @@
                     </div>
 
                     <h1 id="product-name" class="detail-title">{{ $product->name }}</h1>
-                    <span class="detail-price">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</span>
+                    <div class="d-flex flex-wrap align-items-baseline" style="gap: 10px;">
+                        <span class="detail-price">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</span>
+                        @if ($product->isDiscounted())
+                            <del class="text-muted" style="font-size: 15px;">Rp {{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</del>
+                            <span class="badge badge-danger">Diskon {{ $product->discountPercentage() }}%</span>
+                        @endif
+                    </div>
 
                     <p class="detail-desc">{{ $product->description ?: 'Sepatu pilihan Bumalo.ID untuk kenyamanan dan performa di setiap langkahmu.' }}</p>
 
@@ -246,6 +252,24 @@
                                 <i class="fa fa-whatsapp" style="color: #25d366;"></i> Tanya Admin
                             </a>
                         </div>
+
+                        @php($soldOutSizes = collect($sizeOptions)->where('stock', 0))
+                        @if ($soldOutSizes->isNotEmpty())
+                            <form method="POST" action="{{ route('stock-alerts.store', $product) }}" class="mt-4 p-3" style="border: 1px solid var(--bumalo-border); border-radius: 12px; background: var(--bumalo-paper);">
+                                @csrf
+                                <strong style="display: block; margin-bottom: 5px;">Minta pemberitahuan restock</strong>
+                                <p class="text-muted mb-3" style="font-size: 12px;">Admin akan menghubungi emailmu saat ukuran tersedia kembali.</p>
+                                <label class="d-block mb-2" for="stock-alert-size" style="font-size: 12px; font-weight: 700;">Ukuran yang habis</label>
+                                <select id="stock-alert-size" name="size" class="form-control mb-2" required>
+                                    @foreach ($soldOutSizes as $option)
+                                        <option value="{{ $option['size'] }}" @selected(old('size') === $option['size'])>EU {{ $option['size'] }}</option>
+                                    @endforeach
+                                </select>
+                                <label class="d-block mb-2" for="stock-alert-email" style="font-size: 12px; font-weight: 700;">Email</label>
+                                <input id="stock-alert-email" type="email" name="email" class="form-control mb-3" value="{{ old('email', auth()->user()?->email) }}" maxlength="255" required>
+                                <button type="submit" class="shop-secondary-button mt-0" style="min-height: 42px;">Kirim permintaan restock</button>
+                            </form>
+                        @endif
                     </div>
                 </section>
             </div>
@@ -363,6 +387,29 @@
                 </div>
                 <div class="modal-body p-4">
                     <p class="text-muted mb-3" style="font-size: 13px;">Ukur panjang telapak kakimu dari tumit hingga ujung jari terpanjang, lalu cocokkan dengan tabel berikut:</p>
+                    <div class="p-3 mb-3" style="border: 1px solid var(--bumalo-border); border-radius: 12px; background: var(--bumalo-paper);">
+                        <label for="usual-shoe-size" class="font-weight-bold" style="font-size: 13px;">Konversi ukuran yang biasa dipakai</label>
+                        <select id="usual-shoe-size" class="form-control mb-2" data-usual-shoe-size>
+                            <option value="">Pilih ukuran EU atau US</option>
+                            <option value="EU 37|US 6.5">EU 37 / US 6.5</option>
+                            <option value="EU 38|US 7">EU 38 / US 7</option>
+                            <option value="EU 39|US 7.5">EU 39 / US 7.5</option>
+                            <option value="EU 40|US 8">EU 40 / US 8</option>
+                            <option value="EU 41|US 8.5">EU 41 / US 8.5</option>
+                            <option value="EU 42|US 9">EU 42 / US 9</option>
+                            <option value="EU 43|US 10">EU 43 / US 10</option>
+                            <option value="EU 44|US 10.5">EU 44 / US 10.5</option>
+                        </select>
+                        <p class="mb-3" style="font-size: 12px;" aria-live="polite" data-usual-size-result></p>
+
+                        <label for="foot-length" class="font-weight-bold" style="font-size: 13px;">Rekomendasi dari panjang kaki (cm)</label>
+                        <div class="d-flex" style="gap: 8px;">
+                            <input id="foot-length" type="number" class="form-control" min="18" max="27.5" step="0.1" placeholder="Contoh: 25.0" data-foot-length>
+                            <button type="button" class="shop-primary-button" style="min-width: 115px; min-height: 42px;" data-size-recommend>Hitung</button>
+                        </div>
+                        <p class="mt-2 mb-0" style="font-size: 12px;" aria-live="polite" data-foot-length-result></p>
+                    </div>
+                    <p class="text-muted mb-3" style="font-size: 12px;">Perkiraan bersifat umum. Bentuk kaki dan ukuran tiap merek dapat berbeda; cek panduan khusus merek bila tersedia.</p>
                     <table class="table table-sm table-bordered mb-0" style="font-size: 13px;">
                         <thead class="thead-light">
                             <tr><th>EU</th><th>US</th><th>Panjang Kaki (cm)</th></tr>
@@ -425,6 +472,53 @@
             });
 
             syncStock();
+        })();
+
+        (() => {
+            const conversions = [
+                { eu: 37, us: '6.5', cm: 23.5 },
+                { eu: 38, us: '7', cm: 24 },
+                { eu: 39, us: '7.5', cm: 24.5 },
+                { eu: 40, us: '8', cm: 25.5 },
+                { eu: 41, us: '8.5', cm: 26 },
+                { eu: 42, us: '9', cm: 26.5 },
+                { eu: 43, us: '10', cm: 27.5 },
+                { eu: 44, us: '10.5', cm: 28 },
+            ];
+            const usualSize = document.querySelector('[data-usual-shoe-size]');
+            const usualResult = document.querySelector('[data-usual-size-result]');
+            const footLength = document.querySelector('[data-foot-length]');
+            const footResult = document.querySelector('[data-foot-length-result]');
+            const recommendButton = document.querySelector('[data-size-recommend]');
+
+            usualSize?.addEventListener('change', () => {
+                if (!usualResult) return;
+                usualResult.textContent = usualSize.value
+                    ? `Konversi perkiraan: ${usualSize.value.replace('|', ' = ')}.`
+                    : '';
+            });
+
+            recommendButton?.addEventListener('click', () => {
+                const length = Number(footLength?.value);
+
+                if (!footResult) return;
+                if (!Number.isFinite(length) || length < 18 || length > 27.5 || (length > 20.5 && length < 23)) {
+                    footResult.textContent = 'Masukkan 18–20,5 cm untuk anak atau 23–27,5 cm untuk dewasa.';
+                    return;
+                }
+
+                if (length <= 20.5) {
+                    const childSize = Math.round(29 + ((length - 18) / 2.5) * 4);
+                    footResult.textContent = `Rekomendasi perkiraan anak: EU ${childSize} (rentang tabel EU 29–33).`;
+                    return;
+                }
+
+                const targetLength = length + 0.5;
+                const recommended = conversions.reduce((closest, option) =>
+                    Math.abs(option.cm - targetLength) < Math.abs(closest.cm - targetLength) ? option : closest
+                );
+                footResult.textContent = `Rekomendasi perkiraan: EU ${recommended.eu} (US ${recommended.us}).`;
+            });
         })();
     </script>
 @endpush

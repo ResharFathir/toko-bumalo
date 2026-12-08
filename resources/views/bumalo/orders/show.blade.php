@@ -166,6 +166,15 @@
 
                     <div class="order-info-box mb-3">
                         <strong>Pengiriman:</strong> {{ $shippingLabel }}<br>
+                        @if ($order->courier_name)
+                            <strong>Kurir:</strong> {{ $order->courier_name }}<br>
+                        @endif
+                        @if ($order->tracking_number)
+                            <strong>Nomor resi:</strong> {{ $order->tracking_number }}<br>
+                        @endif
+                        @if ($order->tracking_url)
+                            <a href="{{ $order->tracking_url }}" target="_blank" rel="noopener noreferrer">Lacak paket</a><br>
+                        @endif
                         <strong>Pembayaran:</strong> {{ $order->payment_method === 'cod' ? 'Bayar di Tempat / Ambil di Toko (COD)' : 'Transfer Bank Manual' }}<br>
                         <strong>Status Bayar:</strong> {{ $order->paymentStatusLabel() }}
                     </div>

@@ -37,5 +37,24 @@ class ProductSeeder extends Seeder
 
             $product->sizeStocks()->whereNotIn('size', $sizes)->delete();
         }
+
+        $additionalProducts = Product::factory()
+            ->count(max(0, 100 - Product::query()->count()))
+            ->create();
+
+        foreach ($additionalProducts as $product) {
+            $stockPerSize = intdiv($product->stock, count($product->sizes));
+            $remainingStock = $product->stock % count($product->sizes);
+            $sizeStocks = [];
+
+            foreach ($product->sizes as $index => $size) {
+                $sizeStocks[] = [
+                    'size' => $size,
+                    'stock' => $stockPerSize + ($index < $remainingStock ? 1 : 0),
+                ];
+            }
+
+            $product->sizeStocks()->createMany($sizeStocks);
+        }
     }
 }

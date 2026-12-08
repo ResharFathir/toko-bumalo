@@ -35,6 +35,7 @@
             <label class="product-field">Brand<input class="form-control admin-input" name="brand" value="{{ old('brand', $product->brand) }}" maxlength="100" required></label>
             <label class="product-field">Kategori<select class="form-control admin-input" name="category" required>@foreach (['Pria', 'Wanita', 'Anak-anak', 'Unisex'] as $category)<option value="{{ $category }}" @selected(old('category', $product->category) === $category)>{{ $category }}</option>@endforeach</select></label>
             <label class="product-field">Harga (Rupiah)<input class="form-control admin-input" type="number" name="price" value="{{ old('price', $product->price) }}" min="0" step="1000" required></label>
+            <label class="product-field">Harga sebelum diskon (opsional)<input class="form-control admin-input" type="number" name="compare_at_price" value="{{ old('compare_at_price', $product->compare_at_price) }}" min="0" step="1000"><span class="field-help">Isi lebih tinggi dari harga jual untuk menampilkan label diskon.</span></label>
             <div class="product-field field-wide">
                 <div><span>Ukuran dan stok</span><span class="field-help">Atur jumlah stok untuk setiap ukuran. Total stok produk dihitung otomatis.</span></div>
                 @if ($hasLegacyStock)

@@ -114,35 +114,6 @@
             object-fit: cover;
             box-shadow: 0 28px 68px rgba(36, 28, 20, .18);
         }
-        .home-floating-card {
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            max-width: 270px;
-            padding: 15px 18px;
-            border: 1px solid rgba(255, 255, 255, .9);
-            border-radius: 16px;
-            background: rgba(255, 255, 255, .95);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 18px 42px rgba(30, 29, 26, .14);
-        }
-        .home-floating-card i {
-            width: 42px;
-            height: 42px;
-            flex: 0 0 42px;
-            border-radius: 12px;
-            background: var(--bumalo-accent-soft);
-            color: var(--bumalo-accent);
-            display: grid;
-            place-items: center;
-            font-size: 17px;
-        }
-        .home-floating-card strong { display: block; font-size: 13px; color: var(--bumalo-ink); }
-        .home-floating-card span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--bumalo-muted); }
-
         .home-benefits {
             padding: 24px 0;
             background: #fff;
@@ -339,14 +310,7 @@
 
                 <div class="col-lg-6">
                     <div class="home-hero-visual">
-                        <img class="home-hero-photo" src="{{ asset('assets/images/single-product-01.jpg') }}" alt="Koleksi sepatu pilihan Bumalo.ID">
-                        <div class="home-floating-card">
-                            <i class="fa fa-shield" aria-hidden="true"></i>
-                            <div>
-                                <strong>Stok Terjamin & Jelas</strong>
-                                <span>Pilih ukuran favoritmu tanpa ragu</span>
-                            </div>
-                        </div>
+                        <img class="home-hero-photo" src="{{ asset('assets/images/single-product-02.jpg') }}" alt="Sepatu Bumalo untuk gaya sehari-hari">
                     </div>
                 </div>
             </div>

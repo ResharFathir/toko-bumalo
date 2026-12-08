@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'brand', 'category', 'price', 'stock', 'sizes', 'description', 'image', 'is_active'])]
+#[Fillable(['name', 'brand', 'category', 'price', 'compare_at_price', 'stock', 'sizes', 'description', 'image', 'is_active'])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
@@ -27,6 +27,25 @@ class Product extends Model
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function stockAlerts(): HasMany
+    {
+        return $this->hasMany(StockAlert::class);
+    }
+
+    public function isDiscounted(): bool
+    {
+        return $this->compare_at_price !== null && (float) $this->compare_at_price > (float) $this->price;
+    }
+
+    public function discountPercentage(): int
+    {
+        if (! $this->isDiscounted()) {
+            return 0;
+        }
+
+        return (int) round((1 - (float) $this->price / (float) $this->compare_at_price) * 100);
     }
 
     public function imageUrl(): string
@@ -91,6 +110,7 @@ class Product extends Model
     {
         return [
             'price' => 'decimal:2',
+            'compare_at_price' => 'decimal:2',
             'stock' => 'integer',
             'sizes' => 'array',
             'is_active' => 'boolean',

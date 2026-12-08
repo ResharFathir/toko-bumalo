@@ -501,6 +501,23 @@
             font-size: 16px;
             font-weight: 800;
         }
+        .bumalo-card-original-price {
+            display: block;
+            color: var(--bumalo-muted);
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: line-through;
+        }
+        .bumalo-card-discount {
+            display: inline-block;
+            margin-top: 3px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: #fff0ec;
+            color: #b9432b;
+            font-size: 10px;
+            font-weight: 800;
+        }
         .bumalo-card-cta {
             display: inline-flex;
             align-items: center;

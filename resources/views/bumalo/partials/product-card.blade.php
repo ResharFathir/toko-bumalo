@@ -67,7 +67,13 @@
         @endif
 
         <div class="bumalo-card-footer">
-            <span class="bumalo-card-price">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</span>
+            <span class="bumalo-card-price">
+                Rp {{ number_format((float) $product->price, 0, ',', '.') }}
+                @if ($product->isDiscounted())
+                    <span class="bumalo-card-original-price">Rp {{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</span>
+                    <span class="bumalo-card-discount">-{{ $product->discountPercentage() }}%</span>
+                @endif
+            </span>
             <a href="{{ route('products.show', $product) }}" class="bumalo-card-cta">
                 Detail <i class="fa fa-arrow-right" aria-hidden="true"></i>
             </a>

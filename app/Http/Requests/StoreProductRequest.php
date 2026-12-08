@@ -44,6 +44,7 @@ class StoreProductRequest extends FormRequest
             'brand' => ['required', 'string', 'max:100'],
             'category' => ['required', 'string', 'max:80'],
             'price' => ['required', 'numeric', 'min:0', 'max:9999999999'],
+            'compare_at_price' => ['nullable', 'numeric', 'gt:price', 'max:9999999999'],
             'size_stocks' => ['required', 'array', 'min:1', 'max:20'],
             'size_stocks.*.size' => ['required', 'string', 'max:20', 'distinct:ignore_case'],
             'size_stocks.*.stock' => ['required', 'integer', 'min:0', 'max:1000000'],

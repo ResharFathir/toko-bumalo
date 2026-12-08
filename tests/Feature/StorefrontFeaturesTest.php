@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use App\Models\Voucher;
+use Database\Seeders\ProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
@@ -278,5 +279,16 @@ class StorefrontFeaturesTest extends TestCase
         $this->actingAs($admin)->get(route('admin.orders.index'))->assertOk();
         $this->actingAs($admin)->get(route('admin.vouchers.index'))->assertOk();
         $this->actingAs($admin)->get(route('admin.messages.index'))->assertOk();
+    }
+
+    public function test_product_seeder_keeps_at_least_100_products_when_run_repeatedly(): void
+    {
+        Product::factory()->count(12)->create();
+
+        $this->seed(ProductSeeder::class);
+        $this->assertDatabaseCount('products', 100);
+
+        $this->seed(ProductSeeder::class);
+        $this->assertDatabaseCount('products', 100);
     }
 }

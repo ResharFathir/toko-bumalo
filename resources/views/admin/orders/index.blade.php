@@ -17,13 +17,15 @@
         .admin-order-item strong { display: block; margin-bottom: 3px; color: #f4f6ff; font-weight: 600; }
         .admin-order-item small { color: #94a3c8; }
         .admin-order-address { color: #aeb9e1; font-size: 12px; line-height: 1.7; white-space: pre-line; }
-        .admin-order-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 9px; margin-top: 15px; }
+        .admin-order-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 9px; margin-top: 15px; }
+        .admin-order-actions label { display: grid; gap: 6px; color: #aeb9e1; font-size: 11px; }
         .admin-order-actions select { min-height: 40px; }
+        .admin-order-actions .tracking-submit { grid-column: 1 / -1; }
         .admin-order-status { display: inline-block; padding: 6px 9px; border: 1px solid rgba(169,187,236,.2); border-radius: 20px; color: #dce4ff; font-size: 11px; white-space: nowrap; }
         .admin-proof-box { margin-top: 12px; padding: 10px; border-radius: 10px; border: 1px solid rgba(169,187,236,.2); background: rgba(7,14,34,.35); }
         .admin-proof-box img { max-width: 180px; max-height: 140px; border-radius: 8px; object-fit: cover; display: block; margin-top: 6px; }
         @media (max-width: 720px) { .admin-order-body { grid-template-columns: 1fr; } .admin-order-head { flex-direction: column; } }
-        @media (max-width: 520px) { .admin-order-filter { align-items: stretch; flex-direction: column; } .admin-order-actions { grid-template-columns: 1fr; } }
+        @media (max-width: 520px) { .admin-order-filter { align-items: stretch; flex-direction: column; } .admin-order-actions { grid-template-columns: 1fr; } .admin-order-actions .tracking-submit { grid-column: auto; } }
     </style>
 
     <form class="card admin-order-filter" method="GET" action="{{ route('admin.orders.index') }}">
@@ -41,6 +43,10 @@
         <button class="btn btn-primary" type="submit">Terapkan</button>
         <a class="btn btn-subtle-neutral" href="{{ route('admin.orders.index') }}">Reset</a>
     </form>
+
+    @if ($errors->any())
+        <div class="notice mb-5 text-sm text-danger" role="alert">{{ $errors->first() }}</div>
+    @endif
 
     @php($statusLabels = \App\Models\Order::STATUS_LABELS)
     @forelse ($orders as $order)
@@ -84,17 +90,30 @@
 
                     <form class="admin-order-actions" method="POST" action="{{ route('admin.orders.status', $order) }}">
                         @csrf @method('PATCH')
-                        <select class="form-control admin-input" name="status" aria-label="Status pesanan {{ $order->order_number }}" @disabled($order->status === 'cancelled')>
-                            @foreach ($statusLabels as $value => $label)
-                                <option value="{{ $value }}" @selected($order->status === $value)>{{ $label }}</option>
-                            @endforeach
-                        </select>
-                        <select class="form-control admin-input" name="payment_status" aria-label="Status pembayaran {{ $order->order_number }}" @disabled($order->status === 'cancelled')>
-                            @foreach (['pending' => 'Pembayaran menunggu', 'paid' => 'Lunas', 'refunded' => 'Dikembalikan'] as $value => $label)
-                                <option value="{{ $value }}" @selected($order->payment_status === $value)>{{ $label }}</option>
-                            @endforeach
-                        </select>
-                        @if ($order->status !== 'cancelled')<button class="btn btn-primary" type="submit">Simpan status</button>@endif
+                        <label>Status pesanan
+                            <select class="form-control admin-input" name="status" aria-label="Status pesanan {{ $order->order_number }}" @disabled($order->status === 'cancelled')>
+                                @foreach ($statusLabels as $value => $label)
+                                    <option value="{{ $value }}" @selected($order->status === $value)>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </label>
+                        <label>Status pembayaran
+                            <select class="form-control admin-input" name="payment_status" aria-label="Status pembayaran {{ $order->order_number }}" @disabled($order->status === 'cancelled')>
+                                @foreach (['pending' => 'Pembayaran menunggu', 'paid' => 'Lunas', 'refunded' => 'Dikembalikan'] as $value => $label)
+                                    <option value="{{ $value }}" @selected($order->payment_status === $value)>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </label>
+                        <label>Kurir
+                            <input class="form-control admin-input" name="courier_name" value="{{ $order->courier_name }}" maxlength="120" placeholder="Contoh: JNE" @disabled($order->status === 'cancelled')>
+                        </label>
+                        <label>Nomor resi
+                            <input class="form-control admin-input" name="tracking_number" value="{{ $order->tracking_number }}" maxlength="100" @disabled($order->status === 'cancelled')>
+                        </label>
+                        <label>URL pelacakan (HTTPS)
+                            <input class="form-control admin-input" type="url" name="tracking_url" value="{{ $order->tracking_url }}" maxlength="2048" placeholder="https://..." @disabled($order->status === 'cancelled')>
+                        </label>
+                        @if ($order->status !== 'cancelled')<button class="btn btn-primary tracking-submit" type="submit">Simpan status & pelacakan</button>@endif
                     </form>
                 </div>
             </div>

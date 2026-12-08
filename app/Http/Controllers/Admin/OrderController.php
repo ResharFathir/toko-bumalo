@@ -49,6 +49,9 @@ class OrderController extends Controller
         $data = $request->validate([
             'status' => ['required', 'in:'.implode(',', self::STATUSES)],
             'payment_status' => ['required', 'in:pending,paid,refunded'],
+            'courier_name' => ['nullable', 'string', 'max:120'],
+            'tracking_number' => ['nullable', 'string', 'max:100'],
+            'tracking_url' => ['nullable', 'url', 'starts_with:https://', 'max:2048'],
         ]);
 
         DB::transaction(function () use ($order, $data): void {
@@ -88,6 +91,9 @@ class OrderController extends Controller
             $lockedOrder->update([
                 'status' => $newStatus,
                 'payment_status' => $data['payment_status'],
+                'courier_name' => $data['courier_name'] ?? null,
+                'tracking_number' => $data['tracking_number'] ?? null,
+                'tracking_url' => $data['tracking_url'] ?? null,
             ]);
         });
 
