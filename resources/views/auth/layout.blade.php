@@ -29,7 +29,6 @@
         .auth-legal { margin: 18px 0 0; color: #8492b7; font-size: 12px; text-align: center; }
         .auth-link { color: #db7bff; text-decoration: none; }
         .auth-link:hover { text-decoration: underline; }
-        .auth-forgot-link { justify-self: end; font-size: 12px; }
         .password-field { position: relative; }
         .password-field { display: block; width: 100%; }
         .password-field .auth-input { padding-right: 100px !important; }

@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StockAlertController as AdminStockAlertController;
 use App\Http\Controllers\Admin\VoucherController as AdminVoucherController;
-use App\Http\Controllers\AdminPasswordResetController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
@@ -73,10 +72,6 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.store');
     Route::get('/admin/login', [AuthController::class, 'adminLoginForm'])->name('admin.login');
     Route::post('/admin/login', [AuthController::class, 'adminLogin'])->middleware('throttle:5,1')->name('admin.login.store');
-    Route::get('/admin/password/reset', [AdminPasswordResetController::class, 'requestForm'])->name('password.request');
-    Route::post('/admin/password/email', [AdminPasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
-    Route::get('/admin/password/reset/{token}', [AdminPasswordResetController::class, 'resetForm'])->name('password.reset');
-    Route::post('/admin/password/reset', [AdminPasswordResetController::class, 'reset'])->middleware('throttle:5,1')->name('password.update');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');

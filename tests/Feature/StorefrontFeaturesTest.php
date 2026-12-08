@@ -281,6 +281,18 @@ class StorefrontFeaturesTest extends TestCase
         $this->actingAs($admin)->get(route('admin.messages.index'))->assertOk();
     }
 
+    public function test_admin_login_hides_password_reset_and_reset_routes_return_404(): void
+    {
+        $this->get(route('admin.login'))
+            ->assertOk()
+            ->assertDontSee('Lupa password?');
+
+        $this->get('/admin/password/reset')->assertNotFound();
+        $this->post('/admin/password/email')->assertNotFound();
+        $this->get('/admin/password/reset/example-token')->assertNotFound();
+        $this->post('/admin/password/reset')->assertNotFound();
+    }
+
     public function test_product_seeder_keeps_at_least_100_products_when_run_repeatedly(): void
     {
         Product::factory()->count(12)->create();
