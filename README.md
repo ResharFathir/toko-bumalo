@@ -7,8 +7,8 @@ Bumalo.ID adalah aplikasi toko online sepatu olahraga dan kasual berbasis Larave
 ### Alur pelanggan
 
 1. **Menemukan produk**
-   - Pengunjung melihat halaman beranda atau katalog.
-   - Katalog menyediakan pencarian serta filter kategori, brand, ukuran, stok tersedia, rentang harga, dan produk diskon. Produk juga dapat diurutkan.
+   - Pengunjung melihat halaman beranda atau katalog. Slider produk di beranda berjalan otomatis dan menghormati preferensi pengurangan animasi pada perangkat.
+   - Katalog menyediakan pencarian serta filter kategori, brand, ukuran, stok tersedia, rentang harga, dan produk diskon. Produk juga dapat diurutkan dan ditampilkan dalam halaman berisi 12 produk.
    - Pengunjung dapat membandingkan maksimal empat produk berdasarkan brand, kategori, harga, rating, dan stok tiap ukuran. Stok disusun dalam matriks ukuran bersama dan harga terendah ditandai. Daftar perbandingan disimpan di session browser.
    - Pengunjung membuka halaman detail untuk melihat foto, harga, stok per ukuran, ulasan, dan produk serupa.
 2. **Memilih ukuran**
@@ -48,9 +48,9 @@ Biaya dan estimasi merupakan nilai yang dikonfigurasi aplikasi; admin dapat meng
 Admin masuk dari `/admin/login`. Area admin dibatasi untuk akun dengan peran `admin`, dan mencakup:
 
 - **Dashboard** — ringkasan operasional toko.
-- **Produk** — membuat, mengubah, menonaktifkan, dan menghapus produk; mengelola nama, brand, kategori, foto, harga jual, harga sebelum diskon, serta stok tiap ukuran.
-- **Slider beranda** — memilih produk aktif untuk ditampilkan, mengatur urutan, menonaktifkan, mengubah, dan menghapus slide.
-- **Pesanan** — mencari dan memfilter pesanan, memperbarui status pesanan/pembayaran, serta memasukkan detail pelacakan.
+- **Produk** — membuat, mengubah, menonaktifkan, dan menghapus produk; mengelola nama, brand, kategori, foto, harga jual, harga sebelum diskon, serta stok tiap ukuran. Daftar produk dibagi menjadi 10 produk per halaman dan filter tetap diterapkan saat berpindah halaman.
+- **Slider beranda** — memilih produk aktif untuk slider otomatis, mengatur urutan, menonaktifkan, mengubah, dan menghapus slide.
+- **Pesanan** — mencari dan memfilter pesanan, memperbarui status pesanan/pembayaran, serta memasukkan detail pelacakan. Jika pesanan sudah selesai dan pembayaran lunas, kedua status dikunci; informasi kurir dan pelacakan masih dapat diperbarui.
 - **Permintaan restock** — melihat email dan ukuran yang diminta pelanggan, lalu menandai permintaan sebagai telah ditindaklanjuti.
 - **Voucher promo** — membuat, mengaktifkan/nonaktifkan, dan menghapus voucher.
 - **Pesan pelanggan** — membaca, menandai telah dibaca, dan menghapus pesan kontak.
@@ -58,12 +58,14 @@ Admin masuk dari `/admin/login`. Area admin dibatasi untuk akun dengan peran `ad
 ## Aturan bisnis utama
 
 - Hanya produk aktif yang ditampilkan dan dapat dibeli.
+- Tombol aksi utama dilengkapi ikon kontekstual untuk membantu pengguna mengenali fungsinya.
 - Harga katalog dan rincian produk menggunakan harga jual. Harga sebelum diskon yang lebih tinggi digunakan untuk menampilkan label dan filter diskon.
 - Stok produk merupakan total stok seluruh ukuran; stok setiap ukuran menjadi acuan ketika menambahkan ke keranjang dan checkout.
 - Stok diperiksa ulang saat checkout untuk mencegah pembelian melebihi stok atau menggunakan harga yang sudah berubah.
 - Voucher dapat berupa potongan persentase atau nominal. Voucher mengikuti masa berlaku, kuota penggunaan, minimum belanja, dan batas maksimum diskon jika diatur.
 - Status pesanan: `pending` (menunggu konfirmasi), `confirmed` (diproses), `shipped` (dikirim), `completed` (selesai), dan `cancelled` (dibatalkan).
 - Status pembayaran: `pending`, `paid`, atau `refunded`.
+- Saat status pesanan `completed` dan pembayaran `paid`, status pesanan maupun pembayaran tidak dapat diubah lagi, baik dari formulir admin maupun melalui request langsung. Detail kurir dan pelacakan tetap dapat diperbarui.
 - Permintaan restock hanya untuk ukuran yang memang milik produk dan stoknya habis. Data permintaan hanya dikelola melalui area admin.
 - Tautan pelacakan pesanan menerima URL HTTPS agar tautan yang ditampilkan kepada pelanggan menggunakan koneksi aman.
 
