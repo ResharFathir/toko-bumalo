@@ -9,6 +9,7 @@ Bumalo.ID adalah aplikasi toko online sepatu olahraga dan kasual berbasis Larave
 1. **Menemukan produk**
    - Pengunjung melihat halaman beranda atau katalog.
    - Katalog menyediakan pencarian serta filter kategori, brand, ukuran, stok tersedia, rentang harga, dan produk diskon. Produk juga dapat diurutkan.
+   - Pengunjung dapat membandingkan maksimal empat produk berdasarkan brand, kategori, harga, rating, dan stok tiap ukuran. Stok disusun dalam matriks ukuran bersama dan harga terendah ditandai. Daftar perbandingan disimpan di session browser.
    - Pengunjung membuka halaman detail untuk melihat foto, harga, stok per ukuran, ulasan, dan produk serupa.
 2. **Memilih ukuran**
    - Stok dikelola untuk setiap ukuran; ukuran yang stoknya habis tidak bisa dimasukkan ke keranjang.
@@ -48,6 +49,7 @@ Admin masuk dari `/admin/login`. Area admin dibatasi untuk akun dengan peran `ad
 
 - **Dashboard** — ringkasan operasional toko.
 - **Produk** — membuat, mengubah, menonaktifkan, dan menghapus produk; mengelola nama, brand, kategori, foto, harga jual, harga sebelum diskon, serta stok tiap ukuran.
+- **Slider beranda** — memilih produk aktif untuk ditampilkan, mengatur urutan, menonaktifkan, mengubah, dan menghapus slide.
 - **Pesanan** — mencari dan memfilter pesanan, memperbarui status pesanan/pembayaran, serta memasukkan detail pelacakan.
 - **Permintaan restock** — melihat email dan ukuran yang diminta pelanggan, lalu menandai permintaan sebagai telah ditindaklanjuti.
 - **Voucher promo** — membuat, mengaktifkan/nonaktifkan, dan menghapus voucher.
@@ -71,13 +73,14 @@ Admin masuk dari `/admin/login`. Area admin dibatasi untuk akun dengan peran `ad
 | --- | --- | --- |
 | Beranda dan katalog | `/`, `/products` | Publik |
 | Detail produk | `/products/{product}` | Publik |
+| Perbandingan produk | `/compare` | Publik |
 | Permintaan restock | `POST /products/{product}/stock-alerts` | Publik, dibatasi rate limit |
 | Keranjang | `/cart` | Publik |
 | Registrasi dan login pelanggan | `/register`, `/login` | Pengunjung |
 | Checkout dan pesanan | `/checkout`, `/orders` | Pelanggan masuk |
 | Profil dan wishlist | `/profile`, `/wishlist` | Pelanggan masuk |
 | Login dan dashboard admin | `/admin/login`, `/admin` | Admin |
-| Pengelolaan katalog dan pesanan | `/admin/products`, `/admin/orders` | Admin |
+| Pengelolaan katalog, slider, dan pesanan | `/admin/products`, `/admin/home-slides`, `/admin/orders` | Admin |
 | Permintaan restock admin | `/admin/stock-alerts` | Admin |
 | Voucher dan pesan | `/admin/vouchers`, `/admin/messages` | Admin |
 
@@ -99,6 +102,8 @@ Route lengkap berada di `routes/web.php`.
 - **Users** — akun pelanggan dan admin, dibedakan oleh peran.
 - **Products** dan **Product sizes** — informasi katalog, harga, harga pembanding, serta stok per ukuran.
 - **Carts** — keranjang belanja disimpan di session browser sebelum checkout.
+- **Perbandingan produk** — daftar produk yang akan dibandingkan disimpan di session browser, tanpa integrasi eksternal.
+- **Slider beranda** — pilihan produk aktif dan urutannya disimpan pada tabel `home_slides`, lalu dikelola admin.
 - **Orders** dan **Order items** — snapshot transaksi, item, harga, status, pembayaran, dan pelacakan.
 - **Vouchers** — kode promo, jenis/nilai diskon, syarat belanja, masa berlaku, serta batas pemakaian.
 - **Stock alerts** — permintaan pemberitahuan ukuran habis dan catatan tindak lanjut admin.
@@ -138,13 +143,15 @@ Buka URL yang ditampilkan oleh `php artisan serve` (biasanya `http://127.0.0.1:8
 
 ### Database dan seeder
 
-`php artisan migrate --seed` menjalankan migrasi dan `DatabaseSeeder`. Seeder membuat akun contoh, voucher contoh, serta memastikan katalog memiliki **minimal 100 produk**. Jika migrasi sudah dijalankan dan hanya perlu mengisi katalog:
+`php artisan migrate --seed` menjalankan migrasi dan `DatabaseSeeder`. Seeder membuat akun dan voucher contoh, memastikan katalog memiliki minimal 100 produk, menambahkan **200 produk demo perbandingan**, serta menyiapkan slide awal dari empat produk aktif pertama. Migrasi juga mengganti nama placeholder produk demo lama tanpa menghapus datanya. Admin dapat mengganti produk, mengatur urutan, menonaktifkan, atau menghapus slide tersebut. Pada database baru, jumlah produk menjadi minimal 300. Seeder demo dapat dijalankan berulang tanpa membuat duplikat.
 
 ```powershell
 php artisan db:seed --class="Database\Seeders\ProductSeeder" --no-interaction
+php artisan db:seed --class="Database\Seeders\ComparisonProductSeeder" --no-interaction
+php artisan db:seed --class="Database\Seeders\HomeSlideSeeder" --no-interaction
 ```
 
-Seeder produk dirancang untuk dapat dijalankan ulang dan menambah produk bila jumlahnya belum mencapai 100. Jangan gunakan `php artisan migrate:fresh` pada database yang berisi data penting karena perintah tersebut menghapus semua tabel dan data.
+`ProductSeeder` menambah produk bila jumlah katalog belum mencapai 100; `ComparisonProductSeeder` menambahkan 200 produk demo dengan ukuran dan stok per ukuran; `HomeSlideSeeder` menyiapkan slide awal jika belum ada. Jangan gunakan `php artisan migrate:fresh` pada database yang berisi data penting karena perintah tersebut menghapus semua tabel dan data.
 
 ### Akun dan voucher contoh
 

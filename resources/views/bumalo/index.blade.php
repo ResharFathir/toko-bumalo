@@ -106,13 +106,113 @@
         .home-hero-stat span { font-size: 12.5px; color: var(--bumalo-muted); }
 
         .home-hero-visual { position: relative; padding: 10px 10px 26px 26px; }
+        .home-hero-slider { position: relative; }
+        .home-hero-stage {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            border-radius: 24px;
+            background: #e5e1dc;
+            box-shadow: 0 28px 68px rgba(36, 28, 20, .18);
+        }
+        .home-hero-slide {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .55s ease, visibility .55s ease;
+        }
+        .home-hero-slide.is-active { z-index: 1; opacity: 1; visibility: visible; }
         .home-hero-photo {
             display: block;
             width: 100%;
-            height: 450px;
-            border-radius: 24px;
+            height: 100%;
             object-fit: cover;
-            box-shadow: 0 28px 68px rgba(36, 28, 20, .18);
+        }
+        .home-hero-caption {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 13px;
+            border: 1px solid rgba(255, 255, 255, .55);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .88);
+            color: var(--bumalo-ink);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            max-width: calc(100% - 40px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            box-shadow: 0 8px 22px rgba(30, 29, 26, .12);
+            backdrop-filter: blur(10px);
+        }
+        .home-hero-caption::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--bumalo-accent);
+            content: '';
+        }
+        .home-slider-arrow {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            transform: translateY(-50%);
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .7);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .92);
+            color: var(--bumalo-ink);
+            box-shadow: 0 8px 22px rgba(30, 29, 26, .15);
+            cursor: pointer;
+            transition: color .2s ease, background .2s ease, transform .2s ease;
+        }
+        .home-slider-arrow:hover {
+            transform: translateY(-50%) scale(1.06);
+            background: var(--bumalo-ink);
+            color: #fff;
+        }
+        .home-slider-arrow:focus-visible,
+        .home-slider-dot:focus-visible {
+            outline: 3px solid var(--bumalo-accent);
+            outline-offset: 3px;
+        }
+        .home-slider-arrow svg { width: 17px; height: 17px; }
+        .home-slider-prev { left: 16px; }
+        .home-slider-next { right: 16px; }
+        .home-slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 15px;
+        }
+        .home-slider-dots { display: flex; align-items: center; gap: 7px; }
+        .home-slider-dot {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: #d6cec4;
+            cursor: pointer;
+            transition: width .25s ease, background .25s ease;
+        }
+        .home-slider-dot.is-active { width: 24px; background: var(--bumalo-accent); }
+        @media (prefers-reduced-motion: reduce) {
+            .home-hero-slide,
+            .home-slider-arrow,
+            .home-slider-dot { transition: none; }
         }
         .home-benefits {
             padding: 24px 0;
@@ -249,13 +349,17 @@
         @media (max-width: 991px) {
             .home-hero { padding: 42px 0 54px; }
             .home-hero-visual { padding: 12px 0 22px; margin-top: 28px; }
-            .home-hero-photo { height: 340px; }
+            .home-hero-stage { height: 340px; }
             .home-section { padding: 54px 0; }
         }
         @media (max-width: 575px) {
             .home-search { flex-direction: column; padding: 8px; }
             .home-search button { width: 100%; }
-            .home-hero-photo { height: 270px; }
+            .home-hero-stage { height: 270px; border-radius: 18px; }
+            .home-hero-caption { top: 13px; left: 13px; padding: 8px 11px; font-size: 10px; }
+            .home-slider-arrow { width: 36px; height: 36px; }
+            .home-slider-prev { left: 11px; }
+            .home-slider-next { right: 11px; }
             .home-section-head { flex-direction: column; align-items: flex-start; }
             .home-category-card { height: 215px; }
             .home-story-card { padding: 26px 20px; }
@@ -271,7 +375,7 @@
     <section class="home-hero">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-6">
+                <div class="{{ $homeSlides->isEmpty() ? 'col-lg-12' : 'col-lg-6' }}">
                     <span class="home-eyebrow">Bumalo.ID · Pekanbaru</span>
                     <h1>Langkah nyaman, <span>gaya makin yakin.</span></h1>
                     <p class="home-hero-lead">
@@ -308,11 +412,49 @@
                     </div>
                 </div>
 
-                <div class="col-lg-6">
-                    <div class="home-hero-visual">
-                        <img class="home-hero-photo" src="{{ asset('assets/images/single-product-02.jpg') }}" alt="Sepatu Bumalo untuk gaya sehari-hari">
+                @if ($homeSlides->isNotEmpty())
+                    <div class="col-lg-6">
+                        <div class="home-hero-visual">
+                            <div class="home-hero-slider" data-home-slider role="region" aria-roledescription="carousel" aria-label="Produk pilihan Bumalo">
+                                <div class="home-hero-stage" aria-live="off">
+                                    @foreach ($homeSlides as $slideIndex => $homeSlide)
+                                        <figure class="home-hero-slide {{ $slideIndex === 0 ? 'is-active' : '' }}" data-home-slide aria-roledescription="slide" aria-label="{{ $homeSlide->product->name }}" aria-hidden="{{ $slideIndex === 0 ? 'false' : 'true' }}">
+                                            <img class="home-hero-photo" src="{{ $homeSlide->product->imageUrl() }}" alt="{{ $homeSlide->product->name }}" @if ($slideIndex === 0) fetchpriority="high" @else loading="lazy" @endif>
+                                            <figcaption class="home-hero-caption">{{ $homeSlide->product->name }}</figcaption>
+                                        </figure>
+                                    @endforeach
+
+                                    @if ($homeSlides->count() > 1)
+                                        <button type="button" class="home-slider-arrow home-slider-prev" data-slider-prev aria-label="Produk sebelumnya" title="Produk sebelumnya">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="m15 18-6-6 6-6"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="home-slider-arrow home-slider-next" data-slider-next aria-label="Produk berikutnya" title="Produk berikutnya">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="m9 18 6-6-6-6"></path>
+                                            </svg>
+                                        </button>
+                                    @endif
+                                </div>
+
+                                @if ($homeSlides->count() > 1)
+                                    <div class="home-slider-controls">
+                                        <div class="home-slider-dots" role="group" aria-label="Pilih produk unggulan">
+                                            @foreach ($homeSlides as $slideIndex => $homeSlide)
+                                                <button type="button"
+                                                    class="home-slider-dot {{ $slideIndex === 0 ? 'is-active' : '' }}"
+                                                    data-slider-to="{{ $slideIndex }}"
+                                                    aria-label="Tampilkan {{ $homeSlide->product->name }}"
+                                                    aria-pressed="{{ $slideIndex === 0 ? 'true' : 'false' }}"></button>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </section>
@@ -465,6 +607,50 @@
 
 @push('scripts')
     <script>
+        (() => {
+            const slider = document.querySelector('[data-home-slider]');
+            if (!slider) return;
+
+            const slides = Array.from(slider.querySelectorAll('[data-home-slide]'));
+            const dots = Array.from(slider.querySelectorAll('[data-slider-to]'));
+            let activeIndex = 0;
+
+            const showSlide = (index) => {
+                activeIndex = (index + slides.length) % slides.length;
+
+                slides.forEach((slide, slideIndex) => {
+                    const isActive = slideIndex === activeIndex;
+                    slide.classList.toggle('is-active', isActive);
+                    slide.setAttribute('aria-hidden', String(!isActive));
+                });
+
+                dots.forEach((dot, dotIndex) => {
+                    const isActive = dotIndex === activeIndex;
+                    dot.classList.toggle('is-active', isActive);
+                    dot.setAttribute('aria-pressed', String(isActive));
+                });
+
+            };
+
+            if (slides.length > 1) {
+                slider.querySelector('[data-slider-prev]')?.addEventListener('click', () => {
+                    showSlide(activeIndex - 1);
+                });
+                slider.querySelector('[data-slider-next]')?.addEventListener('click', () => {
+                    showSlide(activeIndex + 1);
+                });
+                dots.forEach((dot) => {
+                    dot.addEventListener('click', () => {
+                        showSlide(Number(dot.dataset.sliderTo));
+                    });
+                });
+
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    window.setInterval(() => showSlide(activeIndex + 1), 5200);
+                }
+            }
+        })();
+
         document.querySelectorAll('[data-copy-code]').forEach((btn) => {
             btn.addEventListener('click', async () => {
                 const code = btn.dataset.copyCode;

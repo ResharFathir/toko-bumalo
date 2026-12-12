@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ContactMessage;
+use App\Models\HomeSlide;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -261,8 +262,16 @@ class StorefrontFeaturesTest extends TestCase
         $customer = User::factory()->create(['role' => 'customer']);
         $admin = User::factory()->create(['role' => 'admin']);
         $product = $this->createProductWithSizes(['name' => 'Puma Velocity']);
+        $secondProduct = $this->createProductWithSizes(['name' => 'Mills Daily Runner']);
+        HomeSlide::create(['product_id' => $product->id, 'sort_order' => 1, 'is_active' => true]);
+        HomeSlide::create(['product_id' => $secondProduct->id, 'sort_order' => 2, 'is_active' => true]);
 
-        $this->get(route('home'))->assertOk();
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('aria-label="Produk pilihan Bumalo"', false)
+            ->assertSee('data-slider-next', false)
+            ->assertDontSee('data-slider-current', false)
+            ->assertDontSee('data-slider-toggle', false);
         $this->get(route('products'))->assertOk();
         $this->get(route('products.show', $product))->assertOk();
         $this->get(route('cart.index'))->assertOk();
@@ -276,6 +285,7 @@ class StorefrontFeaturesTest extends TestCase
         $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk();
         $this->actingAs($admin)->get(route('admin.products.index'))->assertOk();
         $this->actingAs($admin)->get(route('admin.products.create'))->assertOk();
+        $this->actingAs($admin)->get(route('admin.home-slides.index'))->assertOk();
         $this->actingAs($admin)->get(route('admin.orders.index'))->assertOk();
         $this->actingAs($admin)->get(route('admin.vouchers.index'))->assertOk();
         $this->actingAs($admin)->get(route('admin.messages.index'))->assertOk();

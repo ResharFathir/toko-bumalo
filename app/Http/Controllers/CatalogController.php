@@ -78,7 +78,7 @@ class CatalogController extends Controller
             default => $query->orderByRaw('CASE WHEN stock > 0 THEN 0 ELSE 1 END')->latest(),
         };
 
-        $products = $query->paginate(12)->withQueryString();
+        $products = $query->paginate(12)->onEachSide(1)->withQueryString();
 
         $availableSizes = ProductSize::query()
             ->whereHas('product', fn ($q) => $q->where('is_active', true))

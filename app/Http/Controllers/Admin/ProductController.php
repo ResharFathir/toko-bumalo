@@ -41,7 +41,7 @@ class ProductController extends Controller
         }
 
         return view('admin.products.index', [
-            'products' => $products->with('sizeStocks')->latest()->paginate(10)->withQueryString(),
+            'products' => $products->with('sizeStocks')->latest()->paginate(10)->onEachSide(1)->withQueryString(),
             'categories' => Product::query()->distinct()->orderBy('category')->pluck('category'),
         ]);
     }

@@ -58,4 +58,34 @@ class ProductControllerTest extends TestCase
         $response->assertRedirectBackWithErrors(['compare_at_price']);
         $this->assertDatabaseMissing('products', ['name' => 'Sepatu Promo Tidak Valid']);
     }
+
+    public function test_admin_product_listing_paginates_and_preserves_search_filters(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        for ($number = 1; $number <= 21; $number++) {
+            $createdAt = now()->subMinutes($number);
+            Product::factory()->create([
+                'name' => sprintf('Pagination Sepatu %02d', $number),
+                'created_at' => $createdAt,
+                'updated_at' => $createdAt,
+            ]);
+        }
+
+        $this->actingAs($admin)
+            ->get(route('admin.products.index', ['q' => 'Pagination Sepatu']))
+            ->assertOk()
+            ->assertSee('Halaman 1 dari 3')
+            ->assertSee('class="pagination"', false)
+            ->assertSee('q=Pagination', false)
+            ->assertSee('Pagination Sepatu 01')
+            ->assertDontSee('Pagination Sepatu 11');
+
+        $this->actingAs($admin)
+            ->get(route('admin.products.index', ['q' => 'Pagination Sepatu', 'page' => 2]))
+            ->assertOk()
+            ->assertSee('Halaman 2 dari 3')
+            ->assertSee('Pagination Sepatu 11')
+            ->assertDontSee('Pagination Sepatu 01');
+    }
 }

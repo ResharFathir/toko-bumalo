@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HomeSlide;
 use App\Models\Product;
 use App\Models\Voucher;
 use Illuminate\Http\Request;
@@ -11,6 +12,14 @@ class HomeController extends Controller
 {
     public function index(Request $request): View
     {
+        $homeSlides = HomeSlide::query()
+            ->where('is_active', true)
+            ->whereHas('product', fn ($query) => $query->where('is_active', true))
+            ->with('product')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
         $featuredProducts = Product::query()
             ->where('is_active', true)
             ->with('sizeStocks')
@@ -50,6 +59,7 @@ class HomeController extends Controller
             : [];
 
         return view('bumalo.index', [
+            'homeSlides' => $homeSlides,
             'featuredProducts' => $featuredProducts,
             'productCount' => Product::where('is_active', true)->count(),
             'categoryCounts' => $categoryCounts,

@@ -161,6 +161,11 @@
             font-size: 15px;
             cursor: pointer;
         }
+        .nav-button-icon {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+        }
         .nav-icon-btn:hover,
         .nav-icon-btn.active {
             border-color: var(--bumalo-accent);
@@ -305,6 +310,9 @@
             .mobile-menu-toggle { display: inline-flex; }
             .nav-pill-btn .hide-mobile { display: none; }
             .bumalo-logo img { width: 126px; }
+        }
+        @media (max-width: 640px) {
+            .comparison-nav-btn { display: none; }
         }
 
         /* Shared Shop Page Styles */
@@ -527,6 +535,28 @@
             color: var(--bumalo-ink);
         }
         .bumalo-card:hover .bumalo-card-cta { color: var(--bumalo-accent); }
+        .bumalo-card-compare {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            min-height: 36px;
+            margin-top: 12px;
+            border: 1px solid var(--bumalo-border);
+            border-radius: 9px;
+            background: #fff;
+            color: var(--bumalo-ink);
+            font: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .bumalo-card-compare:hover:not(:disabled) {
+            border-color: var(--bumalo-accent);
+            color: var(--bumalo-accent);
+        }
+        .bumalo-card-compare:disabled { color: var(--bumalo-muted); cursor: not-allowed; }
 
         /* Pagination Override */
         .pagination .page-link {
@@ -691,20 +721,41 @@
 
                 <div class="bumalo-nav-actions">
                     <a href="{{ route('products') }}" class="nav-icon-btn" aria-label="Cari produk" title="Cari produk">
-                        <i class="fa fa-search" aria-hidden="true"></i>
+                        <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
                     </a>
 
                     @auth
                         <a href="{{ route('wishlist.index') }}" class="nav-icon-btn {{ request()->routeIs('wishlist.*') ? 'active' : '' }}" aria-label="Favorit saya" title="Favorit saya">
-                            <i class="fa fa-heart-o" aria-hidden="true"></i>
+                            <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+                            </svg>
                             <span class="nav-badge {{ ($wishlistCount ?? 0) > 0 ? '' : 'd-none' }}" data-wishlist-badge>{{ $wishlistCount ?? 0 }}</span>
                         </a>
                     @endauth
 
+                    @php($comparisonIds = session('comparison_product_ids', []))
+                    @php($comparisonCount = is_array($comparisonIds) ? count($comparisonIds) : 0)
+                    <a href="{{ route('comparison.index') }}" class="nav-icon-btn comparison-nav-btn {{ request()->routeIs('comparison.*') ? 'active' : '' }}" aria-label="Bandingkan produk" title="Bandingkan produk">
+                        <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="8" height="16" rx="1.5"></rect>
+                            <rect x="13" y="4" width="8" height="16" rx="1.5"></rect>
+                            <path d="M5.5 9h3M5.5 13h3M15.5 9h3M15.5 13h3"></path>
+                        </svg>
+                        @if ($comparisonCount > 0)
+                            <span class="nav-badge">{{ $comparisonCount }}</span>
+                        @endif
+                    </a>
+
                     @php($storeCart = session('cart', []))
                     @php($cartCount = is_array($storeCart) ? array_sum(array_map(fn ($sizes) => is_array($sizes) ? array_sum(array_map('intval', $sizes)) : 0, $storeCart)) : 0)
                     <a href="{{ route('cart.index') }}" class="nav-icon-btn {{ request()->routeIs('cart.*') ? 'active' : '' }}" aria-label="Keranjang belanja" title="Keranjang belanja">
-                        <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+                        <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 8h14l1 13H4L5 8Z"></path>
+                            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                        </svg>
                         @if ($cartCount > 0)
                             <span class="nav-badge">{{ $cartCount }}</span>
                         @endif
@@ -739,7 +790,11 @@
                         </div>
                     @else
                         <a href="{{ route('login') }}" class="nav-pill-btn primary">
-                            <i class="fa fa-user-o" aria-hidden="true"></i> <span class="hide-mobile">Masuk</span>
+                            <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M5 21a7 7 0 0 1 14 0"></path>
+                            </svg>
+                            <span class="hide-mobile">Masuk</span>
                         </a>
                     @endauth
 
@@ -768,6 +823,7 @@
                 <li><a href="{{ route('products', ['category' => 'Wanita']) }}">Koleksi Wanita</a></li>
                 <li><a href="{{ route('products', ['category' => 'Anak-anak']) }}">Koleksi Anak-anak</a></li>
                 <li><a href="{{ route('products', ['category' => 'Unisex']) }}">Koleksi Unisex</a></li>
+                <li><a href="{{ route('comparison.index') }}" class="{{ request()->routeIs('comparison.*') ? 'active' : '' }}">Bandingkan Produk ({{ $comparisonCount }})</a></li>
                 <li><a href="{{ route('cart.index') }}" class="{{ request()->routeIs('cart.*') ? 'active' : '' }}">Keranjang ({{ $cartCount }})</a></li>
                 @auth
                     <li><a href="{{ route('wishlist.index') }}" class="{{ request()->routeIs('wishlist.*') ? 'active' : '' }}">Favorit Saya</a></li>

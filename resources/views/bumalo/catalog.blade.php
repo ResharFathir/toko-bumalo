@@ -227,6 +227,9 @@
             @if (session('status'))
                 <div class="shop-alert shop-success"><i class="fa fa-check-circle"></i> {{ session('status') }}</div>
             @endif
+            @if (session('error'))
+                <div class="shop-alert" role="alert"><i class="fa fa-exclamation-circle"></i> {{ session('error') }}</div>
+            @endif
 
             <div class="row">
                 @forelse ($products as $product)

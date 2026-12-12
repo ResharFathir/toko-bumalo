@@ -86,6 +86,14 @@
         .form-page-head p { margin: 0; color: #aeb9e1; font-size: 14px; }
         .admin-content nav[role=navigation] { margin: 18px 0; }
         .admin-content nav[role=navigation] a, .admin-content nav[role=navigation] span { border-radius: 8px; }
+        .admin-pagination { display: flex; justify-content: center; padding: 0 22px 18px; }
+        .admin-pagination nav { margin: 0 !important; }
+        .admin-content ul.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 18px 0 0; list-style: none; }
+        .admin-content .pagination .page-item { margin: 0; }
+        .admin-content .pagination .page-link { display: inline-flex; min-width: 38px; min-height: 38px; align-items: center; justify-content: center; padding: 0 11px; border: 1px solid rgba(169,187,236,.2); border-radius: 9px; background: rgba(15,27,58,.66); color: #c5cfee; font-size: 13px; font-weight: 600; line-height: 1; text-decoration: none; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+        .admin-content .pagination .page-link:hover { border-color: rgba(203,60,255,.55); background: rgba(203,60,255,.14); color: #fff; }
+        .admin-content .pagination .page-item.active .page-link { border-color: #cb3cff; background: linear-gradient(135deg, rgba(203,60,255,.3), rgba(91,74,255,.25)); color: #fff; box-shadow: 0 6px 18px rgba(139,72,255,.2); }
+        .admin-content .pagination .page-item.disabled .page-link { background: rgba(9,18,43,.35); color: #7180a9; cursor: not-allowed; }
         .admin-input, .admin-textarea { border-color: rgba(169,187,236,.22) !important; background: rgba(9,18,43,.68) !important; border-radius: 10px !important; }
         .admin-input:focus, .admin-textarea:focus { border-color: #cb3cff !important; box-shadow: 0 0 0 3px rgba(203,60,255,.12) !important; }
         .table thead th { color: #edf1ff; }
@@ -97,7 +105,7 @@
         .size-stock-remove { min-height: 44px; }
         .size-stock-add { align-self: flex-start; }
         @media (max-width: 1050px) { .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filter-search { grid-column: 1 / -1; } .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 680px) { .admin-content { padding: 26px 16px 44px !important; } .admin-topbar { padding: 14px 16px !important; } .admin-page-head { align-items: flex-start; flex-direction: column; } .stat-grid { grid-template-columns: 1fr; gap: 12px; } .stat-card { min-height: auto; padding: 20px; } .filter-grid, .product-form-grid { grid-template-columns: 1fr; gap: 18px; } .filter-search, .field-wide { grid-column: auto; } .size-stock-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .size-stock-remove { grid-column: 1 / -1; justify-self: end; } .admin-filter-card { padding: 16px; } .product-form-grid { padding: 22px 18px; } .product-form-footer { padding: 16px 18px; } .admin-section-head, .table-summary { align-items: flex-start; padding: 18px; } .admin-table-wrap { padding: 4px 12px; } .admin-store-link { font-size: 12px; } }
+        @media (max-width: 680px) { .admin-content { padding: 26px 16px 44px !important; } .admin-topbar { padding: 14px 16px !important; } .admin-page-head { align-items: flex-start; flex-direction: column; } .stat-grid { grid-template-columns: 1fr; gap: 12px; } .stat-card { min-height: auto; padding: 20px; } .filter-grid, .product-form-grid { grid-template-columns: 1fr; gap: 18px; } .filter-search, .field-wide { grid-column: auto; } .size-stock-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .size-stock-remove { grid-column: 1 / -1; justify-self: end; } .admin-filter-card { padding: 16px; } .product-form-grid { padding: 22px 18px; } .product-form-footer { padding: 16px 18px; } .admin-section-head, .table-summary { align-items: flex-start; padding: 18px; } .admin-table-wrap { padding: 4px 12px; } .admin-store-link { font-size: 12px; } .admin-pagination { padding: 0 12px 14px; } .admin-content ul.pagination { gap: 4px; padding-top: 14px; } .admin-content .pagination .page-link { min-width: 34px; min-height: 34px; padding: 0 8px; font-size: 12px; } }
         @media (max-width: 680px) { .admin-topbar { gap: 10px; } .admin-topbar-left { gap: 10px; min-width: 0; } .admin-topbar-actions { gap: 8px; } .admin-dashboard-link { padding: 7px 9px; font-size: 11px; } .admin-store-link { font-size: 11px; } }
     </style>
 </head>
@@ -122,6 +130,9 @@
                     </a>
                     <a href="{{ route('admin.products.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.products.*') ? 'text-primary!' : '' }}">
                         <span aria-hidden="true">◫</span> Produk
+                    </a>
+                    <a href="{{ route('admin.home-slides.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.home-slides.*') ? 'text-primary!' : '' }}">
+                        <span aria-hidden="true">▧</span> Slider Beranda
                     </a>
                     <a href="{{ route('admin.orders.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.orders.*') ? 'text-primary!' : '' }}">
                         <span aria-hidden="true">#</span> Pesanan

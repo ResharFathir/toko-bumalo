@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HomeSlideController as AdminHomeSlideController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StockAlertController as AdminStockAlertController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\ProductComparisonController;
 use App\Http\Controllers\ProductDetailController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
@@ -36,6 +38,10 @@ Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('
 
 Route::get('/products', [CatalogController::class, 'index'])->name('products');
 Route::get('/products/{product}', [ProductDetailController::class, 'show'])->name('products.show');
+Route::get('/compare', [ProductComparisonController::class, 'index'])->name('comparison.index');
+Route::post('/compare/{product}', [ProductComparisonController::class, 'store'])->name('comparison.store');
+Route::delete('/compare/{product}', [ProductComparisonController::class, 'destroy'])->name('comparison.destroy');
+Route::delete('/compare', [ProductComparisonController::class, 'clear'])->name('comparison.clear');
 Route::post('/products/{product}/stock-alerts', [StockAlertController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('stock-alerts.store');
@@ -79,6 +85,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::resource('products', AdminProductController::class)->except('show');
+    Route::resource('home-slides', AdminHomeSlideController::class)->except('show');
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
     Route::get('/stock-alerts', [AdminStockAlertController::class, 'index'])->name('stock-alerts.index');

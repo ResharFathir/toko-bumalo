@@ -34,6 +34,11 @@ class Product extends Model
         return $this->hasMany(StockAlert::class);
     }
 
+    public function homeSlides(): HasMany
+    {
+        return $this->hasMany(HomeSlide::class);
+    }
+
     public function isDiscounted(): bool
     {
         return $this->compare_at_price !== null && (float) $this->compare_at_price > (float) $this->price;

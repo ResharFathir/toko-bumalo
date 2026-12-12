@@ -1,5 +1,8 @@
 @php
     $isWishlisted = in_array($product->id, $wishlistedIds ?? [], true);
+    $comparisonIds = session('comparison_product_ids', []);
+    $isCompared = is_array($comparisonIds) && in_array($product->id, $comparisonIds, true);
+    $comparisonIsFull = is_array($comparisonIds) && count($comparisonIds) >= 4;
     $avgRating = $product->reviews_avg_rating ? round((float) $product->reviews_avg_rating, 1) : null;
     $reviewCount = (int) ($product->reviews_count ?? 0);
     $sizes = collect($product->sizes ?? []);
@@ -78,5 +81,17 @@
                 Detail <i class="fa fa-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
+
+        <form method="POST" action="{{ route('comparison.store', $product) }}">
+            @csrf
+            <button type="submit" class="bumalo-card-compare" @disabled($isCompared || $comparisonIsFull)>
+                <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="8" height="16" rx="1.5"></rect>
+                    <rect x="13" y="4" width="8" height="16" rx="1.5"></rect>
+                    <path d="M5.5 9h3M5.5 13h3M15.5 9h3M15.5 13h3"></path>
+                </svg>
+                {{ $isCompared ? 'Sudah di perbandingan' : ($comparisonIsFull ? 'Maks. 4 produk' : 'Bandingkan') }}
+            </button>
+        </form>
     </div>
 </article>
