@@ -77,6 +77,95 @@ class OrderControllerTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_admin_cannot_change_completed_order_status(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $order = $this->createOrder(User::factory()->create(['role' => 'customer']));
+        $order->update(['status' => 'completed', 'payment_status' => 'paid']);
+
+        $this->actingAs($admin)
+            ->from(route('admin.orders.index'))
+            ->patch(route('admin.orders.status', $order), [
+                'status' => 'shipped',
+                'payment_status' => 'paid',
+                'courier_name' => 'JNE',
+            ])
+            ->assertRedirectBack()
+            ->assertInvalid(['status' => 'Status tidak dapat diubah karena pesanan sudah selesai dan lunas.']);
+
+        $this->assertDatabaseHas('orders', [
+            'id' => $order->id,
+            'status' => 'completed',
+            'payment_status' => 'paid',
+            'courier_name' => null,
+        ]);
+    }
+
+    public function test_admin_cannot_change_payment_status_of_completed_paid_order(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $order = $this->createOrder(User::factory()->create(['role' => 'customer']));
+        $order->update(['status' => 'completed', 'payment_status' => 'paid']);
+
+        $this->actingAs($admin)
+            ->from(route('admin.orders.index'))
+            ->patch(route('admin.orders.status', $order), [
+                'status' => 'completed',
+                'payment_status' => 'refunded',
+            ])
+            ->assertRedirectBack()
+            ->assertInvalid(['payment_status' => 'Status tidak dapat diubah karena pesanan sudah selesai dan lunas.']);
+
+        $this->assertDatabaseHas('orders', [
+            'id' => $order->id,
+            'status' => 'completed',
+            'payment_status' => 'paid',
+        ]);
+    }
+
+    public function test_admin_can_update_tracking_without_changing_completed_paid_statuses(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $order = $this->createOrder(User::factory()->create(['role' => 'customer']));
+        $order->update(['status' => 'completed', 'payment_status' => 'paid']);
+
+        $this->actingAs($admin)
+            ->from(route('admin.orders.index'))
+            ->patch(route('admin.orders.status', $order), [
+                'status' => 'completed',
+                'payment_status' => 'paid',
+                'courier_name' => 'JNE',
+                'tracking_number' => 'JNE123456',
+                'tracking_url' => 'https://tracking.example.com/JNE123456',
+            ])
+            ->assertRedirectBack();
+
+        $this->assertDatabaseHas('orders', [
+            'id' => $order->id,
+            'status' => 'completed',
+            'payment_status' => 'paid',
+            'courier_name' => 'JNE',
+            'tracking_number' => 'JNE123456',
+            'tracking_url' => 'https://tracking.example.com/JNE123456',
+        ]);
+    }
+
+    public function test_admin_order_form_disables_status_fields_when_order_is_completed_and_paid(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $order = $this->createOrder(User::factory()->create(['role' => 'customer']));
+        $order->update(['status' => 'completed', 'payment_status' => 'paid']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.orders.index'))
+            ->assertOk()
+            ->assertSee('Status pesanan dan pembayaran terkunci karena pesanan sudah selesai dan lunas.')
+            ->assertSee('name="status" aria-label="Status pesanan '.$order->order_number.'" disabled', false)
+            ->assertSee('name="payment_status" aria-label="Status pembayaran '.$order->order_number.'" disabled', false)
+            ->assertSee('type="hidden" name="status" value="completed"', false)
+            ->assertSee('type="hidden" name="payment_status" value="paid"', false);
+    }
+
     private function createOrder(User $customer): Order
     {
         return Order::create([

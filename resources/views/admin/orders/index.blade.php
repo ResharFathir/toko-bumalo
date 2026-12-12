@@ -21,6 +21,7 @@
         .admin-order-actions label { display: grid; gap: 6px; color: #aeb9e1; font-size: 11px; }
         .admin-order-actions select { min-height: 40px; }
         .admin-order-actions .tracking-submit { grid-column: 1 / -1; }
+        .admin-order-actions .locked-status-note { grid-column: 1 / -1; margin: 0; color: #f0c98e; font-size: 11px; }
         .admin-order-status { display: inline-block; padding: 6px 9px; border: 1px solid rgba(169,187,236,.2); border-radius: 20px; color: #dce4ff; font-size: 11px; white-space: nowrap; }
         .admin-proof-box { margin-top: 12px; padding: 10px; border-radius: 10px; border: 1px solid rgba(169,187,236,.2); background: rgba(7,14,34,.35); }
         .admin-proof-box img { max-width: 180px; max-height: 140px; border-radius: 8px; object-fit: cover; display: block; margin-top: 6px; }
@@ -50,6 +51,7 @@
 
     @php($statusLabels = \App\Models\Order::STATUS_LABELS)
     @forelse ($orders as $order)
+        @php($isFinalizedOrder = $order->status === 'completed' && $order->payment_status === 'paid')
         <section class="card admin-order-card">
             <div class="admin-order-head">
                 <div><h3>{{ $order->order_number }}</h3><p>{{ $order->customer_name }} · {{ $order->user?->email }} · {{ $order->created_at->format('d M Y, H:i') }}</p></div>
@@ -90,20 +92,25 @@
 
                     <form class="admin-order-actions" method="POST" action="{{ route('admin.orders.status', $order) }}">
                         @csrf @method('PATCH')
+                        @if ($isFinalizedOrder)
+                            <p class="locked-status-note">Status pesanan dan pembayaran terkunci karena pesanan sudah selesai dan lunas.</p>
+                        @endif
                         <label>Status pesanan
-                            <select class="form-control admin-input" name="status" aria-label="Status pesanan {{ $order->order_number }}" @disabled($order->status === 'cancelled')>
+                            <select class="form-control admin-input" name="status" aria-label="Status pesanan {{ $order->order_number }}" @disabled($order->status === 'cancelled' || $isFinalizedOrder)>
                                 @foreach ($statusLabels as $value => $label)
                                     <option value="{{ $value }}" @selected($order->status === $value)>{{ $label }}</option>
                                 @endforeach
                             </select>
                         </label>
+                        @if ($isFinalizedOrder)<input type="hidden" name="status" value="{{ $order->status }}">@endif
                         <label>Status pembayaran
-                            <select class="form-control admin-input" name="payment_status" aria-label="Status pembayaran {{ $order->order_number }}" @disabled($order->status === 'cancelled')>
+                            <select class="form-control admin-input" name="payment_status" aria-label="Status pembayaran {{ $order->order_number }}" @disabled($order->status === 'cancelled' || $isFinalizedOrder)>
                                 @foreach (['pending' => 'Pembayaran menunggu', 'paid' => 'Lunas', 'refunded' => 'Dikembalikan'] as $value => $label)
                                     <option value="{{ $value }}" @selected($order->payment_status === $value)>{{ $label }}</option>
                                 @endforeach
                             </select>
                         </label>
+                        @if ($isFinalizedOrder)<input type="hidden" name="payment_status" value="{{ $order->payment_status }}">@endif
                         <label>Kurir
                             <input class="form-control admin-input" name="courier_name" value="{{ $order->courier_name }}" maxlength="120" placeholder="Contoh: JNE" @disabled($order->status === 'cancelled')>
                         </label>

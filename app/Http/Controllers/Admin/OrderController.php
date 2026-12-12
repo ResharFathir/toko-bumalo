@@ -9,6 +9,7 @@ use App\Services\ShippingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -59,6 +60,23 @@ class OrderController extends Controller
             $newStatus = $data['status'];
 
             abort_if($lockedOrder->status === 'cancelled' && $newStatus !== 'cancelled', 422, 'Pesanan yang dibatalkan tidak dapat dibuka kembali.');
+
+            if ($lockedOrder->status === 'completed' && $lockedOrder->payment_status === 'paid') {
+                $errors = [];
+                $message = 'Status tidak dapat diubah karena pesanan sudah selesai dan lunas.';
+
+                if ($data['status'] !== $lockedOrder->status) {
+                    $errors['status'] = $message;
+                }
+
+                if ($data['payment_status'] !== $lockedOrder->payment_status) {
+                    $errors['payment_status'] = $message;
+                }
+
+                if ($errors !== []) {
+                    throw ValidationException::withMessages($errors);
+                }
+            }
 
             if ($newStatus === 'cancelled' && $lockedOrder->status !== 'cancelled') {
                 foreach ($lockedOrder->items as $item) {
