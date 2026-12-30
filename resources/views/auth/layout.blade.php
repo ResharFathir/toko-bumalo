@@ -3,10 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') · Bumalo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>@yield('title') · Bumalo.id</title>
     <link rel="stylesheet" href="{{ asset('dashdark/assets/main.css') }}">
     <style>
         body { min-height: 100vh; display: grid; place-items: center; padding: 36px 18px; color: #eef2ff; background: radial-gradient(ellipse at 75% 5%, rgba(113, 68, 189, .28), transparent 40%), radial-gradient(ellipse at 10% 95%, rgba(0, 194, 255, .12), transparent 36%), #080f25; }
@@ -34,19 +31,20 @@
         .password-field .auth-input { padding-right: 100px !important; }
         .password-toggle { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); border: 0; background: transparent; color: #db7bff; font: inherit; font-size: 12px; cursor: pointer; }
     </style>
+<link rel="stylesheet" href="{{ asset('assets/css/studio.css') }}">
 </head>
 <body class="bg-default text-default">
     <main class="auth-card">
         <a href="{{ route('home') }}" class="auth-brand">
             <img src="{{ asset('dashdark/image/logo.svg') }}" alt="" width="32" height="32">
-            <span>Bumalo<span class="text-primary">.</span></span>
+            <span>Bumalo<span class="text-primary">.id</span></span>
         </a>
         <section class="card">
             <div class="card-body">
                 @yield('auth-content')
             </div>
         </section>
-        <p class="auth-legal">© {{ date('Y') }} Bumalo · Langkah nyaman dimulai di sini.</p>
+        <p class="auth-legal">© {{ date('Y') }} Bumalo.id · Langkah nyaman dimulai di sini.</p>
     </main>
     <script>
         document.querySelectorAll('[data-password-toggle]').forEach((button) => {

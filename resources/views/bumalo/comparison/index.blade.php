@@ -1,7 +1,7 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Perbandingan Produk | Bumalo.ID')
-@section('meta_description', 'Bandingkan harga, stok ukuran, kategori, dan rating sepatu pilihanmu di Bumalo.ID.')
+@section('title', 'Perbandingan Produk | Bumalo.id')
+@section('meta_description', 'Bandingkan harga, stok ukuran, kategori, dan rating sepatu pilihanmu di Bumalo.id.')
 
 @section('content')
     <style>
@@ -61,8 +61,9 @@
                                 @foreach ($products as $product)
                                     <th scope="col" style="min-width: 220px;">
                                         <a href="{{ route('products.show', $product) }}">
-                                            <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy" style="width: 100%; max-height: 150px; object-fit: cover; border-radius: 10px;">
+                                            <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy" style="width: 100%; max-height: 150px; object-fit: contain; border-radius: 10px;">
                                             <span class="d-block mt-2 text-dark">{{ $product->name }}</span>
+                                            @if($product->isReferencePhoto())<small>Foto referensi</small>@endif
                                         </a>
                                         <form method="POST" action="{{ route('comparison.destroy', $product) }}" class="mt-2">
                                             @csrf

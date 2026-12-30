@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Voucher;
 use App\Services\CartService;
 use App\Services\ShippingService;
+use App\Services\Store;
 use App\Services\VoucherService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -54,10 +55,14 @@ class CheckoutController extends Controller
             $request->session()->forget('applied_voucher');
         }
 
+        $request->session()->put('quote', [$voucherResult['voucher']?->code, $voucherResult['discount'], $shippingService->options()]);
+
         return view('bumalo.checkout', [
             'items' => $items,
             'subtotal' => $subtotal,
             'customer' => $request->user(),
+            'addresses' => DB::table('addresses')->where('user_id', $request->user()->id)->get(),
+            'bank' => Store::settings()->bank,
             'shippingOptions' => $shippingService->options(),
             'appliedVoucher' => $voucherResult['voucher'],
             'discount' => $voucherResult['discount'],
@@ -75,7 +80,7 @@ class CheckoutController extends Controller
             'address' => ['required', 'string', 'max:1200'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'shipping_method' => ['required', "in:{$shippingKeys}"],
-            'payment_method' => ['required', 'in:cod,manual_transfer'],
+            'payment_method' => ['required', 'in:cod,manual_transfer,demo'],
             'save_profile' => ['nullable', 'boolean'],
         ]);
 
@@ -91,7 +96,10 @@ class CheckoutController extends Controller
 
         $order = DB::transaction(function () use ($request, $data, $cart, $checkoutSnapshot, $shippingService, $appliedVoucherCode): Order {
             $shippingCost = $shippingService->cost($data['shipping_method']);
+            $settings = Store::settings();
             $order = Order::create([
+                'bank_details' => $settings->bank,
+                'due_at' => $data['payment_method'] !== 'cod' ? now()->addHours($settings->hours) : null,
                 'user_id' => $request->user()->id,
                 'order_number' => 'BM-'.now()->format('ymdHis').'-'.Str::upper(Str::random(4)),
                 'customer_name' => $data['customer_name'],
@@ -154,6 +162,7 @@ class CheckoutController extends Controller
 
                     $sizeStock->decrement('stock', $quantity);
                     $product->decrement('stock', $quantity);
+                    Store::log("Stok keluar • {$product->name} EU {$size} −{$quantity} • {$order->order_number}");
                     $lineTotal = round((float) $product->price * $quantity, 2);
                     $subtotal += $lineTotal;
 
@@ -185,6 +194,9 @@ class CheckoutController extends Controller
                 }
             }
 
+            if ($appliedVoucherCode !== $voucherCode || $request->session()->get('quote') !== [$voucherCode, $discountAmount, $shippingService->options()]) {
+                throw ValidationException::withMessages(['cart' => 'Diskon atau ongkir berubah. Periksa kembali total pesanan.']);
+            }
             $total = max(0.0, round($subtotal + $shippingCost - $discountAmount, 2));
 
             $order->update([
@@ -195,12 +207,10 @@ class CheckoutController extends Controller
             ]);
 
             $user = $request->user();
-            if ($request->boolean('save_profile') || $user->phone === null || $user->address === null) {
-                $user->update([
-                    'phone' => $user->phone && ! $request->boolean('save_profile') ? $user->phone : $data['phone'],
-                    'address' => $user->address && ! $request->boolean('save_profile') ? $user->address : $data['address'],
-                ]);
+            if ($request->boolean('save_profile')) {
+                $user->update(['phone' => $data['phone'], 'address' => $data['address']]);
             }
+            Store::log('Pesanan dibuat. Stok sudah dialokasikan.', $order);
 
             return $order;
         });

@@ -1,6 +1,6 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Profil & Alamat | Bumalo.ID')
+@section('title', 'Profil & Alamat | Bumalo.id')
 
 @section('content')
     <style>
@@ -68,7 +68,7 @@
                             <label class="profile-field">Email (tidak dapat diubah)
                                 <input type="email" value="{{ $user->email }}" disabled style="opacity: .65;">
                             </label>
-                            <label class="profile-field">Nomor Telepon / WhatsApp
+                            <label class="profile-field">Nomor Telepon
                                 <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" placeholder="Contoh: 081234567890" maxlength="25">
                             </label>
                             <label class="profile-field">Alamat Pengiriman Utama

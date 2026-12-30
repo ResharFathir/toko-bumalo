@@ -31,9 +31,9 @@
                 <thead><tr><th>Produk</th><th>Brand & kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
                 <tbody>
                     @forelse ($products as $product)
-                        @php($imageUrl = $product->image ? (str_starts_with($product->image, 'assets/') ? asset($product->image) : asset('storage/'.$product->image)) : asset('assets/images/men-01.jpg'))
+                        @php($imageUrl = $product->imageUrl())
                         <tr>
-                            <td><div class="product-primary"><img class="product-thumb" src="{{ $imageUrl }}" alt="{{ $product->name }}"><div><p class="font-medium text-default">{{ $product->name }}</p><p class="text-xs text-subtle">SKU BM-{{ str_pad((string) $product->id, 5, '0', STR_PAD_LEFT) }}</p></div></div></td>
+                            <td><div class="product-primary"><img class="product-thumb" src="{{ $imageUrl }}" alt="{{ $product->name }}"><div><p class="font-medium text-default">{{ $product->name }}</p><p class="text-xs text-subtle">@if($product->isReferencePhoto())Foto referensi · @endif SKU BM-{{ str_pad((string) $product->id, 5, '0', STR_PAD_LEFT) }}</p></div></div></td>
                             <td><span class="block text-default">{{ $product->brand }}</span><span class="text-xs text-subtle">{{ $product->category }}</span></td>
                             <td>Rp {{ number_format((float) $product->price, 0, ',', '.') }}</td>
                             <td><span class="block">{{ $product->stock }} pasang</span>@if ($product->sizeStocks->isNotEmpty())<span class="block text-xs text-subtle">{{ $product->sizeStocks->map(fn ($sizeStock) => $sizeStock->size.': '.$sizeStock->stock)->implode(' · ') }}</span>@endif</td>

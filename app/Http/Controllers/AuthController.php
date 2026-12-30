@@ -40,6 +40,9 @@ class AuthController extends Controller
         ]);
         $user = User::where('email', $credentials['email'])->where('role', 'customer')->first();
 
+        if ($user?->blocked) {
+            return back()->withErrors(['email' => 'Akun dinonaktifkan. Hubungi admin.']);
+        }
         if (! $user) {
             return back()->withErrors(['email' => 'Email pelanggan tidak ditemukan.'])->onlyInput('email');
         }

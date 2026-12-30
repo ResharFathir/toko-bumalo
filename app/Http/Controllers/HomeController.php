@@ -59,6 +59,7 @@ class HomeController extends Controller
             : [];
 
         return view('bumalo.index', [
+            'recent' => Product::whereIn('id', $request->session()->get('recent', []))->where('is_active', true)->get()->sortBy(fn ($p) => array_search($p->id, $request->session()->get('recent', [])))->take(4),
             'homeSlides' => $homeSlides,
             'featuredProducts' => $featuredProducts,
             'productCount' => Product::where('is_active', true)->count(),

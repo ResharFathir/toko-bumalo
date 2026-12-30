@@ -4,64 +4,16 @@
 @section('heading', 'Ringkasan toko')
 
 @section('content')
-    <div class="admin-page-head">
-        <div><p>Halo, {{ auth()->user()->name }} 👋</p><h2>Pantau toko Bumalo</h2></div>
-        <div class="flex flex-wrap gap-3">
-            <a href="{{ route('admin.messages.index') }}" class="btn btn-subtle-neutral">Pesan masuk @if ($unreadMessageCount > 0)<span class="ml-1 rounded-full bg-highlight px-2 py-1 text-xs text-primary">{{ $unreadMessageCount }}</span>@endif</a>
-            <a href="{{ route('admin.orders.index') }}" class="btn btn-subtle-neutral">Pesanan masuk @if ($pendingOrderCount > 0)<span class="ml-1 rounded-full bg-highlight px-2 py-1 text-xs text-primary">{{ $pendingOrderCount }}</span>@endif</a>
-            <a href="{{ route('admin.products.create') }}" class="btn btn-primary">+ Tambah produk</a>
-        </div>
-    </div>
-
-    <div class="stat-grid">
-        <article class="card stat-card">
-            <p class="stat-label">Pendapatan terkonfirmasi</p>
-            <p class="stat-value">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</p>
-            <p class="stat-meta stat-positive">{{ number_format($totalOrderCount) }} total pesanan</p>
-        </article>
-        <article class="card stat-card">
-            <p class="stat-label">Produk aktif</p>
-            <p class="stat-value">{{ number_format($activeProductCount) }}</p>
-            <p class="stat-meta">Dari {{ number_format($productCount) }} total produk</p>
-        </article>
-        <article class="card stat-card">
-            <p class="stat-label">Stok menipis</p>
-            <p class="stat-value">{{ number_format($lowStockCount) }}</p>
-            <p class="stat-meta stat-warning">5 pasang atau kurang</p>
-        </article>
-        <article class="card stat-card">
-            <p class="stat-label">Pelanggan & Promo</p>
-            <p class="stat-value">{{ number_format($customerCount) }}</p>
-            <p class="stat-meta">{{ number_format($activeVoucherCount) }} voucher aktif</p>
-        </article>
-    </div>
-
-    <style>
-        .business-chart-section { margin-top: 28px; overflow: hidden; }
-        .business-chart-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 22px 26px; border-bottom: 1px solid rgba(169,187,236,.14); }
-        .business-chart-header h3 { margin: 0 0 5px !important; }
-        .business-chart-header p { margin: 0; color: #aeb9e1; font-size: 13px; }
-        .business-chart-filter { display: grid; grid-template-columns: minmax(190px, 1fr) repeat(3, minmax(145px, .7fr)) auto; align-items: end; gap: 14px; padding: 20px 26px; border-bottom: 1px solid rgba(169,187,236,.14); }
-        .business-chart-field { display: grid; min-width: 0; gap: 8px; color: #c5cfee; font-size: 12px; }
-        .business-chart-actions { display: flex; align-items: center; gap: 9px; }
-        .business-chart-content { padding: 20px 26px 24px; }
-        .business-chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-        .business-chart-note { margin: 0; color: #94a3c8; font-size: 12px; }
-        .business-chart-types { display: flex; gap: 6px; padding: 4px; border: 1px solid rgba(169,187,236,.18); border-radius: 10px; background: rgba(7,14,34,.3); }
-        .business-chart-type { padding: 7px 11px; border: 0; border-radius: 7px; background: transparent; color: #aeb9e1; font: inherit; font-size: 12px; cursor: pointer; }
-        .business-chart-type[aria-pressed="true"] { background: rgba(203,60,255,.18); color: #f3d7ff; }
-        .business-chart-type:focus-visible { outline: 2px solid #db7bff; outline-offset: 2px; }
-        .business-chart-plot { display: block; width: 100%; min-height: 220px; overflow: visible; }
-        .business-chart-empty { margin: 0; padding: 12px; color: #aeb9e1; font-size: 13px; text-align: center; }
-        .business-chart-empty[hidden] { display: none; }
-        @media (max-width: 1050px) { .business-chart-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); } .business-chart-actions { align-self: end; } }
-        @media (max-width: 680px) { .business-chart-header { flex-direction: column; padding: 18px; } .business-chart-filter { grid-template-columns: 1fr; gap: 12px; padding: 18px; } .business-chart-actions { justify-content: space-between; } .business-chart-content { padding: 16px 10px 20px; } .business-chart-toolbar { align-items: flex-start; flex-direction: column; padding: 0 8px; } .business-chart-plot { min-height: 180px; } }
-    </style>
-
-    <section class="card business-chart-section" aria-labelledby="business-chart-heading">
+    @if ($errors->any())
+        <div class="dash-error" role="alert">{{ $errors->first() }}</div>
+    @endif
+    @include('admin.summary')
+    <div class="work-grid">
+        @include('admin.tasks')
+    <section class="business-chart-section" aria-labelledby="business-chart-heading">
         <div class="business-chart-header">
             <div>
-                <h3 id="business-chart-heading">Grafik bisnis</h3>
+                <h3 id="business-chart-heading">Tren toko</h3>
                 <p>{{ $chartMetricLabel }} · {{ $chartPeriodLabel }} · Data {{ $chartIntervalLabel }}</p>
             </div>
             <div class="business-chart-types" role="group" aria-label="Jenis grafik">
@@ -71,7 +23,7 @@
         </div>
 
         <form class="business-chart-filter" method="GET" action="{{ route('admin.dashboard') }}">
-            <label class="business-chart-field">Data yang ditampilkan
+            <label class="business-chart-field">Tampilkan
                 <select class="form-control admin-input" name="metric">
                     @foreach ($chartMetrics as $value => $label)
                         <option value="{{ $value }}" @selected($chartMetric === $value)>{{ $label }}</option>
@@ -87,10 +39,10 @@
                     <option value="custom" @selected($chartPeriod === 'custom')>Rentang khusus</option>
                 </select>
             </label>
-            <label class="business-chart-field">Dari tanggal
+            <label class="business-chart-field custom-range">Dari tanggal
                 <input class="form-control admin-input" type="date" name="start_date" value="{{ $chartStartDate }}" max="{{ today()->toDateString() }}">
             </label>
-            <label class="business-chart-field">Sampai tanggal
+            <label class="business-chart-field custom-range">Sampai tanggal
                 <input class="form-control admin-input" type="date" name="end_date" value="{{ $chartEndDate }}" max="{{ today()->toDateString() }}">
             </label>
             <div class="business-chart-actions">
@@ -101,15 +53,23 @@
 
         <div class="business-chart-content">
             <div class="business-chart-toolbar">
-                <p class="business-chart-note">Ringkasan {{ $chartMetricLabel }} secara {{ $chartIntervalLabel }}.</p>
+                <p class="business-chart-note">Total periode ini &nbsp; <strong>{{ $chartMetric==='revenue'?'Rp ':'' }}{{ number_format(array_sum(array_column($chartData,'value')),0,',','.') }}</strong></p>
             </div>
             <svg class="business-chart-plot" data-business-chart role="img" aria-label="Grafik {{ $chartMetricLabel }} untuk {{ $chartPeriodLabel }}" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid meet"></svg>
-            <p class="business-chart-empty" data-chart-empty hidden>Belum ada data pada periode yang dipilih.</p>
+            <p class="business-chart-empty" data-chart-empty hidden>Belum ada data untuk periode ini. Coba pilih periode lain.</p>
         </div>
     </section>
 
+</div>
     <script>
         (() => {
+            const period = document.querySelector('[name="period"]');
+            const syncDates = () => document.querySelectorAll('.custom-range').forEach(field => {
+                field.hidden = period.value !== 'custom';
+                field.querySelector('input').disabled = field.hidden;
+            });
+            period.addEventListener('change',syncDates);
+            syncDates();
             const chart = document.querySelector('[data-business-chart]');
             const chartData = {{ Js::from($chartData) }};
             const metric = {{ Js::from($chartMetric) }};
@@ -157,14 +117,14 @@
                         x2: dimensions.width - dimensions.right,
                         y1: y,
                         y2: y,
-                        stroke: 'rgba(169,187,236,.16)',
+                        stroke: '#344361',
                         'stroke-dasharray': tick === 0 ? '0' : '4 6',
                     });
                     appendSvg(chart, 'text', {
                         x: dimensions.left - 12,
                         y: y + 4,
-                        fill: '#94a3c8',
-                        'font-size': '11',
+                        fill: '#b8c9e6',
+                        'font-size': '16',
                         'text-anchor': 'end',
                     }, compactNumber(value));
                 }
@@ -179,7 +139,7 @@
                             width: barWidth,
                             height: Math.max(0, dimensions.top + plotHeight - yFor(point.value)),
                             rx: Math.min(5, barWidth / 2),
-                            fill: '#cb3cff',
+                            fill: '#739dff',
                             opacity: '0.82',
                         });
                         appendSvg(bar, 'title', {}, `${point.label}: ${fullNumber(point.value)}`);
@@ -189,7 +149,7 @@
                     appendSvg(chart, 'path', {
                         d: path,
                         fill: 'none',
-                        stroke: '#cb3cff',
+                        stroke: '#739dff',
                         'stroke-width': '3',
                         'stroke-linecap': 'round',
                         'stroke-linejoin': 'round',
@@ -200,8 +160,8 @@
                             cx: xFor(index),
                             cy: yFor(point.value),
                             r: chartData.length > 60 ? 2 : 3.5,
-                            fill: '#00c2ff',
-                            stroke: '#080f25',
+                            fill: '#739dff',
+                            stroke: '#131e35',
                             'stroke-width': '2',
                         });
                         appendSvg(marker, 'title', {}, `${point.label}: ${fullNumber(point.value)}`);
@@ -216,14 +176,15 @@
                     appendSvg(chart, 'text', {
                         x,
                         y: dimensions.height - 18,
-                        fill: '#94a3c8',
-                        'font-size': '11',
+                        fill: '#b8c9e6',
+                        'font-size': '16',
                         'text-anchor': index === 0 ? 'start' : (index === chartData.length - 1 ? 'end' : 'middle'),
                     }, chartData[index].label);
                 });
 
                 chart.setAttribute('aria-label', `Grafik ${metricLabel} ${chartMode === 'line' ? 'garis' : 'batang'}`);
-                emptyMessage.hidden = values.every((value) => value === 0);
+                emptyMessage.hidden = values.some(value => value > 0);
+                chart.style.display = emptyMessage.hidden ? 'block' : 'none';
                 chartButtons.forEach((button) => {
                     button.setAttribute('aria-pressed', String(button.dataset.chartMode === chartMode));
                 });
@@ -251,7 +212,7 @@
                 <tbody>
                     @forelse ($recentOrders as $order)
                         <tr>
-                            <td><strong>{{ $order->order_number }}</strong></td>
+                            <td><a href="{{ route('admin.orders.index',['q'=>$order->order_number]) }}"><strong>{{ $order->order_number }}</strong></a></td>
                             <td>{{ $order->customer_name }}<br><span class="text-xs text-subtle">{{ $order->phone }}</span></td>
                             <td>{{ $order->items->sum('quantity') }} pasang</td>
                             <td>Rp {{ number_format($order->grandTotal(), 0, ',', '.') }}</td>
@@ -268,8 +229,8 @@
 
     <section class="card admin-section">
         <div class="admin-section-head">
-            <div><h3>Produk terbaru</h3><p>Perubahan katalog terbaru</p></div>
-            <a href="{{ route('admin.products.index') }}" class="text-sm text-primary no-underline">Kelola semua produk →</a>
+            <div><h3>Stok terendah</h3><p>Lima produk dengan stok paling sedikit</p></div>
+            <a href="{{ route('admin.ops','stok') }}" class="text-sm text-primary no-underline">Lihat semua stok →</a>
         </div>
         <div class="admin-table-wrap">
             <table class="admin-table">
@@ -277,8 +238,8 @@
                 <tbody>
                     @forelse ($recentProducts as $product)
                         <tr>
-                            <td><strong>{{ $product->name }}</strong></td><td>{{ $product->brand }}</td><td>{{ $product->category }}</td>
-                            <td>Rp {{ number_format((float) $product->price, 0, ',', '.') }}</td><td><span class="block">{{ $product->stock }}</span>@if ($product->sizeStocks->isNotEmpty())<span class="block text-xs text-subtle">{{ $product->sizeStocks->map(fn ($sizeStock) => $sizeStock->size.': '.$sizeStock->stock)->implode(' · ') }}</span>@endif</td>
+                            <td><a class="dash-thumb" href="{{ route('admin.products.edit',$product) }}"><img src="{{ $product->imageUrl() }}" alt=""><span>{{ $product->name }}@if($product->isReferencePhoto())<small>Foto referensi</small>@endif</span></a></td><td>{{ $product->brand }}</td><td>{{ $product->category }}</td>
+                            <td>Rp {{ number_format((float) $product->price, 0, ',', '.') }}</td><td><span class="block">{{ $product->stock }}</span></td>
                             <td><a class="text-primary no-underline" href="{{ route('admin.products.edit', $product) }}">Edit</a></td>
                         </tr>
                     @empty

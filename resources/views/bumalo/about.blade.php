@@ -1,7 +1,7 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Tentang Kami | Bumalo.ID')
-@section('meta_description', 'Kenali Bumalo.ID, toko sepatu olahraga dan gaya hidup di Pekanbaru yang mengutamakan kenyamanan, transparansi stok, dan layanan hangat.')
+@section('title', 'Tentang Kami | Bumalo.id')
+@section('meta_description', 'Kenali Bumalo.id, toko sepatu olahraga dan gaya hidup di Pekanbaru yang mengutamakan kenyamanan, transparansi stok, dan layanan hangat.')
 
 @section('content')
     <style>
@@ -23,7 +23,7 @@
     <section class="about-hero">
         <div class="container">
             <div class="shop-page-heading mb-0">
-                <span class="eyebrow">Tentang Bumalo.ID</span>
+                <span class="eyebrow">Tentang Bumalo.id</span>
                 <h1>Teman langkahmu di setiap aktivitas.</h1>
                 <p>Berawal dari Pekanbaru, kami menghadirkan sepatu olahraga dan harian yang nyaman, rapi, dan mudah diakses oleh semua kalangan.</p>
             </div>
@@ -34,13 +34,13 @@
         <div class="container">
             <div class="row align-items-center mb-5 pb-4">
                 <div class="col-lg-6 mb-4 mb-lg-0">
-                    <img src="{{ asset('assets/images/about-left-image.jpg') }}" alt="Toko Sepatu Bumalo.ID Pekanbaru" class="about-story-img">
+                    <img src="{{ asset('assets/images/about-left-image.jpg') }}" alt="Toko Sepatu Bumalo.id Pekanbaru" class="about-story-img">
                 </div>
                 <div class="col-lg-6 pl-lg-5">
                     <span class="eyebrow" style="color: var(--bumalo-accent); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase;">Cerita Kami</span>
-                    <h2 class="h2 font-weight-bold mt-2 mb-3">Mengapa memilih Bumalo.ID?</h2>
+                    <h2 class="h2 font-weight-bold mt-2 mb-3">Mengapa memilih Bumalo.id?</h2>
                     <p class="text-muted" style="font-size: 14.5px; line-height: 1.8;">
-                        Bumalo.ID lahir dari kebutuhan sederhana: mencari sepatu yang nyaman dipakai seharian tanpa harus bingung menebak ketersediaan ukuran. Dari pelari pemula, pehobi gym, hingga keluarga yang mencari sepatu anak berkualitas, kami memilih setiap produk secara cermat.
+                        Bumalo.id lahir dari kebutuhan sederhana: mencari sepatu yang nyaman dipakai seharian tanpa harus bingung menebak ketersediaan ukuran. Dari pelari pemula, pehobi gym, hingga keluarga yang mencari sepatu anak berkualitas, kami memilih setiap produk secara cermat.
                     </p>
                     <div class="about-quote">
                         “Sepatu yang pas bukan hanya melengkapi penampilan, tetapi juga menjaga setiap langkah tetap ringan dan percaya diri.”
@@ -83,7 +83,7 @@
                         <div class="about-value-icon"><i class="fa fa-heart"></i></div>
                         <h3 class="h5 font-weight-bold mb-2">Dukungan Pelanggan Hangat</h3>
                         <p class="text-muted mb-0" style="font-size: 13.5px; line-height: 1.7;">
-                            Butuh rekomendasi sepatu sesuai lebar kaki atau aktivitas? Tim Bumalo siap membantu melalui halaman kontak atau WhatsApp.
+                            Butuh rekomendasi sepatu sesuai lebar kaki atau aktivitas? Tim Bumalo siap membantu melalui formulir kontak.
                         </p>
                     </article>
                 </div>

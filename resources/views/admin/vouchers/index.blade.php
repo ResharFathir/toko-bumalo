@@ -7,7 +7,7 @@
     <div class="admin-page-head">
         <div>
             <h2>Kelola kode promo</h2>
-            <p>Buat dan atur voucher diskon untuk pelanggan Bumalo.ID.</p>
+            <p>Buat dan atur voucher diskon untuk pelanggan Bumalo.id.</p>
         </div>
     </div>
 

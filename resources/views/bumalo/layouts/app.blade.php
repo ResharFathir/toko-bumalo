@@ -5,13 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="@yield('meta_description', 'Temukan sepatu olahraga original dan pilihan untuk setiap langkah di Bumalo.ID. Koleksi pria, wanita, dan anak dengan ukuran dan stok real-time.')">
-    <meta name="author" content="Bumalo.ID">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="@yield('meta_description', 'Temukan sepatu olahraga original dan pilihan untuk setiap langkah di Bumalo.id. Koleksi pria, wanita, dan anak dengan ukuran dan stok real-time.')">
+    <meta name="author" content="Bumalo.id">
 
-    <title>@yield('title', 'Bumalo.ID | Sepatu Nyaman untuk Setiap Langkah')</title>
+    <title>@yield('title', 'Bumalo.id | Sepatu Nyaman untuk Setiap Langkah')</title>
 
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/font-awesome.css') }}">
@@ -686,19 +683,19 @@
         }
     </style>
     @stack('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/studio.css') }}">
 </head>
 
 <body>
     <div class="promo-bar">
-        Promo pelanggan baru: gunakan kode <strong>BUMALO10</strong> untuk diskon 10% · Gratis ambil langsung di toko Pekanbaru
-        <a href="{{ route('products') }}">Belanja sekarang</a>
+        Gratis ambil di toko Pekanbaru &nbsp; / &nbsp; <a href="{{ route('promo') }}">Lihat promo →</a>
     </div>
 
     <header class="bumalo-header" id="bumalo-header">
         <div class="container">
             <div class="bumalo-nav-inner">
                 <a href="{{ route('home') }}" class="bumalo-logo">
-                    <img src="{{ asset('assets/images/logo.png') }}" alt="Bumalo.ID">
+                    <span class="wordmark" aria-label="Bumalo.id">Bumalo<i>.id</i></span>
                 </a>
 
                 <ul class="bumalo-nav-links">
@@ -709,18 +706,19 @@
                         </a>
                         <ul class="bumalo-dropdown">
                             <li><a href="{{ route('products') }}">Semua Produk</a></li>
-                            <li><a href="{{ route('products', ['category' => 'Pria']) }}">Sepatu Pria</a></li>
-                            <li><a href="{{ route('products', ['category' => 'Wanita']) }}">Sepatu Wanita</a></li>
-                            <li><a href="{{ route('products', ['category' => 'Anak-anak']) }}">Sepatu Anak-anak</a></li>
-                            <li><a href="{{ route('products', ['category' => 'Unisex']) }}">Koleksi Unisex</a></li>
+                            @foreach($storeCategories as $sectionName)
+                                <li><a href="{{ route('products',['category'=>$sectionName]) }}">{{ $sectionName }}</a></li>
+                            @endforeach
                         </ul>
                     </li>
+                    <li><a href="{{ route('promo') }}">Promo</a></li>
+                    <li><a href="{{ route('help') }}">Bantuan</a></li>
                     <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang</a></li>
                     <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Kontak</a></li>
                 </ul>
 
                 <div class="bumalo-nav-actions">
-                    <a href="{{ route('products') }}" class="nav-icon-btn" aria-label="Cari produk" title="Cari produk">
+                    <a href="{{ route('products') }}" onclick="event.preventDefault();document.getElementById('finder').showModal()" class="nav-icon-btn" aria-label="Cari produk" title="Cari produk">
                         <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7"></circle>
                             <path d="m16 16 4 4"></path>
@@ -776,6 +774,7 @@
                             </button>
                             <ul class="bumalo-dropdown">
                                 @if (auth()->user()->role === 'customer')
+                                    <li><a href="{{ route('account') }}">Notifikasi & Alamat</a></li>
                                     <li><a href="{{ route('profile.edit') }}"><span><i class="fa fa-user-o mr-2"></i>Profil & Alamat</span></a></li>
                                     <li><a href="{{ route('orders.index') }}"><span><i class="fa fa-list-alt mr-2"></i>Pesanan Saya</span></a></li>
                                     <li><a href="{{ route('wishlist.index') }}"><span><i class="fa fa-heart-o mr-2"></i>Favorit Saya</span></a></li>
@@ -812,39 +811,45 @@
         <div class="mobile-drawer-panel">
             <div class="mobile-drawer-head">
                 <a href="{{ route('home') }}" class="bumalo-logo">
-                    <img src="{{ asset('assets/images/logo.png') }}" alt="Bumalo.ID">
+                    <span class="wordmark" aria-label="Bumalo.id">Bumalo<i>.id</i></span>
                 </a>
                 <button type="button" class="mobile-drawer-close" data-mobile-close aria-label="Tutup menu">&times;</button>
             </div>
             <ul class="mobile-nav-list">
                 <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a></li>
                 <li><a href="{{ route('products') }}" class="{{ request()->routeIs('products*') ? 'active' : '' }}">Semua Produk</a></li>
-                <li><a href="{{ route('products', ['category' => 'Pria']) }}">Koleksi Pria</a></li>
-                <li><a href="{{ route('products', ['category' => 'Wanita']) }}">Koleksi Wanita</a></li>
-                <li><a href="{{ route('products', ['category' => 'Anak-anak']) }}">Koleksi Anak-anak</a></li>
-                <li><a href="{{ route('products', ['category' => 'Unisex']) }}">Koleksi Unisex</a></li>
+                @foreach($storeCategories as $sectionName)
+                    <li><a href="{{ route('products',['category'=>$sectionName]) }}">{{ $sectionName }}</a></li>
+                @endforeach
                 <li><a href="{{ route('comparison.index') }}" class="{{ request()->routeIs('comparison.*') ? 'active' : '' }}">Bandingkan Produk ({{ $comparisonCount }})</a></li>
                 <li><a href="{{ route('cart.index') }}" class="{{ request()->routeIs('cart.*') ? 'active' : '' }}">Keranjang ({{ $cartCount }})</a></li>
                 @auth
                     <li><a href="{{ route('wishlist.index') }}" class="{{ request()->routeIs('wishlist.*') ? 'active' : '' }}">Favorit Saya</a></li>
                     @if (auth()->user()->role === 'customer')
                         <li><a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">Pesanan Saya</a></li>
-                        <li><a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">Profil & Alamat</a></li>
+                        <li><a href="{{ route('account') }}">Notifikasi & Alamat</a></li>
+                                    <li><a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">Profil & Alamat</a></li>
                     @endif
                 @endauth
-                <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Bumalo</a></li>
+                <li><a href="{{ route('promo') }}">Promo</a></li>
+                    <li><a href="{{ route('help') }}">Bantuan</a></li>
+                    <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang Bumalo</a></li>
                 <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Kontak</a></li>
+                @auth
+                    <li><form method="post" action="{{ route('logout') }}">@csrf<button class="account-logout-btn">Keluar</button></form></li>
+                @endauth
             </ul>
         </div>
     </div>
 
+    <dialog id="finder"><form action="{{ route('products') }}"><input type="search" name="q" autofocus placeholder="Cari sepatu atau merek" required maxlength="120"><button>Cari</button><button type="button" onclick="this.closest('dialog').close()" aria-label="Tutup">×</button></form></dialog>
     @yield('content')
 
     <footer class="bumalo-footer">
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 mb-4 mb-lg-0">
-                    <span class="bumalo-footer-brand">BUMALO<span>.ID</span></span>
+                    <span class="bumalo-footer-brand">Bumalo<span>.id</span></span>
                     <p style="font-size: 13.5px; line-height: 1.75; max-width: 320px; margin-bottom: 16px;">
                         Butik sepatu olahraga dan gaya hidup di Pekanbaru. Setiap pasang dipilih untuk kenyamanan, daya tahan, dan tampilan yang yakin di setiap langkah.
                     </p>
@@ -858,10 +863,9 @@
                 <div class="col-lg-2 col-6 mb-4 mb-lg-0">
                     <h4>Kategori</h4>
                     <ul>
-                        <li><a href="{{ route('products', ['category' => 'Pria']) }}">Sepatu Pria</a></li>
-                        <li><a href="{{ route('products', ['category' => 'Wanita']) }}">Sepatu Wanita</a></li>
-                        <li><a href="{{ route('products', ['category' => 'Anak-anak']) }}">Sepatu Anak</a></li>
-                        <li><a href="{{ route('products', ['category' => 'Unisex']) }}">Sepatu Unisex</a></li>
+                        @foreach($storeCategories as $sectionName)
+                            <li><a href="{{ route('products',['category'=>$sectionName]) }}">{{ $sectionName }}</a></li>
+                        @endforeach
                     </ul>
                 </div>
                 <div class="col-lg-2 col-6 mb-4 mb-lg-0">
@@ -882,7 +886,7 @@
                 <div class="col-lg-4">
                     <h4>Dapatkan Info Promo & Rilis Baru</h4>
                     <p style="font-size: 13px; line-height: 1.6; margin-bottom: 0;">
-                        Daftar newsletter untuk info stok terbaru dan kode voucher spesial pelanggan Bumalo.ID.
+                        Daftar newsletter untuk info stok terbaru dan kode voucher spesial pelanggan Bumalo.id.
                     </p>
                     <form class="bumalo-footer-newsletter" method="POST" action="{{ route('newsletter.store') }}">
                         @csrf
@@ -893,10 +897,9 @@
             </div>
 
             <div class="bumalo-footer-bottom">
-                <span>&copy; {{ date('Y') }} Bumalo.ID · Sepatu nyaman untuk setiap langkah.</span>
+                <span>&copy; {{ date('Y') }} Bumalo.id · Sepatu nyaman untuk setiap langkah.</span>
                 <div class="bumalo-social-links">
-                    <a href="https://www.instagram.com/bumalo.id/" target="_blank" rel="noopener" aria-label="Instagram Bumalo.ID"><i class="fa fa-instagram"></i></a>
-                    <a href="https://wa.me/6281275001234" target="_blank" rel="noopener" aria-label="WhatsApp Bumalo.ID"><i class="fa fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/bumalo.id/" target="_blank" rel="noopener" aria-label="Instagram Bumalo.id"><i class="fa fa-instagram"></i></a>
                 </div>
             </div>
         </div>

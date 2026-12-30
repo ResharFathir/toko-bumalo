@@ -33,6 +33,14 @@
         <label style="flex: 1; min-width: 220px;">Cari pesanan
             <input class="form-control admin-input" type="search" name="q" value="{{ $search ?? '' }}" placeholder="No. pesanan, nama pelanggan, HP...">
         </label>
+        <label>Tindak lanjut
+            <select class="form-control admin-input" name="queue">
+                <option value="">Semua pesanan</option>
+                @foreach(['proof'=>'Verifikasi transfer','return'=>'Pengajuan retur','refund'=>'Menunggu refund'] as $key=>$label)
+                    <option value="{{ $key }}" @selected(request('queue')===$key)>{{ $label }}</option>
+                @endforeach
+            </select>
+        </label>
         <label>Filter status
             <select class="form-control admin-input" name="status">
                 <option value="">Semua pesanan</option>
@@ -79,24 +87,25 @@
                     <div class="admin-order-item"><strong>Total Pembayaran</strong><strong>Rp {{ number_format($order->grandTotal(), 0, ',', '.') }}</strong></div>
                 </div>
                 <div>
-                    <p class="admin-order-address"><strong>{{ $order->phone }}</strong><br>{{ $order->address }}<br><br>Pembayaran: {{ $order->payment_method === 'cod' ? 'Bayar saat diterima (COD)' : 'Transfer manual' }} · {{ $order->paymentStatusLabel() }}@if ($order->notes)<br><br>Catatan: {{ $order->notes }}@endif</p>
+                    <p class="admin-order-address"><strong>{{ $order->phone }}</strong><br>{{ $order->address }}<br><br>Pembayaran: {{ $order->payment_method === 'cod' ? 'Bayar saat diterima (COD)' : ($order->payment_method==='demo'?'Simulasi':'Transfer manual') }} · {{ $order->paymentStatusLabel() }}@if ($order->notes)<br><br>Catatan: {{ $order->notes }}@endif</p>
 
                     @if ($order->payment_proof)
                         <div class="admin-proof-box">
                             <span class="text-xs text-success">Bukti transfer diunggah pelanggan:</span>
-                            <a href="{{ asset('storage/'.$order->payment_proof) }}" target="_blank" rel="noopener">
-                                <img src="{{ asset('storage/'.$order->payment_proof) }}" alt="Bukti transfer {{ $order->order_number }}">
+                            <a href="{{ route('proof',$order) }}" target="_blank" rel="noopener">
+                                <img src="{{ route('proof',$order) }}" alt="Bukti transfer {{ $order->order_number }}">
                             </a>
                         </div>
                     @endif
 
+                    @include('admin.orders.actions')
                     <form class="admin-order-actions" method="POST" action="{{ route('admin.orders.status', $order) }}">
                         @csrf @method('PATCH')
                         @if ($isFinalizedOrder)
                             <p class="locked-status-note">Status pesanan dan pembayaran terkunci karena pesanan sudah selesai dan lunas.</p>
                         @endif
                         <label>Status pesanan
-                            <select class="form-control admin-input" name="status" aria-label="Status pesanan {{ $order->order_number }}" @disabled($order->status === 'cancelled' || $isFinalizedOrder)>
+                            <select class="form-control admin-input" name="status" aria-label="Status pesanan {{ $order->order_number }}" @disabled($order->status === 'cancelled' || $isFinalizedOrder || $order->payment_status==='refunded')>
                                 @foreach ($statusLabels as $value => $label)
                                     <option value="{{ $value }}" @selected($order->status === $value)>{{ $label }}</option>
                                 @endforeach
@@ -104,8 +113,8 @@
                         </label>
                         @if ($isFinalizedOrder)<input type="hidden" name="status" value="{{ $order->status }}">@endif
                         <label>Status pembayaran
-                            <select class="form-control admin-input" name="payment_status" aria-label="Status pembayaran {{ $order->order_number }}" @disabled($order->status === 'cancelled' || $isFinalizedOrder)>
-                                @foreach (['pending' => 'Pembayaran menunggu', 'paid' => 'Lunas', 'refunded' => 'Dikembalikan'] as $value => $label)
+                            <select class="form-control admin-input" name="payment_status" aria-label="Status pembayaran {{ $order->order_number }}" @disabled($order->status === 'cancelled' || $isFinalizedOrder || $order->payment_status==='refunded')>
+                                @foreach (['pending' => 'Pembayaran menunggu', 'paid' => 'Lunas', ...($order->payment_status==='refunded'?['refunded'=>'Dikembalikan']:[])] as $value => $label)
                                     <option value="{{ $value }}" @selected($order->payment_status === $value)>{{ $label }}</option>
                                 @endforeach
                             </select>
@@ -120,7 +129,7 @@
                         <label>URL pelacakan (HTTPS)
                             <input class="form-control admin-input" type="url" name="tracking_url" value="{{ $order->tracking_url }}" maxlength="2048" placeholder="https://..." @disabled($order->status === 'cancelled')>
                         </label>
-                        @if ($order->status !== 'cancelled')<button class="btn btn-primary tracking-submit" type="submit">Simpan status & pelacakan</button>@endif
+                        @if ($order->status !== 'cancelled' && $order->payment_status!=='refunded')<button class="btn btn-primary tracking-submit" type="submit">Simpan status & pelacakan</button>@endif
                     </form>
                 </div>
             </div>

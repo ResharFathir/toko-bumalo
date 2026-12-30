@@ -8,7 +8,6 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use App\Models\Voucher;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -53,24 +52,26 @@ class DashboardController extends Controller
 
         $totalRevenue = Order::query()
             ->where('status', '!=', 'cancelled')
-            ->where(function ($query): void {
-                $query->where('payment_status', 'paid')
-                    ->orWhere('status', 'completed');
-            })
+            ->where('payment_status', '!=', 'refunded')
+            ->where(fn ($q) => $q->where('payment_status', 'paid')->orWhere('status', 'completed'))
             ->sum('total');
 
         return view('admin.dashboard', [
             'productCount' => Product::count(),
             'activeProductCount' => Product::where('is_active', true)->count(),
-            'lowStockCount' => Product::where('stock', '<=', 5)->count(),
+            'lowStockCount' => Product::whereBetween('stock', [1, 5])->count(),
+            'soldOutCount' => Product::where('stock', 0)->count(),
+            'proofCount' => Order::where('status', 'pending')->where('payment_status', 'pending')->whereNotNull('payment_proof')->count(),
+            'returnCount' => Order::where('return_status', 'Diajukan')->count(),
+            'refundCount' => Order::where('status', 'cancelled')->where('payment_status', 'paid')->count(),
             'customerCount' => User::where('role', 'customer')->count(),
             'pendingOrderCount' => Order::where('status', 'pending')->count(),
             'totalOrderCount' => Order::count(),
             'totalRevenue' => (float) $totalRevenue,
             'unreadMessageCount' => ContactMessage::where('is_read', false)->count(),
             'activeVoucherCount' => Voucher::where('is_active', true)->count(),
-            'recentProducts' => Product::with('sizeStocks')->latest()->take(5)->get(),
-            'recentOrders' => Order::with('items')->latest()->take(5)->get(),
+            'recentProducts' => Product::orderBy('stock')->orderByDesc('id')->take(5)->get(),
+            'recentOrders' => Order::with('items')->latest()->orderByDesc('id')->take(5)->get(),
             'chartMetrics' => self::CHART_METRICS,
             'chartMetric' => $metric,
             'chartMetricLabel' => self::CHART_METRICS[$metric],
@@ -152,10 +153,8 @@ class DashboardController extends Controller
             default => DB::table('orders')
                 ->selectRaw('DATE(created_at) as date, SUM(total) as value')
                 ->where('status', '!=', 'cancelled')
-                ->where(function (Builder $query): void {
-                    $query->where('payment_status', 'paid')
-                        ->orWhere('status', 'completed');
-                }),
+                ->where('payment_status', '!=', 'refunded')
+                ->where(fn ($q) => $q->where('payment_status', 'paid')->orWhere('status', 'completed')),
         };
 
         return $query

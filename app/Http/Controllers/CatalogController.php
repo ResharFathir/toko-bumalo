@@ -94,6 +94,7 @@ class CatalogController extends Controller
         return view('bumalo.catalog', [
             'products' => $products,
             'search' => $search,
+            'catalogCategories' => Product::where('is_active', true)->distinct()->orderBy('category')->pluck('category'),
             'category' => $category,
             'brand' => $brand,
             'size' => $size,

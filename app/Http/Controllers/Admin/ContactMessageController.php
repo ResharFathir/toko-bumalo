@@ -5,14 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ContactMessageController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         return view('admin.messages.index', [
-            'messages' => ContactMessage::query()->latest()->paginate(15),
+            'messages' => ContactMessage::query()->when($request->boolean('unread'), fn ($q) => $q->where('is_read', false))->latest()->paginate(15)->withQueryString(),
         ]);
     }
 

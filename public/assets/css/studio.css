@@ -1,0 +1,183 @@
+:root {
+    --bumalo-ink:#101622; --bumalo-muted:#596575; --bumalo-accent:#234be7;
+    --bumalo-accent-dark:#1835aa; --bumalo-accent-soft:#e8eeff;
+    --bumalo-paper:#eff2f6; --bumalo-cream:#f8fafc; --bumalo-border:#dde3eb;
+    --blue:#2149ec; --lime:#d0ff43;
+}
+body { font-family:"Segoe UI",Arial,sans-serif }
+body:has(.showroom) {background:white}
+@media(min-width:1200px){.container{max-width:1240px;width:94%}}
+.wordmark {font:italic 1000 35px/1 Arial,sans-serif;letter-spacing:-2.7px;color:#0d1730}
+.wordmark i {color:var(--blue)}
+.promo-bar,.bumalo-footer {background:#0b1426}
+.promo-bar a {color:var(--lime)}
+.bumalo-header {background:#fff;border-color:#edf0f4}
+.nav-pill-btn.primary,.shop-primary-button,.nav-badge {background:var(--blue);color:white}
+.nav-pill-btn.primary:hover,.shop-primary-button:hover{background:#162e9c;color:white}
+.bumalo-card {border-radius:18px;border:1px solid #e6e9f1;box-shadow:none}
+.bumalo-card-media {background:#f2f4f7;aspect-ratio:1.17}
+.bumalo-card-media img {object-fit:contain;mix-blend-mode:multiply;padding:7%}
+.bumalo-card:hover {box-shadow:0 16px 34px #0c214012;border-color:#bacafc}
+.bumalo-card-price {letter-spacing:-.04em}
+.bumalo-card-footer,.bumalo-card-sizes {flex-wrap:wrap;gap:6px}
+.bumalo-card-cta {color:var(--blue)}
+.bumalo-card-badges .bumalo-badge:not(.out,.low){background:white;color:#344258}
+.bumalo-size-chip {border-radius:6px}
+.bumalo-card-title {letter-spacing:-.025em}
+.showroom {padding-top:22px}
+.drop {display:grid;grid-template-columns:46% 54%;position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(110deg,#f0f5ff 6%,#dce8ff 52%,#aac8ff)}
+.drop:before,.drop:after {content:"";position:absolute;border:1px solid #ffffffbf;width:72%;height:79%;border-radius:100%;transform:rotate(-33deg);right:-8%;top:10%;z-index:-1}
+.drop:after {width:64%;height:66%;right:-4%;top:16%;border:2px solid #ffffff8a}
+.pitch {padding:clamp(32px,4vw,64px) 0 clamp(32px,4vw,64px) 11%;align-self:center;z-index:1}
+.pitch small,.studio small,.coupon small {font-size:11px;letter-spacing:.13em;font-weight:750;color:#2241a1}
+.pitch small i {display:inline-block;width:23px;height:10px;transform:skew(-26deg);background:repeating-linear-gradient(90deg,var(--blue) 0 5px,transparent 5px 8px);margin-right:6px}
+.pitch h1 {margin:20px 0;font:800 clamp(58px,6.5vw,90px)/.98 Arial,sans-serif;letter-spacing:-.049em;color:#101c39}
+.pitch h1 span {color:var(--blue)}
+.pitch p {max-width:335px;font-size:17px;color:#405172;line-height:1.5;margin:0 0 28px}
+.explore,.rail a,.rail button,.sheet button,#finder button {display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 20px;color:white;background:var(--blue);border:0;border-radius:30px;cursor:pointer;font-weight:650;font-size:14px}
+.explore {background:#0b152d;gap:24px;padding:9px 10px 9px 21px}
+.explore span {display:grid;place-items:center;width:34px;height:34px;background:var(--lime);color:black;border-radius:50%;font-size:19px}
+.explore:hover,.rail a:hover,.sheet button:hover {color:white;background:#1431af}
+.stage {position:relative;min-height:440px}
+.sneaker {position:absolute;inset:0;display:grid;place-items:center;visibility:hidden;opacity:0;transform:translateX(14px);transition:opacity .45s,transform .45s}
+.sneaker.is-active {visibility:visible;opacity:1;transform:none}
+.sneaker img {position:absolute;width:100%;height:101%;top:-7%;left:-3%;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-7deg)}
+.sneaker {mix-blend-mode:multiply}
+.sneaker b {position:absolute;bottom:31px;left:4%;font-size:14px;max-width:55%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.switcher {position:absolute;bottom:20px;right:24px;display:flex;align-items:center;gap:6px}
+.switcher button {cursor:pointer;border:none;background:white;border-radius:100%;height:42px;width:42px;font-size:20px}
+.switcher [data-slider-to] {width:7px;height:7px;padding:0;background:#748db8}
+.switcher .is-active {background:#10275d}
+.browse,.browse-links,.collection-head,.brandline,.coupon,.rail {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.browse,.collection-head,.coupon {justify-content:space-between}
+.browse {margin:22px 0 42px}
+.browse form,#finder form {background:#f2f4f8;border-radius:28px;display:flex;align-items:center;gap:14px;padding:14px 20px;flex:1;max-width:440px}
+.browse input,#finder input {background:none;border:0;width:100%;min-width:0}
+.browse-links a,.brandline a {padding:12px 21px;border:1px solid #dfe4ec;border-radius:24px;font-size:14px;font-weight:600}
+.browse-links a:last-child {color:#c13029;background:#fff0ed;border-color:#fff0ed}
+.browse-links a:hover,.brandline a:hover {color:white;background:#101622}
+.collection-head {margin:36px 0 20px}
+.collection-head a {font-weight:600;font-size:14px;color:var(--blue)}
+.showroom h2,.studio h2,.ops h2 {font-size:clamp(24px,3vw,34px);letter-spacing:-.055em;font-weight:750;margin:0}
+.tiles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.coupon {background:#101c39;color:white;margin:36px 0;padding:30px;border-radius:20px}
+.coupon small,.coupon a {color:var(--lime)}
+.coupon button {cursor:pointer;border:1px dashed #fff;background:transparent;padding:14px;color:white;border-radius:12px}
+.brandline {justify-content:center;margin:45px 0}
+.rail {margin:15px 0 26px}
+.studio {padding-top:52px;padding-bottom:76px;min-height:70vh}
+.studio h1 {font-size:clamp(34px,5vw,60px);letter-spacing:-.065em;font-weight:800}
+.studio h2 {margin:18px 0}
+.sheet {display:block;background:white;color:#162139;border:1px solid #dde4ef;border-radius:18px;padding:22px;margin-bottom:12px;overflow-wrap:anywhere}
+.sheet summary {font-weight:700;cursor:pointer}
+.sheet p {margin:12px 0}
+.sheet label,.ops label{display:block;width:100%;font-weight:600}
+.sheet input,.rail input,.ops input,.ops select {padding:11px;border:1px solid #ccd4df;border-radius:10px;width:100%;margin:6px 0}
+#finder {width:min(94%,560px);border:0;border-radius:24px;margin:auto;padding:10px}
+#finder form {max-width:none}
+#finder::backdrop {background:#08112188;backdrop-filter:blur(6px)}
+.dark body {background:#0b1120!important;font-family:"Segoe UI",Arial,sans-serif}
+.dark .admin-topbar,.dark .admin-sidebar {background:#101a2f}
+.dark .card,.ops {border-radius:18px;background:#131e35;border:1px solid #263450;box-shadow:none}
+.dark .btn-primary,.ops button,.ops-shortcuts a {background:#3156e9!important;color:white!important;border:none}
+.ops-shortcuts a {border-radius:10px}
+.ops-link {display:block;padding:10px 28px;color:#ced9f7}
+.ops-link:hover,.ops-link.chosen {background:#20376a;color:white}
+.ops {padding:clamp(14px,2vw,28px);overflow-wrap:anywhere}
+.ops a {color:#a7c6ff}
+.ops article,.ops .tools,.metrics {display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ops article {justify-content:space-between;border-top:1px solid #2d3b57;padding:16px 0}
+.ops .tools {margin:18px 0;align-items:end}
+.ops .tools>* {width:auto;max-width:100%}
+.ops input,.ops select {background:#0b1428;border-color:#35476a;color:white;margin-bottom:0}
+.ops button {padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:600;margin-top:8px}
+.ops-settings {max-width:560px;display:grid;gap:16px}
+.ops table {width:100%;white-space:nowrap}
+.ops td,.ops th {text-align:left;padding:12px 10px;border-bottom:1px solid #34445c}
+.metrics {margin:24px 0}
+.metrics div {flex:1;background:#1c2d50;padding:18px;border-radius:12px;white-space:nowrap}
+.metrics strong {display:block;font-size:20px;color:#bbd4ff}
+@media(max-width:1199px){
+    .bumalo-nav-links>li>a{padding:8px}
+    .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .browse-links a{padding:11px 13px}
+}
+@media(max-width:991px){
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stage{min-height:380px}
+    .browse form{max-width:none;flex-basis:100%}
+    .sneaker b{max-width:45%;font-size:12px}
+    .pitch small{letter-spacing:0}
+}
+@media(max-width:767px){
+    .drop{display:block;border-radius:20px}
+    .drop:before,.drop:after{top:49%;width:115%;height:40%}
+    .pitch{padding:26px 22px 0}
+    .pitch h1{font-size:clamp(50px,13vw,70px);margin:14px 0}
+    .pitch p{font-size:14px;margin-bottom:14px}
+    .stage{min-height:280px}
+    .switcher{right:12px;bottom:12px}
+    .sneaker b{bottom:23px;left:6%}
+    .sneaker img{left:2%}
+    .browse-links{gap:6px;flex-wrap:nowrap;overflow:auto;white-space:nowrap;padding-bottom:5px}
+    .browse-links a{padding:9px 12px;font-size:13px}
+    .browse{margin:14px 0 20px}
+    .tiles{gap:10px}
+    .tiles .bumalo-card-body{padding:11px}
+    .tiles .bumalo-card-price{font-size:14px}
+    .tiles .bumalo-card-compare{font-size:11px}
+    .wordmark{font-size:26px}
+    .bumalo-nav-actions{gap:4px}
+    .bumalo-nav-inner{gap:6px}
+    .showroom{padding-top:12px}
+    .ops-shortcuts a{font-size:12px;padding:8px 12px}
+    .admin-topbar h1{font-size:17px}
+}
+@media(max-width:400px){
+    .bumalo-nav-actions .nav-icon-btn[title="Cari produk"]{display:none}
+    .tiles .bumalo-card-badges{left:5px;top:5px}
+    .tiles .bumalo-card-badges .bumalo-badge{font-size:9px;padding:4px}
+    .tiles .bumalo-wishlist-btn{top:5px;right:5px;width:29px;height:29px}
+}
+@media print{
+    .admin-topbar,.admin-sidebar,.ops .tools,.sidebar-backdrop,.rail{display:none!important}
+    .dark body,.admin-main,.admin-content,.ops,.ops *{background:white!important;color:black!important;border:0;overflow:visible;padding:3px;font-size:10pt}
+    .metrics div{white-space:normal}
+    .ops table{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.sneaker{transition:none}}
+@media(max-width:640px){
+    .bumalo-nav-actions .nav-pill-btn{padding:0 9px;gap:4px}
+    .bumalo-nav-actions .nav-icon-btn,.bumalo-nav-actions .mobile-menu-toggle{width:35px;height:36px}
+    .bumalo-nav-inner{height:62px}
+    .pitch h1{font-size:clamp(44px,13vw,66px)}
+    .stage{min-height:245px}
+    .switcher button:not([data-slider-to]){width:34px;height:34px}
+    .sneaker b{bottom:19px}
+    .browse-links{max-width:100%;scrollbar-width:none;gap:4px}
+    .browse-links a{padding:8px 9px;font-size:12px}
+    .sneaker b{max-width:51%}
+    .tiles .bumalo-card{min-width:0}
+    .tiles .bumalo-card-compare{white-space:normal}
+    .ops .admin-table-wrap{padding:0}
+}
+@media(max-width:350px){.wordmark{font-size:22px}.bumalo-nav-actions a[title="Favorit saya"]{display:none}}
+body .catalog-hero{background:linear-gradient(115deg,#f5f8ff,#dce8ff)}
+body .catalog-pill.active,body .catalog-pill:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+body .catalog-pill{border-color:var(--bumalo-border)}
+.auth-card .auth-link,.dark .password-toggle{color:#abc3ff}
+.ops a:hover{text-decoration:underline}
+
+.ref-sticker {position:absolute;bottom:7px;left:10px;font-size:10px;color:#43516b;line-height:1.5;pointer-events:none}
+.sneaker .ref-sticker {top:12px;right:24px;left:auto;bottom:auto;font-size:12px}
+.photo-info {display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:13px;color:#526079;margin:14px 0}
+.photo-info a {color:#224bcc;text-decoration:underline}
+.bumalo-card-media img {padding:0}
+.cart-item-image {object-fit:contain!important;background:white}
+.sneaker img {transform:rotate(-12deg);height:120%;top:-16%}
+@media(max-width:575px){.ref-sticker{font-size:9px;bottom:3px}.sneaker .ref-sticker{top:4px;right:12px;font-size:10px}}
+
+@media(max-width:390px){
+    .bumalo-logo .wordmark {font-size:23px;letter-spacing:-1.6px}
+    .bumalo-nav-actions .nav-pill-btn {padding:0 6px}
+}

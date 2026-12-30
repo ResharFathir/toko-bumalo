@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Models\Product;
 use App\Services\ShippingService;
+use App\Services\Store;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +28,9 @@ class OrderController extends Controller
         return view('admin.orders.index', [
             'orders' => Order::query()
                 ->with(['user', 'items'])
+                ->when($request->query('queue') === 'proof', fn ($q) => $q->where('status', 'pending')->where('payment_status', 'pending')->whereNotNull('payment_proof'))
+                ->when($request->query('queue') === 'return', fn ($q) => $q->where('return_status', 'Diajukan'))
+                ->when($request->query('queue') === 'refund', fn ($q) => $q->where('status', 'cancelled')->where('payment_status', 'paid'))
                 ->when($status, fn ($query) => $query->where('status', $status))
                 ->when($search !== '', function ($query) use ($search): void {
                     $query->where(function ($subQuery) use ($search): void {
@@ -78,34 +81,23 @@ class OrderController extends Controller
                 }
             }
 
-            if ($newStatus === 'cancelled' && $lockedOrder->status !== 'cancelled') {
-                foreach ($lockedOrder->items as $item) {
-                    if ($item->product_id === null) {
-                        continue;
-                    }
-
-                    $product = Product::query()->lockForUpdate()->find($item->product_id);
-
-                    if (! $product) {
-                        continue;
-                    }
-
-                    $product->ensureSizeStocksExist();
-                    $sizeStock = $product->sizeStocks()->where('size', $item->size)->first();
-
-                    if (! $sizeStock) {
-                        $sizeStock = $product->sizeStocks()->create(['size' => $item->size, 'stock' => 0]);
-                        $sizes = $product->sizes ?? [];
-                        $sizes[] = $item->size;
-                        $product->sizes = array_values(array_unique($sizes));
-                        $product->save();
-                    }
-
-                    $sizeStock->increment('stock', $item->quantity);
-                    $product->increment('stock', $item->quantity);
-                }
+            $payment = $data['payment_status'];
+            $allowed = ['pending' => ['pending', 'confirmed', 'shipped', 'cancelled'], 'confirmed' => ['confirmed', 'shipped', 'completed', 'cancelled'], 'shipped' => ['shipped', 'completed'], 'completed' => ['completed'], 'cancelled' => []];
+            if (! in_array($newStatus, $allowed[$lockedOrder->status], true)) {
+                throw ValidationException::withMessages(['status' => 'Tahap pesanan tidak valid. Periksa urutan proses.']);
             }
-
+            $unpaid = $lockedOrder->payment_status !== 'paid';
+            $processing = ! in_array($newStatus, ['pending', 'cancelled'], true);
+            $requiresProof = $lockedOrder->payment_method === 'manual_transfer';
+            $invalidDemo = $lockedOrder->payment_method === 'demo' && $unpaid && ($payment === 'paid' || $processing);
+            $invalidTransfer = $requiresProof && (($payment === 'paid' && ! $lockedOrder->payment_proof && $unpaid) || ($processing && $payment !== 'paid'));
+            $invalidRefund = $lockedOrder->payment_status === 'refunded' || $payment === 'refunded';
+            if ($invalidDemo || $invalidTransfer || $invalidRefund || ((! $unpaid || $newStatus === 'completed') && $payment !== 'paid')) {
+                throw ValidationException::withMessages(['payment_status' => 'Periksa bukti dan status pembayaran. Refund diproses terpisah setelah pembatalan.']);
+            }
+            if ($newStatus === 'cancelled') {
+                Store::release($lockedOrder);
+            }
             $lockedOrder->update([
                 'status' => $newStatus,
                 'payment_status' => $data['payment_status'],
@@ -113,6 +105,7 @@ class OrderController extends Controller
                 'tracking_number' => $data['tracking_number'] ?? null,
                 'tracking_url' => $data['tracking_url'] ?? null,
             ]);
+            Store::log($lockedOrder->statusLabel().' • '.$lockedOrder->paymentStatusLabel().($lockedOrder->tracking_number ? ' • Resi '.$lockedOrder->tracking_number : ''), $lockedOrder);
         });
 
         return back()->with('status', 'Status pesanan berhasil diperbarui.');

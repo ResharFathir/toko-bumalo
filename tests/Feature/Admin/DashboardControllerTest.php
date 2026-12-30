@@ -21,6 +21,7 @@ class DashboardControllerTest extends TestCase
         $customer = User::factory()->create(['role' => 'customer']);
         $this->createOrder($customer, '2026-12-07 10:00:00', 'confirmed', 'paid', 120000);
         $this->createOrder($customer, '2026-12-08 10:00:00', 'completed', 'pending', 30000);
+        $this->createOrder($customer, '2026-12-08 10:50:00', 'completed', 'refunded', 78000);
         $this->createOrder($customer, '2026-12-08 11:00:00', 'pending', 'pending', 900000);
         $this->createOrder($customer, '2026-12-08 11:30:00', 'cancelled', 'paid', 500000);
         $this->createOrder($customer, '2026-12-01 10:00:00', 'confirmed', 'paid', 700000);

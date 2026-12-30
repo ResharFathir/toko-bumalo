@@ -1,6 +1,6 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Pesanan '.$order->order_number.' | Bumalo.ID')
+@section('title', 'Pesanan '.$order->order_number.' | Bumalo.id')
 
 @section('content')
     @php
@@ -48,12 +48,10 @@
                 </div>
                 <div class="d-flex flex-wrap no-print" style="gap: 10px;">
                     <button type="button" onclick="window.print()" class="nav-pill-btn"><i class="fa fa-print"></i> Cetak Struk</button>
-                    <a href="https://wa.me/6281275001234?text={{ urlencode('Halo Bumalo.ID, saya ingin menanyakan pesanan '.$order->order_number) }}" target="_blank" rel="noopener" class="nav-pill-btn">
-                        <i class="fa fa-whatsapp" style="color: #25d366;"></i> Hubungi Admin
-                    </a>
                 </div>
             </div>
 
+            @include('bumalo.orders.actions')
             @if (session('status'))
                 <div class="shop-alert shop-success no-print"><i class="fa fa-check-circle"></i> {{ session('status') }}</div>
             @endif
@@ -121,8 +119,8 @@
                         <div class="mt-4 pt-4 border-top no-print">
                             <h3 class="h6 font-weight-bold mb-2">Pembayaran Transfer Bank Manual</h3>
                             <div class="order-info-box mb-3">
-                                Silakan transfer sebesar <strong>Rp {{ number_format($order->grandTotal(), 0, ',', '.') }}</strong> ke:<br>
-                                <strong>Bank BCA 8201-445-910 a.n. Toko Sepatu Bumalo</strong>
+                                Nominal simulasi <strong>Rp {{ number_format($order->grandTotal(), 0, ',', '.') }}</strong><br>
+                                <strong>Simulasi · {{ $order->bank_details ?? 'Bank demo' }} · Jangan transfer uang asli</strong>
                             </div>
 
                             @if ($order->payment_proof)
@@ -130,11 +128,11 @@
                                     <p class="font-weight-bold mb-2" style="font-size: 13px; color: var(--bumalo-success);">
                                         <i class="fa fa-check-circle"></i> Bukti transfer telah diunggah:
                                     </p>
-                                    <img src="{{ asset('storage/'.$order->payment_proof) }}" alt="Bukti transfer {{ $order->order_number }}" class="payment-proof-thumb">
+                                    <img src="{{ route('proof',$order) }}" alt="Bukti transfer {{ $order->order_number }}" class="payment-proof-thumb">
                                 </div>
                             @endif
 
-                            @if ($order->payment_status !== 'paid')
+                            @if ($order->payment_status === 'pending' && $order->status==='pending')
                                 <form method="POST" action="{{ route('orders.payment-proof', $order) }}" enctype="multipart/form-data">
                                     @csrf
                                     <div class="form-group mb-2">
@@ -175,7 +173,7 @@
                         @if ($order->tracking_url)
                             <a href="{{ $order->tracking_url }}" target="_blank" rel="noopener noreferrer">Lacak paket</a><br>
                         @endif
-                        <strong>Pembayaran:</strong> {{ $order->payment_method === 'cod' ? 'Bayar di Tempat / Ambil di Toko (COD)' : 'Transfer Bank Manual' }}<br>
+                        <strong>Pembayaran:</strong> {{ $order->payment_method === 'cod' ? 'Bayar di Tempat / Ambil di Toko (COD)' : ($order->payment_method==='demo'?'Simulasi':'Transfer Bank Manual') }}<br>
                         <strong>Status Bayar:</strong> {{ $order->paymentStatusLabel() }}
                     </div>
 

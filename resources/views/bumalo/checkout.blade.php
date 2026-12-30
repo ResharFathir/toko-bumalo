@@ -1,6 +1,6 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Checkout | Bumalo.ID')
+@section('title', 'Checkout | Bumalo.id')
 
 @section('content')
     @php
@@ -62,17 +62,27 @@
                     <h2>Informasi Penerima & Pengiriman</h2>
                     <form id="checkout-form" class="checkout-form" method="POST" action="{{ route('checkout.store') }}">
                         @csrf
+                        @if($addresses->isNotEmpty())
+                            <label class="checkout-field">Buku alamat
+                                <select class="form-control" onchange="const o=this.selectedOptions[0];if(this.value){for(const k of ['customer_name','phone','address'])this.form.elements[k].value=o.getAttribute('data-'+k);this.form.elements.save_profile.checked=false}">
+                                    <option value="">Pilih alamat tersimpan</option>
+                                    @foreach($addresses as $a)
+                                        <option value="{{ $a->id }}" data-customer_name="{{ $a->recipient }}" data-phone="{{ $a->phone }}" data-address="{{ $a->address }}">{{ $a->label }} · {{ $a->recipient }}</option>
+                                    @endforeach
+                                </select>
+                            </label>
+                        @endif
                         <label class="checkout-field">Nama Lengkap
                             <input name="customer_name" value="{{ old('customer_name', $customer->name) }}" maxlength="120" autocomplete="name" required>
                         </label>
-                        <label class="checkout-field">Nomor Telepon / WhatsApp
+                        <label class="checkout-field">Nomor Telepon
                             <input name="phone" value="{{ old('phone', $customer->phone) }}" maxlength="25" placeholder="Contoh: 081234567890" autocomplete="tel" inputmode="tel" required>
                         </label>
                         <label class="checkout-field">Alamat Lengkap Pengiriman
                             <textarea name="address" maxlength="1200" placeholder="Jalan, nomor rumah, kelurahan, kecamatan, kota..." autocomplete="street-address" required>{{ old('address', $customer->address) }}</textarea>
                         </label>
                         <label class="d-inline-flex align-items-center" style="gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--bumalo-muted); cursor: pointer;">
-                            <input type="checkbox" name="save_profile" value="1" checked style="accent-color: var(--bumalo-accent);">
+                            <input type="checkbox" name="save_profile" value="1" @checked(old("save_profile")) style="accent-color: var(--bumalo-accent);">
                             Simpan nomor telepon & alamat ini ke profil saya untuk checkout berikutnya
                         </label>
 
@@ -111,13 +121,17 @@
                                         <input type="radio" name="payment_method" value="manual_transfer" @checked(old('payment_method') === 'manual_transfer')>
                                         <span>
                                             <strong>Transfer Bank Manual</strong>
-                                            <span>Transfer ke rekening Bumalo.ID dan unggah bukti transfer langsung di halaman pesanan.</span>
+                                            <span>Unggah gambar contoh di halaman pesanan untuk diverifikasi admin.</span>
                                         </span>
                                     </span>
                                 </label>
+                                <label class="checkout-option-card"><span class="checkout-option-left">
+                                    <input type="radio" name="payment_method" value="demo" @checked(old('payment_method')==='demo')>
+                                    <span><strong>Simulasi pembayaran instan</strong><span>Klik bayar di halaman pesanan. Tanpa transfer uang.</span></span>
+                                </span></label>
                             </div>
                             <div class="checkout-bank-info mt-1">
-                                <strong>Info Rekening Bumalo.ID:</strong> BCA 8201-445-910 a.n. Toko Sepatu Bumalo · Anda dapat mengunggah bukti transfer setelah menekan tombol Buat Pesanan.
+                                <strong>Rekening simulasi</strong> {{ $bank }} · Jangan kirim uang asli.
                             </div>
                         </div>
 

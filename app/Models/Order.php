@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
+    'due_at', 'proof_note', 'return_status', 'return_reason', 'bank_details',
     'user_id',
     'order_number',
     'customer_name',
@@ -76,6 +77,7 @@ class Order extends Model
     protected function casts(): array
     {
         return [
+            'due_at' => 'datetime',
             'subtotal' => 'decimal:2',
             'shipping_cost' => 'decimal:2',
             'discount_amount' => 'decimal:2',

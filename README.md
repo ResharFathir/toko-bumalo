@@ -1,6 +1,6 @@
-# Bumalo.ID
+# Bumalo.id
 
-Bumalo.ID adalah aplikasi toko online sepatu olahraga dan kasual berbasis Laravel. Website ini melayani katalog produk dan transaksi pelanggan, sementara admin mengelola produk, stok, pesanan, promo, permintaan restock, dan komunikasi pelanggan.
+Bumalo.id adalah aplikasi toko online sepatu olahraga dan kasual berbasis Laravel. Website ini melayani katalog produk dan transaksi pelanggan, sementara admin mengelola produk, stok, pesanan, promo, permintaan restock, dan komunikasi pelanggan.
 
 ## Gambaran alur bisnis
 

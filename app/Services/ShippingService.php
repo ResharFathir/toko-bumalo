@@ -9,6 +9,8 @@ class ShippingService
      */
     public function options(): array
     {
+        $settings = Store::settings();
+
         return [
             'pickup' => [
                 'key' => 'pickup',
@@ -22,14 +24,14 @@ class ShippingService
                 'label' => 'Kurir Lokal Pekanbaru',
                 'description' => 'Pengantaran cepat area Kota Pekanbaru.',
                 'eta' => 'Same day / 1 hari kerja',
-                'cost' => 15000.0,
+                'cost' => (float) $settings->local,
             ],
             'regular' => [
                 'key' => 'regular',
                 'label' => 'Ekspedisi Reguler Nasional',
                 'description' => 'Pengiriman ke seluruh Indonesia dengan resi pelacakan.',
                 'eta' => '2–5 hari kerja',
-                'cost' => 25000.0,
+                'cost' => (float) $settings->regular,
             ],
         ];
     }

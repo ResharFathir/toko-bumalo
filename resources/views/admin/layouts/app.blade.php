@@ -3,10 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Dashboard') · Bumalo Admin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>@yield('title', 'Dashboard') · Bumalo.id Admin</title>
     <link rel="stylesheet" href="{{ asset('dashdark/assets/main.css') }}">
     <style>
         :root { color-scheme: dark; }
@@ -33,11 +30,6 @@
         .admin-content h2 { font-size: clamp(1.4rem, 2vw, 1.8rem) !important; line-height: 1.25 !important; }
         .admin-content h3 { font-size: 1rem !important; line-height: 1.4 !important; }
         .notice { border: 1px solid rgba(169, 187, 236, .2); background: rgba(15, 27, 58, .72); border-radius: 12px; padding: 12px 16px; backdrop-filter: blur(14px); }
-        .admin-sidebar { position: fixed; z-index: 60; inset: 12px auto 12px 12px; width: min(320px, calc(100vw - 24px)); transform: translateX(calc(-100% - 20px)); transition: transform .28s cubic-bezier(.2,.8,.2,1); border: 1px solid rgba(169, 187, 236, .2); border-radius: 20px; background: rgba(10, 18, 43, .88); box-shadow: 0 24px 80px rgba(0, 0, 0, .48); backdrop-filter: blur(24px) saturate(145%); -webkit-backdrop-filter: blur(24px) saturate(145%); }
-        .admin-sidebar.is-open { transform: translateX(0); }
-        .sidebar-backdrop { position: fixed; z-index: 50; inset: 0; border: 0; background: rgba(2, 6, 23, .58); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
-        .sidebar-backdrop.is-visible { opacity: 1; visibility: visible; }
-        body.sidebar-open { overflow: hidden; }
         .sidebar-close { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(169,187,236,.2); border-radius: 10px; background: rgba(255,255,255,.05); color: #d9e1fa; font-size: 20px; }
         .admin-content { max-width: 1680px; margin: 0 auto; padding: 38px clamp(22px, 4vw, 64px) 64px !important; }
         .admin-content .form-card { max-width: 1040px; }
@@ -108,47 +100,25 @@
         @media (max-width: 680px) { .admin-content { padding: 26px 16px 44px !important; } .admin-topbar { padding: 14px 16px !important; } .admin-page-head { align-items: flex-start; flex-direction: column; } .stat-grid { grid-template-columns: 1fr; gap: 12px; } .stat-card { min-height: auto; padding: 20px; } .filter-grid, .product-form-grid { grid-template-columns: 1fr; gap: 18px; } .filter-search, .field-wide { grid-column: auto; } .size-stock-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .size-stock-remove { grid-column: 1 / -1; justify-self: end; } .admin-filter-card { padding: 16px; } .product-form-grid { padding: 22px 18px; } .product-form-footer { padding: 16px 18px; } .admin-section-head, .table-summary { align-items: flex-start; padding: 18px; } .admin-table-wrap { padding: 4px 12px; } .admin-store-link { font-size: 12px; } .admin-pagination { padding: 0 12px 14px; } .admin-content ul.pagination { gap: 4px; padding-top: 14px; } .admin-content .pagination .page-link { min-width: 34px; min-height: 34px; padding: 0 8px; font-size: 12px; } }
         @media (max-width: 680px) { .admin-topbar { gap: 10px; } .admin-topbar-left { gap: 10px; min-width: 0; } .admin-topbar-actions { gap: 8px; } .admin-dashboard-link { padding: 7px 9px; font-size: 11px; } .admin-store-link { font-size: 11px; } }
     </style>
+<link rel="stylesheet" href="{{ asset('assets/css/studio.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/font-awesome.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/admin-workspace.css') }}">
 </head>
-<body class="bg-default text-default">
+<body class="bg-default text-default {{ request()->routeIs('admin.dashboard') ? 'overview' : '' }}">
     <div class="min-h-dvh">
-        <aside class="admin-sidebar" tabindex="-1" id="admin-sidebar" aria-label="Navigasi admin" aria-hidden="true" inert>
+        <dialog class="admin-sidebar" id="admin-sidebar" aria-label="Navigasi admin">
             <div class="flex h-full flex-col overflow-x-hidden overflow-y-auto px-7 pt-9 pb-8">
-                <div class="flex min-h-9 items-center justify-between gap-3">
-                    <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 whitespace-nowrap text-xl font-semibold tracking-tight text-default no-underline">
-                        <img src="{{ asset('dashdark/image/logo.svg') }}" alt="" width="27" height="27" class="shrink-0"><span>Bumalo Admin</span>
-                    </a>
-                    <button type="button" class="sidebar-close" data-sidebar-close aria-label="Tutup navigasi">×</button>
+                <div class="nav-title">
+                    <a href="{{ route('admin.dashboard') }}" aria-label="Bumalo.id">Bumalo<span>.id</span></a>
+                    <button type="button" class="sidebar-close" data-sidebar-close autofocus aria-label="Tutup navigasi">×</button>
                 </div>
-                <form class="mt-10" role="search" action="{{ route('admin.products.index') }}">
-                    <div class="input-group-icon">
-                        <input class="form-control h-10.5 bg-gradient-to-r from-highlight to-subtle text-xs" type="search" name="q" placeholder="Cari produk..." aria-label="Cari produk">
-                    </div>
+                <form class="nav-search" role="search" action="{{ route('admin.products.index') }}">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                    <input type="search" name="q" placeholder="Cari produk" aria-label="Cari produk">
                 </form>
-                <nav class="list-group mt-9 -mx-7">
-                    <a href="{{ route('admin.dashboard') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.dashboard') ? 'text-primary!' : '' }}">
-                        <span aria-hidden="true">▦</span> Ringkasan
-                    </a>
-                    <a href="{{ route('admin.products.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.products.*') ? 'text-primary!' : '' }}">
-                        <span aria-hidden="true">◫</span> Produk
-                    </a>
-                    <a href="{{ route('admin.home-slides.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.home-slides.*') ? 'text-primary!' : '' }}">
-                        <span aria-hidden="true">▧</span> Slider Beranda
-                    </a>
-                    <a href="{{ route('admin.orders.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.orders.*') ? 'text-primary!' : '' }}">
-                        <span aria-hidden="true">#</span> Pesanan
-                    </a>
-                    <a href="{{ route('admin.stock-alerts.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.stock-alerts.*') ? 'text-primary!' : '' }}">
-                        <span aria-hidden="true">↻</span> Permintaan Restock
-                    </a>
-                    <a href="{{ route('admin.vouchers.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.vouchers.*') ? 'text-primary!' : '' }}">
-                        <span aria-hidden="true">%</span> Voucher Promo
-                    </a>
-                    <a href="{{ route('admin.messages.index') }}" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium {{ request()->routeIs('admin.messages.*') ? 'text-primary!' : '' }}">
-                        <span aria-hidden="true">✉</span> Pesan Pelanggan
-                    </a>
-                </nav>
-                <div class="mt-5 border-t border-subtle pt-5">
-                    <div class="flex items-center gap-3 px-1">
+                @include('admin.navigation')
+                <div class="nav-account">
+                    <div class="nav-person">
                         <span class="grid size-9 place-items-center rounded-full bg-highlight text-sm font-semibold text-primary">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
                         <span class="min-w-0 grow"><span class="block truncate text-sm font-medium">{{ auth()->user()->name }}</span><span class="block text-xs text-subtle">Administrator</span></span>
                     </div>
@@ -157,28 +127,28 @@
                         <button class="btn btn-subtle-neutral w-full" type="submit">Keluar</button>
                     </form>
                 </div>
-                <div class="mt-auto pt-10 text-xs leading-relaxed text-subtle">© {{ date('Y') }} Bumalo<br>Dashboard UI: Dashdark X</div>
+                <div class="mt-auto pt-10 text-xs leading-relaxed text-subtle">© {{ date('Y') }} Bumalo.id<br>Dashboard UI: Dashdark X</div>
             </div>
-        </aside>
-        <button class="sidebar-backdrop" type="button" data-sidebar-close aria-label="Tutup menu navigasi"></button>
+        </dialog>
 
         <main class="admin-main min-h-dvh">
             <header class="admin-topbar border-b border-subtle">
                 <div class="admin-topbar-left">
-                    <button class="sidebar-open-button" type="button" data-sidebar-open aria-controls="admin-sidebar" aria-expanded="false" aria-label="Buka navigasi">☰</button>
-                    <div><p class="admin-breadcrumb">Bumalo / Admin</p><h1 class="mb-0 font-semibold">@yield('heading', 'Dashboard')</h1></div>
+                    <button class="sidebar-open-button" type="button" data-sidebar-open aria-haspopup="dialog" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Buka navigasi">☰</button>
+                    <div><p class="admin-breadcrumb">Bumalo.id &nbsp; / &nbsp; Admin</p><h1 class="mb-0 font-semibold">@yield('heading', 'Dashboard')</h1></div>
                 </div>
                 <div class="admin-topbar-actions">
                     @if (! request()->routeIs('admin.dashboard'))
                         <a href="{{ route('admin.dashboard') }}" class="admin-dashboard-link"><span aria-hidden="true">&larr;</span> Dashboard</a>
                     @endif
-                    <a href="{{ route('home') }}" class="admin-store-link">Lihat toko</a>
+                    <a href="{{ route('home') }}" class="admin-store-link">Lihat toko &nbsp; ↗</a>
                 </div>
             </header>
             <div class="admin-content px-6 py-8 lg:px-10">
                 @if (session('status'))
                     <div class="notice mb-6 text-sm text-success">{{ session('status') }}</div>
                 @endif
+
                 @yield('content')
             </div>
         </main>
@@ -187,31 +157,21 @@
     <script>
         (() => {
             const sidebar = document.getElementById('admin-sidebar');
-            const backdrop = document.querySelector('.sidebar-backdrop');
             const openButton = document.querySelector('[data-sidebar-open]');
-            const closeButtons = document.querySelectorAll('[data-sidebar-close]');
+            const closeButton = sidebar.querySelector('[data-sidebar-close]');
 
-            const setSidebarOpen = (isOpen) => {
-                sidebar.classList.toggle('is-open', isOpen);
-                backdrop.classList.toggle('is-visible', isOpen);
-                document.body.classList.toggle('sidebar-open', isOpen);
-                sidebar.inert = !isOpen;
-                sidebar.setAttribute('aria-hidden', String(!isOpen));
-                openButton.setAttribute('aria-expanded', String(isOpen));
-
-                if (isOpen) {
-                    sidebar.querySelector('a, input, button')?.focus();
-                } else {
-                    openButton.focus();
-                }
-            };
-
-            openButton.addEventListener('click', () => setSidebarOpen(true));
-            closeButtons.forEach((button) => button.addEventListener('click', () => setSidebarOpen(false)));
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && sidebar.classList.contains('is-open')) {
-                    setSidebarOpen(false);
-                }
+            openButton.addEventListener('click', () => {
+                sidebar.showModal();
+                openButton.setAttribute('aria-expanded', 'true');
+            });
+            closeButton.addEventListener('click', () => sidebar.close());
+            sidebar.addEventListener('click', event => {
+                if (event.target === sidebar) sidebar.close();
+            });
+            sidebar.addEventListener('close', () => {
+                if (sidebar.open) return;
+                openButton.setAttribute('aria-expanded', 'false');
+                openButton.focus({preventScroll:true});
             });
         })();
     </script>

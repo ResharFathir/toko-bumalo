@@ -22,5 +22,5 @@
         <label class="auth-remember"><input class="form-check-input" type="checkbox" name="remember" value="1"> Ingat saya</label>
         <button class="btn btn-primary auth-submit" type="submit">Masuk</button>
     </form>
-    <p class="auth-bottom">Belum punya akun? <a class="auth-link" href="{{ route('register') }}">Daftar pelanggan</a><br><a class="auth-link" href="{{ route('admin.login') }}">Masuk sebagai admin</a></p>
+    <p class="auth-bottom"><a class="auth-link" href="{{ route('recovery') }}">Lupa kata sandi?</a><br>Belum punya akun? <a class="auth-link" href="{{ route('register') }}">Daftar pelanggan</a><br><a class="auth-link" href="{{ route('admin.login') }}">Masuk sebagai admin</a></p>
 @endsection

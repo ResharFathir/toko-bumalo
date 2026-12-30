@@ -1,7 +1,7 @@
 @extends('bumalo.layouts.app')
 
-@section('title', $product->name.' | Bumalo.ID')
-@section('meta_description', $product->description ?: $product->name.' oleh '.$product->brand.' tersedia di Bumalo.ID.')
+@section('title', $product->name.' | Bumalo.id')
+@section('meta_description', $product->description ?: $product->name.' oleh '.$product->brand.' tersedia di Bumalo.id.')
 
 @section('content')
     @php
@@ -19,7 +19,7 @@
             background: #fff;
             box-shadow: 0 18px 46px rgba(30, 29, 26, .08);
         }
-        .detail-photo img { display: block; width: 100%; aspect-ratio: 1 / 0.96; object-fit: cover; transition: transform .4s ease; }
+        .detail-photo img { display: block; width: 100%; aspect-ratio: 1 / 0.96; object-fit: contain; transition: transform .4s ease; }
         .detail-photo:hover img { transform: scale(1.04); }
 
         .detail-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; color: var(--bumalo-muted); font-size: 13px; }
@@ -140,6 +140,13 @@
                     <div class="detail-photo">
                         <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
                     </div>
+                    @if($photo = $product->catalogPhoto())
+                        <div class="photo-info">
+                            <b>{{ $photo['reference'] ? 'Foto referensi' : 'Foto produk' }}</b>
+                            <span>{{ $photo['model'] }}</span>
+                            <a href="{{ $photo['source'] }}" target="_blank" rel="noopener noreferrer">Sumber foto ↗</a>
+                        </div>
+                    @endif
                 </div>
 
                 <section aria-labelledby="product-name">
@@ -161,7 +168,7 @@
                         @endif
                     </div>
 
-                    <p class="detail-desc">{{ $product->description ?: 'Sepatu pilihan Bumalo.ID untuk kenyamanan dan performa di setiap langkahmu.' }}</p>
+                    <p class="detail-desc">{{ $product->description ?: 'Sepatu pilihan Bumalo.id untuk kenyamanan dan performa di setiap langkahmu.' }}</p>
 
                     <div class="detail-badges">
                         <span class="detail-badge-chip">
@@ -223,7 +230,7 @@
 
                             <div class="detail-cta-grid">
                                 <button class="shop-primary-button" type="submit" @disabled(! $hasStock)>
-                                    <i class="fa fa-shopping-bag"></i> Tambah ke Keranjang
+                                    <i class="fa fa-shopping-cart"></i> Tambah ke Keranjang
                                 </button>
                                 <button class="shop-secondary-button mt-0" style="min-height: 46px;" type="submit" name="buy_now" value="1" @disabled(! $hasStock)>
                                     <i class="fa fa-bolt"></i> Beli Sekarang
@@ -246,11 +253,6 @@
                                     <i class="fa fa-heart-o"></i> Simpan Favorit
                                 </a>
                             @endauth
-
-                            <a href="https://wa.me/6281275001234?text={{ urlencode('Halo Bumalo.ID, saya tertarik dengan '.$product->name.' ('.$product->brand.'). Apakah ukuran masih tersedia?') }}"
-                               target="_blank" rel="noopener" class="detail-outline-btn">
-                                <i class="fa fa-whatsapp" style="color: #25d366;"></i> Tanya Admin
-                            </a>
                         </div>
 
                         @php($soldOutSizes = collect($sizeOptions)->where('stock', 0))
@@ -258,7 +260,7 @@
                             <form method="POST" action="{{ route('stock-alerts.store', $product) }}" class="mt-4 p-3" style="border: 1px solid var(--bumalo-border); border-radius: 12px; background: var(--bumalo-paper);">
                                 @csrf
                                 <strong style="display: block; margin-bottom: 5px;">Minta pemberitahuan restock</strong>
-                                <p class="text-muted mb-3" style="font-size: 12px;">Admin akan menghubungi emailmu saat ukuran tersedia kembali.</p>
+                                <p class="text-muted mb-3" style="font-size: 12px;">Gunakan email akunmu untuk memantau stok di <a href="{{ route('account') }}">Notifikasi & Alamat</a>.</p>
                                 <label class="d-block mb-2" for="stock-alert-size" style="font-size: 12px; font-weight: 700;">Ukuran yang habis</label>
                                 <select id="stock-alert-size" name="size" class="form-control mb-2" required>
                                     @foreach ($soldOutSizes as $option)

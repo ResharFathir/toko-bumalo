@@ -53,10 +53,43 @@ class Product extends Model
         return (int) round((1 - (float) $this->price / (float) $this->compare_at_price) * 100);
     }
 
+    /**
+     * Only replace legacy demo images. Store uploads always take priority.
+     *
+     * @return array{file: string, model: string, source: string, reference: bool}|null
+     */
+    public function catalogPhoto(): ?array
+    {
+        if ($this->image && ! preg_match('~^assets/images/(men|women|kid|single-product)-\d+\.jpg$~', $this->image)) {
+            return null;
+        }
+
+        static $catalog;
+        $catalog ??= json_decode(file_get_contents(resource_path('shoe-photos.json')), true, flags: JSON_THROW_ON_ERROR);
+        $brand = str_replace(' ', '-', strtolower(trim((string) $this->brand)));
+        $exact = $catalog['matches'][$this->name] ?? null;
+        $known = $exact && $catalog['photos'][$exact]['brand'] === $brand;
+        $pool = $catalog['brands'][$brand] ?? $catalog['brands']['nike'];
+        $file = $known ? $exact : ($catalog['slots'][$brand][$this->id] ?? $pool[abs((int) $this->id) % count($pool)]);
+        $entry = $catalog['photos'][$file];
+
+        return [
+            'file' => 'assets/shoes/'.$file.'.webp',
+            'model' => $entry['model'],
+            'source' => $entry['source'],
+            'reference' => ! $known || in_array($file, $catalog['series'], true),
+        ];
+    }
+
+    public function isReferencePhoto(): bool
+    {
+        return $this->catalogPhoto()['reference'] ?? false;
+    }
+
     public function imageUrl(): string
     {
-        if ($this->image === null || $this->image === '') {
-            return asset('assets/images/single-product-01.jpg');
+        if ($photo = $this->catalogPhoto()) {
+            return asset($photo['file']);
         }
 
         return str_starts_with($this->image, 'assets/')

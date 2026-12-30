@@ -1,0 +1,2430 @@
+{
+  "matches": {
+    "Nike Air Zoom Pegasus 40": "peg",
+    "Adidas Ultraboost Light": "ultra",
+    "Puma Velocity Nitro 3": "nitro",
+    "Ortuseight Hyperblast": "ortuseight-1",
+    "Nike Star Runner Kids": "star",
+    "Asics Gel Contend 9": "gel",
+    "Adidas Runfalcon 3.0": "runfalcon"
+  },
+  "series": [
+    "star",
+    "ortuseight-1"
+  ],
+  "brands": {
+    "nike": [
+      "nike-0",
+      "nike-1",
+      "nike-2",
+      "nike-3",
+      "nike-5",
+      "nike-6",
+      "nike-7",
+      "nike-8",
+      "nike-9",
+      "nike-10",
+      "nike-11",
+      "nike-12",
+      "nike-13",
+      "nike-14",
+      "nike-15",
+      "nike-16",
+      "nike-17",
+      "nike-18",
+      "nike-19",
+      "nike-21",
+      "nike-23",
+      "nike-24",
+      "nike-25",
+      "nike-26",
+      "nike-27",
+      "nike-29",
+      "nike-30",
+      "nike-31",
+      "nike-32",
+      "nike-33",
+      "nike-34",
+      "nike-36",
+      "nike-37",
+      "nike-38",
+      "nike-39",
+      "nike-40",
+      "nike-41",
+      "nike-42",
+      "nike-43",
+      "nike-44",
+      "nike-46",
+      "nike-48",
+      "nike-49",
+      "nike-53"
+    ],
+    "adidas": [
+      "adidas-0",
+      "adidas-1",
+      "adidas-3",
+      "adidas-4",
+      "adidas-5",
+      "adidas-6",
+      "adidas-7",
+      "adidas-8",
+      "adidas-9",
+      "adidas-10",
+      "adidas-11",
+      "adidas-12",
+      "adidas-13",
+      "adidas-14",
+      "adidas-15",
+      "adidas-16",
+      "adidas-17",
+      "adidas-18",
+      "adidas-19",
+      "adidas-20",
+      "adidas-21",
+      "adidas-22",
+      "adidas-23",
+      "adidas-24",
+      "adidas-25",
+      "adidas-26",
+      "adidas-27",
+      "adidas-28",
+      "adidas-29",
+      "adidas-30",
+      "adidas-31",
+      "adidas-32",
+      "adidas-33",
+      "adidas-34",
+      "adidas-35",
+      "adidas-36",
+      "adidas-37",
+      "adidas-38",
+      "adidas-39",
+      "adidas-40",
+      "adidas-41",
+      "adidas-42",
+      "adidas-43",
+      "adidas-47",
+      "adidas-48",
+      "adidas-49",
+      "adidas-50",
+      "adidas-51",
+      "adidas-52"
+    ],
+    "asics": [
+      "asics-0",
+      "asics-2",
+      "asics-3",
+      "asics-4",
+      "asics-5",
+      "asics-6",
+      "asics-8",
+      "asics-9",
+      "asics-10",
+      "asics-11",
+      "asics-12",
+      "asics-13",
+      "asics-14",
+      "asics-15",
+      "asics-17",
+      "asics-19",
+      "asics-20",
+      "asics-21",
+      "asics-22",
+      "asics-23",
+      "asics-24",
+      "asics-25",
+      "asics-26",
+      "asics-27",
+      "asics-28",
+      "asics-29",
+      "asics-30",
+      "asics-31",
+      "asics-32",
+      "asics-33",
+      "asics-34",
+      "asics-35",
+      "asics-36",
+      "asics-37",
+      "asics-39",
+      "asics-40",
+      "asics-41",
+      "asics-42",
+      "asics-43",
+      "asics-44",
+      "asics-45",
+      "asics-47",
+      "asics-51",
+      "asics-53"
+    ],
+    "new-balance": [
+      "new-balance-1",
+      "new-balance-2",
+      "new-balance-3",
+      "new-balance-4",
+      "new-balance-5",
+      "new-balance-6",
+      "new-balance-7",
+      "new-balance-8",
+      "new-balance-9",
+      "new-balance-10",
+      "new-balance-11",
+      "new-balance-12",
+      "new-balance-13",
+      "new-balance-14",
+      "new-balance-15",
+      "new-balance-16",
+      "new-balance-17",
+      "new-balance-18",
+      "new-balance-19",
+      "new-balance-20",
+      "new-balance-21",
+      "new-balance-22",
+      "new-balance-24",
+      "new-balance-25",
+      "new-balance-26",
+      "new-balance-27",
+      "new-balance-29",
+      "new-balance-30",
+      "new-balance-31",
+      "new-balance-32",
+      "new-balance-33",
+      "new-balance-34",
+      "new-balance-35",
+      "new-balance-36",
+      "new-balance-37",
+      "new-balance-38",
+      "new-balance-39",
+      "new-balance-40",
+      "new-balance-41",
+      "new-balance-42",
+      "new-balance-43",
+      "new-balance-44",
+      "new-balance-45",
+      "new-balance-46",
+      "new-balance-47",
+      "new-balance-48",
+      "new-balance-49",
+      "new-balance-50",
+      "new-balance-51",
+      "new-balance-52",
+      "new-balance-53"
+    ],
+    "puma": [
+      "puma-0",
+      "puma-1",
+      "puma-2",
+      "puma-3",
+      "puma-4",
+      "puma-5",
+      "puma-6",
+      "puma-7",
+      "puma-8",
+      "puma-9",
+      "puma-11",
+      "puma-12",
+      "puma-13",
+      "puma-14",
+      "puma-15",
+      "puma-16",
+      "puma-17",
+      "puma-18",
+      "puma-19",
+      "puma-20",
+      "puma-21",
+      "puma-22",
+      "puma-23",
+      "puma-24",
+      "puma-25",
+      "puma-26",
+      "puma-27",
+      "puma-28",
+      "puma-29",
+      "puma-30",
+      "puma-31",
+      "puma-32",
+      "puma-33",
+      "puma-34",
+      "puma-35",
+      "puma-36",
+      "puma-37",
+      "puma-38",
+      "puma-39",
+      "puma-41",
+      "puma-42",
+      "puma-43",
+      "puma-45",
+      "puma-46",
+      "puma-47",
+      "puma-48",
+      "puma-49",
+      "puma-50",
+      "puma-51",
+      "puma-52",
+      "puma-53"
+    ],
+    "mills": [
+      "mills-0",
+      "mills-1",
+      "mills-2",
+      "mills-3",
+      "mills-5",
+      "mills-6",
+      "mills-7",
+      "mills-8",
+      "mills-10",
+      "mills-11",
+      "mills-12",
+      "mills-14",
+      "mills-15",
+      "mills-16",
+      "mills-17",
+      "mills-18",
+      "mills-19",
+      "mills-20",
+      "mills-21",
+      "mills-22",
+      "mills-23",
+      "mills-24",
+      "mills-28",
+      "mills-29",
+      "mills-30",
+      "mills-32",
+      "mills-35",
+      "mills-36",
+      "mills-37",
+      "mills-38",
+      "mills-39",
+      "mills-40",
+      "mills-41",
+      "mills-42",
+      "mills-43",
+      "mills-44",
+      "mills-45",
+      "mills-46",
+      "mills-47",
+      "mills-48",
+      "mills-49",
+      "mills-50",
+      "mills-51",
+      "mills-52",
+      "mills-53"
+    ],
+    "ortuseight": [
+      "ortuseight-0",
+      "ortuseight-2",
+      "ortuseight-3",
+      "ortuseight-4",
+      "ortuseight-5",
+      "ortuseight-6",
+      "ortuseight-7",
+      "ortuseight-8",
+      "ortuseight-9",
+      "ortuseight-10",
+      "ortuseight-11",
+      "ortuseight-12",
+      "ortuseight-13",
+      "ortuseight-14",
+      "ortuseight-15",
+      "ortuseight-16",
+      "ortuseight-18",
+      "ortuseight-19",
+      "ortuseight-20",
+      "ortuseight-21",
+      "ortuseight-22",
+      "ortuseight-25",
+      "ortuseight-27",
+      "ortuseight-30",
+      "ortuseight-31",
+      "ortuseight-33",
+      "ortuseight-35",
+      "ortuseight-36",
+      "ortuseight-37",
+      "ortuseight-38",
+      "ortuseight-42",
+      "ortuseight-44",
+      "ortuseight-46",
+      "ortuseight-47",
+      "ortuseight-48",
+      "ortuseight-50",
+      "ortuseight-51",
+      "ortuseight-52",
+      "ortuseight-54",
+      "ortuseight-56",
+      "ortuseight-58",
+      "ortuseight-60",
+      "ortuseight-61",
+      "ortuseight-62",
+      "ortuseight-63"
+    ]
+  },
+  "slots": {
+    "mills": {
+      "4": "mills-38",
+      "12": "mills-14",
+      "106": "mills-35",
+      "113": "mills-36",
+      "120": "mills-22",
+      "127": "mills-43",
+      "134": "mills-30",
+      "141": "mills-12",
+      "148": "mills-5",
+      "155": "mills-17",
+      "162": "mills-1",
+      "169": "mills-53",
+      "176": "mills-32",
+      "183": "mills-24",
+      "190": "mills-0",
+      "197": "mills-2",
+      "204": "mills-8",
+      "211": "mills-21",
+      "218": "mills-52",
+      "225": "mills-16",
+      "232": "mills-51",
+      "239": "mills-11",
+      "246": "mills-48",
+      "253": "mills-18",
+      "260": "mills-46",
+      "267": "mills-49",
+      "274": "mills-10",
+      "281": "mills-29",
+      "288": "mills-42",
+      "295": "mills-39",
+      "22": "mills-44",
+      "23": "mills-28",
+      "36": "mills-47",
+      "37": "mills-50",
+      "45": "mills-40",
+      "51": "mills-23",
+      "82": "mills-19",
+      "91": "mills-20",
+      "94": "mills-37",
+      "97": "mills-45",
+      "31": "mills-47",
+      "33": "mills-15",
+      "54": "mills-7",
+      "55": "mills-28",
+      "62": "mills-19",
+      "65": "mills-37",
+      "67": "mills-3",
+      "72": "mills-23",
+      "75": "mills-6",
+      "86": "mills-44",
+      "99": "mills-41"
+    },
+    "puma": {
+      "16": "puma-21",
+      "103": "puma-29",
+      "110": "puma-28",
+      "117": "puma-2",
+      "124": "puma-5",
+      "131": "puma-13",
+      "138": "puma-32",
+      "145": "puma-46",
+      "152": "puma-24",
+      "159": "puma-47",
+      "166": "puma-34",
+      "173": "puma-6",
+      "180": "puma-41",
+      "187": "puma-15",
+      "194": "puma-22",
+      "201": "puma-18",
+      "208": "puma-0",
+      "215": "puma-17",
+      "222": "puma-7",
+      "229": "puma-38",
+      "236": "puma-25",
+      "243": "puma-43",
+      "250": "puma-42",
+      "257": "puma-26",
+      "264": "puma-37",
+      "271": "puma-30",
+      "278": "puma-1",
+      "285": "puma-14",
+      "292": "puma-19",
+      "299": "puma-12",
+      "14": "puma-27",
+      "25": "puma-4",
+      "31": "puma-53",
+      "34": "puma-48",
+      "38": "puma-52",
+      "41": "puma-31",
+      "43": "puma-50",
+      "44": "puma-49",
+      "47": "puma-23",
+      "49": "puma-9",
+      "52": "puma-16",
+      "58": "puma-8",
+      "60": "puma-45",
+      "62": "puma-51",
+      "63": "puma-3",
+      "65": "puma-33",
+      "69": "puma-11",
+      "73": "puma-36",
+      "79": "puma-20",
+      "83": "puma-35",
+      "95": "puma-39",
+      "10": "puma-53",
+      "28": "puma-9",
+      "35": "puma-4",
+      "40": "puma-23",
+      "45": "puma-31",
+      "53": "puma-11",
+      "59": "puma-39",
+      "77": "puma-27",
+      "85": "puma-16"
+    },
+    "nike": {
+      "17": "nike-24",
+      "57": "nike-34",
+      "66": "nike-16",
+      "101": "nike-30",
+      "108": "nike-27",
+      "115": "nike-9",
+      "122": "nike-42",
+      "129": "nike-11",
+      "136": "nike-40",
+      "143": "nike-31",
+      "150": "nike-12",
+      "157": "nike-2",
+      "164": "nike-48",
+      "171": "nike-44",
+      "178": "nike-14",
+      "185": "nike-10",
+      "192": "nike-49",
+      "199": "nike-38",
+      "206": "nike-3",
+      "213": "nike-21",
+      "220": "nike-46",
+      "227": "nike-43",
+      "234": "nike-8",
+      "241": "nike-36",
+      "248": "nike-15",
+      "255": "nike-1",
+      "262": "nike-0",
+      "269": "nike-23",
+      "276": "nike-17",
+      "283": "nike-13",
+      "290": "nike-37",
+      "297": "nike-41",
+      "15": "nike-7",
+      "21": "nike-39",
+      "27": "nike-25",
+      "53": "nike-5",
+      "54": "nike-18",
+      "55": "nike-32",
+      "75": "nike-29",
+      "81": "nike-53",
+      "99": "nike-6",
+      "19": "nike-25",
+      "25": "nike-7",
+      "29": "nike-39",
+      "43": "nike-53",
+      "44": "nike-5",
+      "47": "nike-29",
+      "52": "nike-26",
+      "73": "nike-19",
+      "87": "nike-18",
+      "88": "nike-32",
+      "97": "nike-33"
+    },
+    "new-balance": {
+      "20": "new-balance-5",
+      "70": "new-balance-6",
+      "80": "new-balance-3",
+      "105": "new-balance-17",
+      "112": "new-balance-33",
+      "119": "new-balance-42",
+      "126": "new-balance-44",
+      "133": "new-balance-4",
+      "140": "new-balance-13",
+      "147": "new-balance-43",
+      "154": "new-balance-20",
+      "161": "new-balance-45",
+      "168": "new-balance-25",
+      "175": "new-balance-36",
+      "182": "new-balance-10",
+      "189": "new-balance-19",
+      "196": "new-balance-26",
+      "203": "new-balance-8",
+      "210": "new-balance-7",
+      "217": "new-balance-30",
+      "224": "new-balance-9",
+      "231": "new-balance-48",
+      "238": "new-balance-14",
+      "245": "new-balance-51",
+      "252": "new-balance-12",
+      "259": "new-balance-32",
+      "266": "new-balance-50",
+      "273": "new-balance-40",
+      "280": "new-balance-47",
+      "287": "new-balance-18",
+      "294": "new-balance-49",
+      "11": "new-balance-53",
+      "29": "new-balance-29",
+      "32": "new-balance-21",
+      "39": "new-balance-52",
+      "46": "new-balance-27",
+      "48": "new-balance-11",
+      "64": "new-balance-38",
+      "72": "new-balance-22",
+      "74": "new-balance-15",
+      "77": "new-balance-34",
+      "84": "new-balance-2",
+      "85": "new-balance-1",
+      "88": "new-balance-37",
+      "90": "new-balance-16",
+      "93": "new-balance-39",
+      "98": "new-balance-41",
+      "27": "new-balance-16",
+      "68": "new-balance-1",
+      "69": "new-balance-46",
+      "79": "new-balance-35",
+      "81": "new-balance-31",
+      "100": "new-balance-24"
+    },
+    "ortuseight": {
+      "50": "ortuseight-52",
+      "107": "ortuseight-42",
+      "114": "ortuseight-31",
+      "121": "ortuseight-12",
+      "128": "ortuseight-37",
+      "135": "ortuseight-62",
+      "142": "ortuseight-13",
+      "149": "ortuseight-56",
+      "156": "ortuseight-15",
+      "163": "ortuseight-22",
+      "170": "ortuseight-63",
+      "177": "ortuseight-44",
+      "184": "ortuseight-14",
+      "191": "ortuseight-61",
+      "198": "ortuseight-6",
+      "205": "ortuseight-2",
+      "212": "ortuseight-27",
+      "219": "ortuseight-30",
+      "226": "ortuseight-9",
+      "233": "ortuseight-50",
+      "240": "ortuseight-25",
+      "247": "ortuseight-7",
+      "254": "ortuseight-19",
+      "261": "ortuseight-20",
+      "268": "ortuseight-48",
+      "275": "ortuseight-60",
+      "282": "ortuseight-0",
+      "289": "ortuseight-46",
+      "296": "ortuseight-3",
+      "9": "ortuseight-35",
+      "18": "ortuseight-18",
+      "19": "ortuseight-8",
+      "26": "ortuseight-16",
+      "33": "ortuseight-21",
+      "35": "ortuseight-38",
+      "56": "ortuseight-47",
+      "59": "ortuseight-10",
+      "61": "ortuseight-36",
+      "68": "ortuseight-4",
+      "76": "ortuseight-54",
+      "87": "ortuseight-33",
+      "100": "ortuseight-58",
+      "13": "ortuseight-54",
+      "14": "ortuseight-4",
+      "15": "ortuseight-33",
+      "22": "ortuseight-47",
+      "24": "ortuseight-8",
+      "30": "ortuseight-16",
+      "32": "ortuseight-38",
+      "34": "ortuseight-58",
+      "36": "ortuseight-5",
+      "58": "ortuseight-36",
+      "74": "ortuseight-21",
+      "78": "ortuseight-51",
+      "84": "ortuseight-35",
+      "92": "ortuseight-11"
+    },
+    "adidas": {
+      "71": "adidas-1",
+      "89": "adidas-11",
+      "96": "adidas-20",
+      "102": "adidas-39",
+      "109": "adidas-29",
+      "116": "adidas-25",
+      "123": "adidas-31",
+      "130": "adidas-32",
+      "137": "adidas-37",
+      "144": "adidas-43",
+      "151": "adidas-30",
+      "158": "adidas-35",
+      "165": "adidas-6",
+      "172": "adidas-8",
+      "179": "adidas-5",
+      "186": "adidas-4",
+      "193": "adidas-52",
+      "200": "adidas-24",
+      "207": "adidas-26",
+      "214": "adidas-40",
+      "221": "adidas-42",
+      "228": "adidas-14",
+      "235": "adidas-34",
+      "242": "adidas-27",
+      "249": "adidas-22",
+      "256": "adidas-21",
+      "263": "adidas-49",
+      "270": "adidas-7",
+      "277": "adidas-51",
+      "284": "adidas-33",
+      "291": "adidas-36",
+      "298": "adidas-38",
+      "28": "adidas-47",
+      "78": "adidas-17",
+      "92": "adidas-9",
+      "23": "adidas-48",
+      "41": "adidas-28",
+      "42": "adidas-50",
+      "48": "adidas-10",
+      "49": "adidas-47",
+      "51": "adidas-12",
+      "56": "adidas-23",
+      "60": "adidas-16",
+      "63": "adidas-15",
+      "82": "adidas-19",
+      "83": "adidas-41",
+      "91": "adidas-3",
+      "93": "adidas-18",
+      "95": "adidas-0",
+      "98": "adidas-13"
+    },
+    "asics": {
+      "104": "asics-36",
+      "111": "asics-23",
+      "118": "asics-19",
+      "125": "asics-47",
+      "132": "asics-24",
+      "139": "asics-40",
+      "146": "asics-45",
+      "153": "asics-41",
+      "160": "asics-11",
+      "167": "asics-25",
+      "174": "asics-27",
+      "181": "asics-29",
+      "188": "asics-42",
+      "195": "asics-6",
+      "202": "asics-4",
+      "209": "asics-9",
+      "216": "asics-26",
+      "223": "asics-10",
+      "230": "asics-17",
+      "237": "asics-13",
+      "244": "asics-34",
+      "251": "asics-15",
+      "258": "asics-0",
+      "265": "asics-53",
+      "272": "asics-28",
+      "279": "asics-37",
+      "286": "asics-20",
+      "293": "asics-12",
+      "300": "asics-22",
+      "10": "asics-2",
+      "13": "asics-32",
+      "24": "asics-39",
+      "30": "asics-8",
+      "40": "asics-5",
+      "42": "asics-35",
+      "67": "asics-43",
+      "86": "asics-21",
+      "11": "asics-51",
+      "18": "asics-2",
+      "21": "asics-35",
+      "26": "asics-33",
+      "37": "asics-43",
+      "38": "asics-31",
+      "39": "asics-32",
+      "46": "asics-39",
+      "61": "asics-14",
+      "64": "asics-3",
+      "76": "asics-44",
+      "90": "asics-30",
+      "94": "asics-21"
+    }
+  },
+  "photos": {
+    "nike-0": {
+      "brand": "nike",
+      "model": "Nike Wmns Vomero Plus",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-vomero-plus-pink-spell-black-metallic-silver"
+    },
+    "nike-1": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 '01",
+      "source": "https://www.asphaltgold.com/products/nike-air-force-1-01-black-black-black"
+    },
+    "nike-2": {
+      "brand": "nike",
+      "model": "Nike LD-1000 SP",
+      "source": "https://www.asphaltgold.com/products/nike-ld1000-sp-black-white"
+    },
+    "nike-3": {
+      "brand": "nike",
+      "model": "Nike Wmns 24.7",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-247-black-anthracite-black"
+    },
+    "nike-5": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 '01",
+      "source": "https://www.asphaltgold.com/products/nikeair-force-1-01-light-army-black-sail"
+    },
+    "nike-6": {
+      "brand": "nike",
+      "model": "Nike Wmns Vomero Premium",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-vomero-premium-pink-foam-pink-smoke-pink-rise"
+    },
+    "nike-7": {
+      "brand": "nike",
+      "model": "Nike x Gyakusou Vomero Plus SP",
+      "source": "https://www.asphaltgold.com/products/nike-x-gyakusou-vomero-plus-sp-black-light-bone-cargo-khaki"
+    },
+    "nike-8": {
+      "brand": "nike",
+      "model": "Nike Wmns P-6000",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-p6000-vast-grey-dark-dark-raisin-metallic-silver-stealth"
+    },
+    "nike-9": {
+      "brand": "nike",
+      "model": "Nike Dunk Low",
+      "source": "https://www.asphaltgold.com/products/nike-dunk-low-anthracite-pure-platinum-cool-grey"
+    },
+    "nike-10": {
+      "brand": "nike",
+      "model": "Nike Vomero 18 Ess",
+      "source": "https://www.asphaltgold.com/products/nike-vomero-18-ess-light-khaki-metallic-silver-desert-khaki"
+    },
+    "nike-11": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 *Cracked Leather*",
+      "source": "https://www.asphaltgold.com/products/nike-air-force-1-cracked-leather-black-black-white"
+    },
+    "nike-12": {
+      "brand": "nike",
+      "model": "Nike Wmns P-6000",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-p6000-summit-white-platinum-violet-cavestone"
+    },
+    "nike-13": {
+      "brand": "nike",
+      "model": "Nike Tennis Classic PRM",
+      "source": "https://www.asphaltgold.com/products/niketennis-classic-prm-white-sail-safety-orange-white"
+    },
+    "nike-14": {
+      "brand": "nike",
+      "model": "Nike Wmns Cortez",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-cortez-velvet-brown-sail-university-red"
+    },
+    "nike-15": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 '07 LX *Vibram*",
+      "source": "https://www.asphaltgold.com/products/nike-air-force-1-07-lx-vibram-summit-white-off-white-speed-yellow"
+    },
+    "nike-16": {
+      "brand": "nike",
+      "model": "Nike ReactX Wildhorse 10",
+      "source": "https://www.asphaltgold.com/products/nike-wildhorse-10-spruce-fog-black-spruce-sea-glass"
+    },
+    "nike-17": {
+      "brand": "nike",
+      "model": "Nike Mind 002 Flyknit QS",
+      "source": "https://www.asphaltgold.com/products/nike-mind-002-flyknit-qs-light-bone-saturn-gold-infinite-gold"
+    },
+    "nike-18": {
+      "brand": "nike",
+      "model": "Nike Wmns Rejuven8 Run 4x4",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-rejuven8-run-4x4-smoke-grey-dark-smoke-grey-black"
+    },
+    "nike-19": {
+      "brand": "nike",
+      "model": "Nike Wmns Pre Montreal Racer",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-pre-montreal-racer-pink-oxford-pink-oxford-gum-light-brown"
+    },
+    "nike-21": {
+      "brand": "nike",
+      "model": "Nike Mind 002 Flyknit QS",
+      "source": "https://www.asphaltgold.com/products/nike-mind-002-flyknit-qs-sanddrift-fossil-rose-plum-eclipse-light-orewood-brown"
+    },
+    "nike-23": {
+      "brand": "nike",
+      "model": "Nike Air Max 90 CS",
+      "source": "https://www.asphaltgold.com/products/nike-air-max-90-cs-multicolor-light-british-tan-baroque-brown"
+    },
+    "nike-24": {
+      "brand": "nike",
+      "model": "Nike ACG Pegasus Trail Gore-Tex",
+      "source": "https://www.asphaltgold.com/products/nike-acg-pegasus-trail-gore-tex-pure-platinum-pure-platinum-black"
+    },
+    "nike-25": {
+      "brand": "nike",
+      "model": "Nike Air Max III",
+      "source": "https://www.asphaltgold.com/products/nike-air-max-iii-light-smoke-grey-sail-iron-grey-photon-dust"
+    },
+    "nike-26": {
+      "brand": "nike",
+      "model": "Nike Wmns Air Force 1 '07 SE",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-air-force-1-07-se-baroque-brown-pale-pink-metallic-silver"
+    },
+    "nike-27": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 '01",
+      "source": "https://www.asphaltgold.com/products/nike-air-force-1-01-blackblack-gym-red-mtlc-silver"
+    },
+    "nike-29": {
+      "brand": "nike",
+      "model": "Nike Wmns Dunk Low",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-dunk-low-pearl-white-pearl-white-pale-ivory"
+    },
+    "nike-30": {
+      "brand": "nike",
+      "model": "Nike x Carhartt WIP Air Max Goadome Low",
+      "source": "https://www.asphaltgold.com/products/nike-x-carhartt-wip-air-max-goadome-low-black-black-twilight-marsh"
+    },
+    "nike-31": {
+      "brand": "nike",
+      "model": "Nike Dunk Low Retro SE",
+      "source": "https://www.asphaltgold.com/products/nike-dunk-low-retro-se-white-light-carbon-platinum-tint"
+    },
+    "nike-32": {
+      "brand": "nike",
+      "model": "Nike Wmns Lahar Low",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-lahar-low-cacao-wow-sanddrift-sanddrift-wheat"
+    },
+    "nike-33": {
+      "brand": "nike",
+      "model": "Nike Wmns LD-1000",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-ld1000-mosswood-brown-sail-sesame"
+    },
+    "nike-34": {
+      "brand": "nike",
+      "model": "Nike ACG Zegama Trail",
+      "source": "https://www.asphaltgold.com/products/nike-acg-zegama-trail-light-olive-college-grey-baroque-brown"
+    },
+    "nike-36": {
+      "brand": "nike",
+      "model": "Nike Dunk Low Retro",
+      "source": "https://www.asphaltgold.com/products/nike-dunk-low-retro-sail-black-university-red-coconut-milk"
+    },
+    "nike-37": {
+      "brand": "nike",
+      "model": "Nike Wmns Air Force 1 '07 *Pearlized*",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-air-force-1-07-pearlized-cream-ii-cream-ii-metallic-silver-white"
+    },
+    "nike-38": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 *Cracked Leather*",
+      "source": "https://www.asphaltgold.com/products/nike-air-force-1-cracked-leather-menta-menta-white"
+    },
+    "nike-39": {
+      "brand": "nike",
+      "model": "Nike Air Max 90 PRM",
+      "source": "https://www.asphaltgold.com/products/nike-air-max-90-prm-newsprint-newsprint-tarp-green"
+    },
+    "nike-40": {
+      "brand": "nike",
+      "model": "Nike ACG LDV",
+      "source": "https://www.asphaltgold.com/products/nike-acg-ldv-black-summit-white"
+    },
+    "nike-41": {
+      "brand": "nike",
+      "model": "Nike Air Max 90",
+      "source": "https://www.asphaltgold.com/products/nike-air-max-90-black-platinum-tint-light-smoke-grey"
+    },
+    "nike-42": {
+      "brand": "nike",
+      "model": "Nike Wmns Cortez",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-cortez-cacao-wow-pink-smoke-sail"
+    },
+    "nike-43": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 '07 *Cordura*",
+      "source": "https://www.asphaltgold.com/products/nike-air-force-1-07-cordura-white-white-white"
+    },
+    "nike-44": {
+      "brand": "nike",
+      "model": "Nike Air Max 90",
+      "source": "https://www.asphaltgold.com/products/nike-air-max-90-phantom-barley-volt-white"
+    },
+    "nike-46": {
+      "brand": "nike",
+      "model": "Nike P-6000",
+      "source": "https://www.asphaltgold.com/products/nike-p-6000-white-metallic-silver-grey-fog-iron-grey"
+    },
+    "nike-48": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 '01 QS *Tuskegee*",
+      "source": "https://www.asphaltgold.com/products/nike-air-force-1-01-qs-tuskegee-metallic-platinum-metallic-silver-black"
+    },
+    "nike-49": {
+      "brand": "nike",
+      "model": "Nike Air Force 1 Low QS *Fuzzy*",
+      "source": "https://www.asphaltgold.com/products/nike-air-force-1-low-qs-fuzzy-sunset-campfire-orange-sunset-white"
+    },
+    "nike-53": {
+      "brand": "nike",
+      "model": "Nike Wmns Air Force 1 '07 *Pearlized*",
+      "source": "https://www.asphaltgold.com/products/nike-wmns-air-force-1-07-rust-pink-particle-rose"
+    },
+    "adidas-0": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-earth-strata-magic-beige-gum-4"
+    },
+    "adidas-1": {
+      "brand": "adidas",
+      "model": "Adidas x Hermanos Koumori Hyperboost Edge",
+      "source": "https://www.asphaltgold.com/products/adidas-x-hermanos-koumori-hyperboost-edge-charcoal-night-grey-alumina"
+    },
+    "adidas-3": {
+      "brand": "adidas",
+      "model": "Adidas ZX 500 RS",
+      "source": "https://www.asphaltgold.com/products/adidas-zx-500-rs-blanch-green-silver-metalic-collegiate-green"
+    },
+    "adidas-4": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial W *Rhinestone*",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-w-earth-strata-off-white-gold-metallic-1"
+    },
+    "adidas-5": {
+      "brand": "adidas",
+      "model": "Adidas Samba OG",
+      "source": "https://www.asphaltgold.com/products/adidas-samba-og-core-black-branch-gum-5"
+    },
+    "adidas-6": {
+      "brand": "adidas",
+      "model": "Adidas x Song For The Mute Samba OG",
+      "source": "https://www.asphaltgold.com/products/adidasx-song-for-the-mute-samba-og-gold-metallic-core-black"
+    },
+    "adidas-7": {
+      "brand": "adidas",
+      "model": "Adidas SL 72 OG W",
+      "source": "https://www.asphaltgold.com/products/adidas-sl-72-og-w-maroon-crew-white-blue-dawn"
+    },
+    "adidas-8": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-craft-ochre-cream-white-dusky-bronze"
+    },
+    "adidas-9": {
+      "brand": "adidas",
+      "model": "Adidas x Song For The Mute Samba OG",
+      "source": "https://www.asphaltgold.com/products/adidasx-song-for-the-mute-samba-og-base-green-core-black-gold-metallic"
+    },
+    "adidas-10": {
+      "brand": "adidas",
+      "model": "Adidas R71",
+      "source": "https://www.asphaltgold.com/products/adidas-r71-off-white-tea-victory-red-wonder-beige"
+    },
+    "adidas-11": {
+      "brand": "adidas",
+      "model": "Adidas Adistar Control 2",
+      "source": "https://www.asphaltgold.com/products/adidas-adistar-control-2-footwear-white-core-black-silver-metallic"
+    },
+    "adidas-12": {
+      "brand": "adidas",
+      "model": "Adidas x Tyrrell Winston ClimaCool 4D",
+      "source": "https://www.asphaltgold.com/products/adidas-x-tyrrell-winston-climacool-4d-collegiate-red-off-white-matte-gold"
+    },
+    "adidas-13": {
+      "brand": "adidas",
+      "model": "Adidas SPZL Boston II Outdoor",
+      "source": "https://www.asphaltgold.com/products/adidas-spzl-boston-ii-outdoor-utility-black-utility-black-wonder-white"
+    },
+    "adidas-14": {
+      "brand": "adidas",
+      "model": "Adidas Japan *Koi*",
+      "source": "https://www.asphaltgold.com/products/adidas-japan-koi-core-white-core-black-collegiate-orange"
+    },
+    "adidas-15": {
+      "brand": "adidas",
+      "model": "Adidas x Pharrell Williams Water Moc *Starfish*",
+      "source": "https://www.asphaltgold.com/products/adidas-x-pharrell-williams-water-moc-lucid-ray-blue-silver-metallic-aurora-onix"
+    },
+    "adidas-16": {
+      "brand": "adidas",
+      "model": "Adidas Samba OG",
+      "source": "https://www.asphaltgold.com/products/adidas-samba-og-dark-brown-off-white-gum-4"
+    },
+    "adidas-17": {
+      "brand": "adidas",
+      "model": "Adidas Tokyo W",
+      "source": "https://www.asphaltgold.com/products/adidas-tokyo-w-branch-wonder-quarty-aurora-coffee"
+    },
+    "adidas-18": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-blanch-brown-blanch-brown-gum-5"
+    },
+    "adidas-19": {
+      "brand": "adidas",
+      "model": "Adidas Handball Boat Freizeit",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-boat-freizeit-sand-strata-earth-strata-sand-strata"
+    },
+    "adidas-20": {
+      "brand": "adidas",
+      "model": "Adidas Hyperboost Run",
+      "source": "https://www.asphaltgold.com/products/adidas-hyperboost-run-core-black-footwear-white-core-blac"
+    },
+    "adidas-21": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-onix-halo-silver-gum"
+    },
+    "adidas-22": {
+      "brand": "adidas",
+      "model": "Adidas x Huni Megaride S2",
+      "source": "https://www.asphaltgold.com/products/adidas-megaride-s2-huni-crystal-white-semi-turbo-silver-metallic"
+    },
+    "adidas-23": {
+      "brand": "adidas",
+      "model": "Adidas x Brain Dead Zuperklimb",
+      "source": "https://www.asphaltgold.com/products/adidas-x-brain-dead-zuperklimb-supplier-color-preloved-brown-auburn"
+    },
+    "adidas-24": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-cardboard-wonder-alumina-gum-4"
+    },
+    "adidas-25": {
+      "brand": "adidas",
+      "model": "Adidas x Wales Bonner BW Army *Pony*",
+      "source": "https://www.asphaltgold.com/products/adidasx-wales-bonner-karintha-bw-army-black-pony-core-black-core-black-gum5"
+    },
+    "adidas-26": {
+      "brand": "adidas",
+      "model": "Adidas x Hermanos Koumori Adizero Evo SL *Woven*",
+      "source": "https://www.asphaltgold.com/products/adidas-x-hermanos-koumori-adizero-evo-sl-woven-charcoal-night-grey-clear-sky"
+    },
+    "adidas-27": {
+      "brand": "adidas",
+      "model": "Adidas Samba OG W",
+      "source": "https://www.asphaltgold.com/products/adidas-samba-og-w-wonder-white-wonder-white-magic-mauve"
+    },
+    "adidas-28": {
+      "brand": "adidas",
+      "model": "Adidas LA Trainer OG",
+      "source": "https://www.asphaltgold.com/products/adidas-la-trainer-og-olive-strata-core-black-branch"
+    },
+    "adidas-29": {
+      "brand": "adidas",
+      "model": "Adidas x Coca Cola Adistar Control 5",
+      "source": "https://www.asphaltgold.com/products/adidas-x-coca-cola-adistar-control-5-red-footwear-white-silver-metallic"
+    },
+    "adidas-30": {
+      "brand": "adidas",
+      "model": "Adidas SPZL x Liverpool FC Kirkdale",
+      "source": "https://www.asphaltgold.com/products/adidas-spzl-x-liverpool-fc-kirkdale-orbit-grey-off-white-orbit-grey"
+    },
+    "adidas-31": {
+      "brand": "adidas",
+      "model": "Adidas x Wales Bonner Karintha Croc",
+      "source": "https://www.asphaltgold.com/products/adidasx-wales-bonner-karintha-croc-dark-brown-core-black-gold-metallic"
+    },
+    "adidas-32": {
+      "brand": "adidas",
+      "model": "Adidas Adistar Control 5 W",
+      "source": "https://www.asphaltgold.com/products/adidas-adistar-control-5-w-earth-strata-victory-blue-silver-metallic"
+    },
+    "adidas-33": {
+      "brand": "adidas",
+      "model": "Adidas Holo Peak",
+      "source": "https://www.asphaltgold.com/products/adidasholo-peak-trace-brown-aurora-ruby-maroon"
+    },
+    "adidas-34": {
+      "brand": "adidas",
+      "model": "Adidas ZX 8000",
+      "source": "https://www.asphaltgold.com/products/adidas-zx-8000-grey-three-semi-lucid-blue-lucid-pink"
+    },
+    "adidas-35": {
+      "brand": "adidas",
+      "model": "Adidas Japan Decon W",
+      "source": "https://www.asphaltgold.com/products/adidas-japan-decon-w-wild-brown-wild-brown-shadow-brown"
+    },
+    "adidas-36": {
+      "brand": "adidas",
+      "model": "Adidas x Bad Bunny BadBo 1.0",
+      "source": "https://www.asphaltgold.com/products/adidas-x-bad-bunny-badbo-10-grey-three-cloud-white-orbit-grey"
+    },
+    "adidas-37": {
+      "brand": "adidas",
+      "model": "Adidas SL 72 RS",
+      "source": "https://www.asphaltgold.com/products/adidas-sl-72-rs-khaki-three-core-black-warm-sandstone"
+    },
+    "adidas-38": {
+      "brand": "adidas",
+      "model": "Adidas Samba OG W",
+      "source": "https://www.asphaltgold.com/products/adidas-samba-og-w-maroon-blue-dawn-gold-metallic"
+    },
+    "adidas-39": {
+      "brand": "adidas",
+      "model": "Adidas Adistar Control 5 W",
+      "source": "https://www.asphaltgold.com/products/adidas-adistar-control-5-w-off-white-sand-strata-dark-brown"
+    },
+    "adidas-40": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial W",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-w-wonder-white-team-victory-red-gold-metallic"
+    },
+    "adidas-41": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-clear-sky-night-indigo-crystal-sky"
+    },
+    "adidas-42": {
+      "brand": "adidas",
+      "model": "Adidas x Brain Dead Zuperklimb",
+      "source": "https://www.asphaltgold.com/products/adidas-x-brain-dead-zuperklimb-core-black-core-black-core-black"
+    },
+    "adidas-43": {
+      "brand": "adidas",
+      "model": "Adidas x Drama Call Climaproof 1 GTX",
+      "source": "https://www.asphaltgold.com/products/adidas-x-drama-call-climaproof-1-gtx-core-black-core-black-pulse-lime"
+    },
+    "adidas-47": {
+      "brand": "adidas",
+      "model": "Adidas Court Super W",
+      "source": "https://www.asphaltgold.com/products/adidas-court-super-w-cloud-white-cloud-white-gold-metallic"
+    },
+    "adidas-48": {
+      "brand": "adidas",
+      "model": "Adidas Handball Spezial",
+      "source": "https://www.asphaltgold.com/products/adidas-handball-spezial-khaki-three-off-white-gum-4"
+    },
+    "adidas-49": {
+      "brand": "adidas",
+      "model": "Adidas SPZL Wetherlam",
+      "source": "https://www.asphaltgold.com/products/adidas-spzl-wetherlam-sand-green-utility-black-mesa"
+    },
+    "adidas-50": {
+      "brand": "adidas",
+      "model": "Adidas Terrex Freehiker SL *GORE-TEX*",
+      "source": "https://www.asphaltgold.com/products/adidas-terrex-freehiker-sl-goretex-earth-strata-beige-pure-teal"
+    },
+    "adidas-51": {
+      "brand": "adidas",
+      "model": "Adidas Terrex Agravic SL",
+      "source": "https://www.asphaltgold.com/products/adidas-terrex-agravic-sl-core-black-grey-two-core-black"
+    },
+    "adidas-52": {
+      "brand": "adidas",
+      "model": "Adidas x Willy Chavarria Megaride Wolf",
+      "source": "https://www.asphaltgold.com/products/adidas-x-willy-chavarria-megaride-wolf-core-black-core-black-better-scarlet"
+    },
+    "asics-0": {
+      "brand": "asics",
+      "model": "Asics GEL-DS Trainer SP",
+      "source": "https://www.asphaltgold.com/products/asics-gelds-trainer-sp-black-gunmetal"
+    },
+    "asics-2": {
+      "brand": "asics",
+      "model": "Asics GEL-NYC",
+      "source": "https://www.asphaltgold.com/products/asics-gelnyc-alabaster-alabaster"
+    },
+    "asics-3": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-white-lavender-field"
+    },
+    "asics-4": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-cream-cocoa-powder-1"
+    },
+    "asics-5": {
+      "brand": "asics",
+      "model": "Asics GEL-NYC",
+      "source": "https://www.asphaltgold.com/products/asics-gelnyc-twilight-blue-gravel"
+    },
+    "asics-6": {
+      "brand": "asics",
+      "model": "Asics GEL-Kayano 12.1",
+      "source": "https://www.asphaltgold.com/products/asics-gelkayano-121-cocoa-powder-cream"
+    },
+    "asics-8": {
+      "brand": "asics",
+      "model": "Asics GEL-Teremoa II",
+      "source": "https://www.asphaltgold.com/products/asics-gelteremoa-ii-black-obsidian-grey"
+    },
+    "asics-9": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-anthracite-clay-brown"
+    },
+    "asics-10": {
+      "brand": "asics",
+      "model": "Asics GEL-Stratus MC",
+      "source": "https://www.asphaltgold.com/products/asics-gel-stratus-mc-black-silver"
+    },
+    "asics-11": {
+      "brand": "asics",
+      "model": "Asics GEL-Cumulus 16",
+      "source": "https://www.asphaltgold.com/products/asics-gelcumulus-16-graphite-grey-black"
+    },
+    "asics-12": {
+      "brand": "asics",
+      "model": "Asics GEL-DS Trainer 14",
+      "source": "https://www.asphaltgold.com/products/asics-gelds-trainer-14-light-sage-cream"
+    },
+    "asics-13": {
+      "brand": "asics",
+      "model": "Asics GEL-NYC",
+      "source": "https://www.asphaltgold.com/products/asics-gel-nyc-cream-oyster-grey"
+    },
+    "asics-14": {
+      "brand": "asics",
+      "model": "Asics GEL-NYC",
+      "source": "https://www.asphaltgold.com/products/asics-gelnyc-cream-cloud-grey"
+    },
+    "asics-15": {
+      "brand": "asics",
+      "model": "Asics GEL-NYC",
+      "source": "https://www.asphaltgold.com/products/asics-gelnyc-white-midnight"
+    },
+    "asics-17": {
+      "brand": "asics",
+      "model": "Asics GEL-Kayano 14",
+      "source": "https://www.asphaltgold.com/products/asics-gelkayano-14-illusion-blue-pure-silver"
+    },
+    "asics-19": {
+      "brand": "asics",
+      "model": "Asics GEL-Transcend FJ",
+      "source": "https://www.asphaltgold.com/products/asics-gel-transcend-fj-desert-cacao"
+    },
+    "asics-20": {
+      "brand": "asics",
+      "model": "Asics GEL-Transcend FJ",
+      "source": "https://www.asphaltgold.com/products/asics-geltranscend-fj-black-black"
+    },
+    "asics-21": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-white-rusted-rock"
+    },
+    "asics-22": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-white-storm-cloud-1"
+    },
+    "asics-23": {
+      "brand": "asics",
+      "model": "Asics GEL-Kinetic 2.0",
+      "source": "https://www.asphaltgold.com/products/asics-gelkinetic-20-cement-grey-clay-grey"
+    },
+    "asics-24": {
+      "brand": "asics",
+      "model": "Asics GEL-Transcend FJ",
+      "source": "https://www.asphaltgold.com/products/asics-gel-transcend-fj-pewter-charcoal"
+    },
+    "asics-25": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-white-midnight"
+    },
+    "asics-26": {
+      "brand": "asics",
+      "model": "Asics GEL-Ventx",
+      "source": "https://www.asphaltgold.com/products/asics-gel-ventx-cardamom-dusted-forest"
+    },
+    "asics-27": {
+      "brand": "asics",
+      "model": "Asics x Cecilie Bahnsen GEL-Kinetic FR",
+      "source": "https://www.asphaltgold.com/products/asics-x-cecilie-bahnsen-gelkinetic-fr-black-black-coffee"
+    },
+    "asics-28": {
+      "brand": "asics",
+      "model": "Asics GEL-Kayano 12.1",
+      "source": "https://www.asphaltgold.com/products/asics-gelkayano-121-white-cream"
+    },
+    "asics-29": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-dusty-fern-black"
+    },
+    "asics-30": {
+      "brand": "asics",
+      "model": "Asics GEL-Transcend FJ",
+      "source": "https://www.asphaltgold.com/products/asics-geltranscend-fj-black-coffee-graphite-grey"
+    },
+    "asics-31": {
+      "brand": "asics",
+      "model": "Asics GEL-Resolution 5",
+      "source": "https://www.asphaltgold.com/products/asics-gelresolution-slate-blue-pure-silver"
+    },
+    "asics-32": {
+      "brand": "asics",
+      "model": "Asics GEL-DS Trainer SP",
+      "source": "https://www.asphaltgold.com/products/asics-gelds-trainer-sp-cream-vanilla"
+    },
+    "asics-33": {
+      "brand": "asics",
+      "model": "Asics GEL-Nimbus 29",
+      "source": "https://www.asphaltgold.com/products/asics-gel-nimbus-29-black-black"
+    },
+    "asics-34": {
+      "brand": "asics",
+      "model": "Asics GEL-Kayano 12.1",
+      "source": "https://www.asphaltgold.com/products/asics-gel-kayano-121-black-dark-forest"
+    },
+    "asics-35": {
+      "brand": "asics",
+      "model": "Asics GEL-Kayano 14",
+      "source": "https://www.asphaltgold.com/products/asics-gelkayano-14-lime-zest-pure-silver"
+    },
+    "asics-36": {
+      "brand": "asics",
+      "model": "Asics US8-S GEL-SJ33",
+      "source": "https://www.asphaltgold.com/products/asics-us8s-gelsj33-deep-plum-fresh-grass"
+    },
+    "asics-37": {
+      "brand": "asics",
+      "model": "Asics GEL-Kinetic 2.0",
+      "source": "https://www.asphaltgold.com/products/asics-gelkinetic-20-black-black"
+    },
+    "asics-39": {
+      "brand": "asics",
+      "model": "Asics GEL-Cumulus 16",
+      "source": "https://www.asphaltgold.com/products/asics-gelcumulus-16-pink-sand-coconut"
+    },
+    "asics-40": {
+      "brand": "asics",
+      "model": "Asics GEL-NYC",
+      "source": "https://www.asphaltgold.com/products/asics-gelnyc-cream-light-sage"
+    },
+    "asics-41": {
+      "brand": "asics",
+      "model": "Asics GEL-Ventx GTX",
+      "source": "https://www.asphaltgold.com/products/asics-gelventx-gtx-driftwood-brown-storm"
+    },
+    "asics-42": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-pink-sand-mudstone"
+    },
+    "asics-43": {
+      "brand": "asics",
+      "model": "Asics GEL-Resolution 5",
+      "source": "https://www.asphaltgold.com/products/asics-gelresolution-5-cocoa-powder-cream"
+    },
+    "asics-44": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-coconut-dusted-brown"
+    },
+    "asics-45": {
+      "brand": "asics",
+      "model": "Asics GEL-NYC 2.0",
+      "source": "https://www.asphaltgold.com/products/asics-gelnyc-20-ivory-slate-blue"
+    },
+    "asics-47": {
+      "brand": "asics",
+      "model": "Asics GEL-Cumulus 16",
+      "source": "https://www.asphaltgold.com/products/asics-gelcumulus-16-cocoa-powder-black"
+    },
+    "asics-51": {
+      "brand": "asics",
+      "model": "Asics US8-S GEL-SJ33",
+      "source": "https://www.asphaltgold.com/products/asics-us8s-gelsj33-moonrock-tatami-green"
+    },
+    "asics-53": {
+      "brand": "asics",
+      "model": "Asics GEL-1130",
+      "source": "https://www.asphaltgold.com/products/asics-gel1130-white-old-rose"
+    },
+    "new-balance-1": {
+      "brand": "new-balance",
+      "model": "New Balance 740",
+      "source": "https://www.asphaltgold.com/products/new-balance-740-sea-salt-angora"
+    },
+    "new-balance-2": {
+      "brand": "new-balance",
+      "model": "New Balance 740",
+      "source": "https://www.asphaltgold.com/products/new-balance-740-pink-granite"
+    },
+    "new-balance-3": {
+      "brand": "new-balance",
+      "model": "New Balance 1954R",
+      "source": "https://www.asphaltgold.com/products/new-balance-1954r-black-black-cement-clementine"
+    },
+    "new-balance-4": {
+      "brand": "new-balance",
+      "model": "New Balance Gator Run",
+      "source": "https://www.asphaltgold.com/products/new-balance-gator-run-field-green-sea-moss"
+    },
+    "new-balance-5": {
+      "brand": "new-balance",
+      "model": "New Balance 740",
+      "source": "https://www.asphaltgold.com/products/new-balance-740-crystal-pink"
+    },
+    "new-balance-6": {
+      "brand": "new-balance",
+      "model": "New Balance Gator Run",
+      "source": "https://www.asphaltgold.com/products/new-balance-gator-run-bark-linen"
+    },
+    "new-balance-7": {
+      "brand": "new-balance",
+      "model": "New Balance 991 V2 *Made In England*",
+      "source": "https://www.asphaltgold.com/products/new-balance-991-v2-made-in-england-thunderstorm-smoked-pearl-reflective-silver"
+    },
+    "new-balance-8": {
+      "brand": "new-balance",
+      "model": "New Balance 90/60",
+      "source": "https://www.asphaltgold.com/products/new-balance-9060-nb-navy-linen"
+    },
+    "new-balance-9": {
+      "brand": "new-balance",
+      "model": "New Balance 750",
+      "source": "https://www.asphaltgold.com/products/new-balance-750-burnt-toast-black-coffee"
+    },
+    "new-balance-10": {
+      "brand": "new-balance",
+      "model": "New Balance 990 v4 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-990-v4-made-in-usa-nb-navy-meteorite-kombu"
+    },
+    "new-balance-11": {
+      "brand": "new-balance",
+      "model": "New Balance 990 v7 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-990-v7-made-in-usa-black-cement"
+    },
+    "new-balance-12": {
+      "brand": "new-balance",
+      "model": "New Balance 1906R",
+      "source": "https://www.asphaltgold.com/products/new-balance-1906r-castlerock-black-cement"
+    },
+    "new-balance-13": {
+      "brand": "new-balance",
+      "model": "New Balance 90/60",
+      "source": "https://www.asphaltgold.com/products/new-balance-9060-angora-reflection"
+    },
+    "new-balance-14": {
+      "brand": "new-balance",
+      "model": "New Balance 992 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-992-made-in-usa-sport-green-sea-moss-interstellar"
+    },
+    "new-balance-15": {
+      "brand": "new-balance",
+      "model": "New Balance 950",
+      "source": "https://www.asphaltgold.com/products/new-balance-950-rich-oak-pumpernickel"
+    },
+    "new-balance-16": {
+      "brand": "new-balance",
+      "model": "New Balance 1300 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-1300-made-in-usa-angora-blue-oyster-mulled-wine"
+    },
+    "new-balance-17": {
+      "brand": "new-balance",
+      "model": "New Balance 983",
+      "source": "https://www.asphaltgold.com/products/new-balance-983-shadow-blue-zinc-blue"
+    },
+    "new-balance-18": {
+      "brand": "new-balance",
+      "model": "New Balance 90/60",
+      "source": "https://www.asphaltgold.com/products/new-balance-9060-timberwolf-sea-salt"
+    },
+    "new-balance-19": {
+      "brand": "new-balance",
+      "model": "New Balance 1906R",
+      "source": "https://www.asphaltgold.com/products/new-balance-1906r-lunar-dust-black-metallic"
+    },
+    "new-balance-20": {
+      "brand": "new-balance",
+      "model": "New Balance 991 v2 *Made in England*",
+      "source": "https://www.asphaltgold.com/products/new-balance-991-v2-made-in-england-rose-taupe"
+    },
+    "new-balance-21": {
+      "brand": "new-balance",
+      "model": "New Balance 950",
+      "source": "https://www.asphaltgold.com/products/new-balance-950-light-blue-off-white"
+    },
+    "new-balance-22": {
+      "brand": "new-balance",
+      "model": "New Balance 991 v2 *Made in England*",
+      "source": "https://www.asphaltgold.com/products/new-balance-991-v2-made-in-england-insignia-blue"
+    },
+    "new-balance-24": {
+      "brand": "new-balance",
+      "model": "New Balance ABZORB 1890 Moc Toe",
+      "source": "https://www.asphaltgold.com/products/new-balance-abzorb-1890-moc-toe-truffle-salt-silver-metallic"
+    },
+    "new-balance-25": {
+      "brand": "new-balance",
+      "model": "New Balance 1906A",
+      "source": "https://www.asphaltgold.com/products/new-balance-1906a-sea-salt"
+    },
+    "new-balance-26": {
+      "brand": "new-balance",
+      "model": "New Balance 991 v1 *Made in England*",
+      "source": "https://www.asphaltgold.com/products/new-balance-991-v1-made-in-england-raven"
+    },
+    "new-balance-27": {
+      "brand": "new-balance",
+      "model": "New Balance ABZORB 2010",
+      "source": "https://www.asphaltgold.com/products/new-balance-abzorb-2010-mushroom-harbor-grey"
+    },
+    "new-balance-29": {
+      "brand": "new-balance",
+      "model": "New Balance 90/60",
+      "source": "https://www.asphaltgold.com/products/new-balance-9060-driftwood-sea-salt"
+    },
+    "new-balance-30": {
+      "brand": "new-balance",
+      "model": "New Balance 991 v2 *Made in England*",
+      "source": "https://www.asphaltgold.com/products/new-balance-991-v2-made-in-england-green-milieu-black"
+    },
+    "new-balance-31": {
+      "brand": "new-balance",
+      "model": "New Balance 740",
+      "source": "https://www.asphaltgold.com/products/new-balance-740-white-silver-metallic"
+    },
+    "new-balance-32": {
+      "brand": "new-balance",
+      "model": "New Balance 1906A",
+      "source": "https://www.asphaltgold.com/products/new-balance-1906a-sea-salt-arid-stone-timberwolf"
+    },
+    "new-balance-33": {
+      "brand": "new-balance",
+      "model": "New Balance 90/60",
+      "source": "https://www.asphaltgold.com/products/new-balance-9060-angora-aluminum-grey"
+    },
+    "new-balance-34": {
+      "brand": "new-balance",
+      "model": "New Balance 992 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-992-made-in-usa-light-arctic-grey-black-blue-gemstone"
+    },
+    "new-balance-35": {
+      "brand": "new-balance",
+      "model": "New Balance 990 v7 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-990-v7-made-in-usa-kool-gray-calcium-light-arctic-grey"
+    },
+    "new-balance-36": {
+      "brand": "new-balance",
+      "model": "New Balance 990 v4 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-990-v4-made-in-usa-silver-moss-bright-mint-black-cement"
+    },
+    "new-balance-37": {
+      "brand": "new-balance",
+      "model": "New Balance 990 v4 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-990-v4-made-in-usa-pumpernickel-pink-chalk-alabaster"
+    },
+    "new-balance-38": {
+      "brand": "new-balance",
+      "model": "New Balance 983",
+      "source": "https://www.asphaltgold.com/products/new-balance-983-truffle-salt-offline-grey"
+    },
+    "new-balance-39": {
+      "brand": "new-balance",
+      "model": "New Balance 950",
+      "source": "https://www.asphaltgold.com/products/new-balance-950-nb-103-white-angora"
+    },
+    "new-balance-40": {
+      "brand": "new-balance",
+      "model": "New Balance x COMME des GARCONS HOMME ABZORB 1890 Moc Toe",
+      "source": "https://www.asphaltgold.com/products/new-balance-x-comme-des-garcons-homme-abzorb-1890-moc-toe-black"
+    },
+    "new-balance-41": {
+      "brand": "new-balance",
+      "model": "New Balance 740",
+      "source": "https://www.asphaltgold.com/products/new-balance-740-mushroom-driftwood"
+    },
+    "new-balance-42": {
+      "brand": "new-balance",
+      "model": "New Balance 1906R",
+      "source": "https://www.asphaltgold.com/products/new-balance-1906r-fast-track-pebble"
+    },
+    "new-balance-43": {
+      "brand": "new-balance",
+      "model": "New Balance ABZORB 2010 GTX",
+      "source": "https://www.asphaltgold.com/products/new-balance-abzorb-2010-gtx-light-mushroom-timberwolf"
+    },
+    "new-balance-44": {
+      "brand": "new-balance",
+      "model": "New Balance 991 v1 *Made in England* *Luxe Suede*",
+      "source": "https://www.asphaltgold.com/products/new-balance-991-v1-made-in-england-luxe-suede-black-silver-golden-green"
+    },
+    "new-balance-45": {
+      "brand": "new-balance",
+      "model": "New Balance 880R",
+      "source": "https://www.asphaltgold.com/products/new-balance-880r-nordic-green-caslterock"
+    },
+    "new-balance-46": {
+      "brand": "new-balance",
+      "model": "New Balance 740",
+      "source": "https://www.asphaltgold.com/products/new-balance-740-mushroom-timberwolf-1"
+    },
+    "new-balance-47": {
+      "brand": "new-balance",
+      "model": "New Balance 991 v2 *Made in England*",
+      "source": "https://www.asphaltgold.com/products/new-balance-991-v2-made-in-england-baja-blue-deep-ultramarine-moon-mist"
+    },
+    "new-balance-48": {
+      "brand": "new-balance",
+      "model": "New Balance 90/60",
+      "source": "https://www.asphaltgold.com/products/new-balance-9060-zinc-blue-sea-salt"
+    },
+    "new-balance-49": {
+      "brand": "new-balance",
+      "model": "New Balance ABZORB 2010",
+      "source": "https://www.asphaltgold.com/products/new-balance-abzorb-2010-pink-chalk-sea-salt"
+    },
+    "new-balance-50": {
+      "brand": "new-balance",
+      "model": "New Balance 992 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-992-made-in-usa-black-turtledove-nb-navy"
+    },
+    "new-balance-51": {
+      "brand": "new-balance",
+      "model": "New Balance 1906R",
+      "source": "https://www.asphaltgold.com/products/new-balance-1906r-light-mushroom-sea-salt"
+    },
+    "new-balance-52": {
+      "brand": "new-balance",
+      "model": "New Balance ABZORB 1890 Moc Toe",
+      "source": "https://www.asphaltgold.com/products/new-balance-abzorb-1890-moc-toe-angora-rich-earth"
+    },
+    "new-balance-53": {
+      "brand": "new-balance",
+      "model": "New Balance 990 v4 *Made in USA*",
+      "source": "https://www.asphaltgold.com/products/new-balance-990-v4-made-in-usa-grey-violet-timberwolf-black"
+    },
+    "puma-0": {
+      "brand": "puma",
+      "model": "Puma Deviate Nitro 4 W",
+      "source": "https://www.asphaltgold.com/products/puma-deviate-nitro-4-w-alpine-snow-misty-pink"
+    },
+    "puma-1": {
+      "brand": "puma",
+      "model": "Puma Speedcat Silver W",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-silver-w-alpine-snow-gum"
+    },
+    "puma-2": {
+      "brand": "puma",
+      "model": "Puma Mostro Flex Mesh",
+      "source": "https://www.asphaltgold.com/products/puma-mostro-flex-mesh-puma-black"
+    },
+    "puma-3": {
+      "brand": "puma",
+      "model": "Puma Homura OG+",
+      "source": "https://www.asphaltgold.com/products/puma-homura-og-matte-silver-puma-black"
+    },
+    "puma-4": {
+      "brand": "puma",
+      "model": "Puma Speedcat Brushed Lux Wmns",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-og-mouse-gray-gum"
+    },
+    "puma-5": {
+      "brand": "puma",
+      "model": "Puma Deviate Pure Nitro",
+      "source": "https://www.asphaltgold.com/products/puma-deviate-nitro-sunny-lime-puma-black"
+    },
+    "puma-6": {
+      "brand": "puma",
+      "model": "Puma x Represent Deviate Pure Nitro W",
+      "source": "https://www.asphaltgold.com/products/puma-x-represent-deviate-pure-nitro-w-black"
+    },
+    "puma-7": {
+      "brand": "puma",
+      "model": "Puma x Represent Deviate Nitro Elite 4 W",
+      "source": "https://www.asphaltgold.com/products/puma-x-represent-deviate-nitro-elite-4-w-white"
+    },
+    "puma-8": {
+      "brand": "puma",
+      "model": "Puma x Asphaltgold Palermo *Sedia*",
+      "source": "https://www.asphaltgold.com/products/puma-x-asphaltgold-palermo-agguingi-un-posto-a-tavolo-alpine-snow-mineral-grey"
+    },
+    "puma-9": {
+      "brand": "puma",
+      "model": "Puma x Charles F. Stead Suede",
+      "source": "https://www.asphaltgold.com/products/puma-x-charles-f-stead-suede-orange-glow-puma-white"
+    },
+    "puma-11": {
+      "brand": "puma",
+      "model": "Puma x A$AP Rocky Straycat",
+      "source": "https://www.asphaltgold.com/products/puma-x-aap-rocky-straycat-puma-black-formula-red"
+    },
+    "puma-12": {
+      "brand": "puma",
+      "model": "Puma x Nahmias Suede Crochet *SB*",
+      "source": "https://www.asphaltgold.com/products/puma-x-nahmias-suede-crochet-sb-bluemazing-yellow-sizzle"
+    },
+    "puma-13": {
+      "brand": "puma",
+      "model": "Puma x Saysky Deviate Nitro Elite 4",
+      "source": "https://www.asphaltgold.com/products/puma-x-saysky-deviate-nitro-elite-4-flat-dark-gray-vivid-blue"
+    },
+    "puma-14": {
+      "brand": "puma",
+      "model": "Puma x Rothaus Indoor *Tannenzäpfle 70th Anniversary*",
+      "source": "https://www.asphaltgold.com/products/puma-x-rothaus-indoor-2-jubilee-alpine-snow-desert-dust"
+    },
+    "puma-15": {
+      "brand": "puma",
+      "model": "Puma x ROSÉ Speedcat VTG",
+      "source": "https://www.asphaltgold.com/products/puma-x-ros-speedcat-vtg-espresso-haute-coffee-espresso-brown"
+    },
+    "puma-16": {
+      "brand": "puma",
+      "model": "Puma x Charles F. Stead Suede",
+      "source": "https://www.asphaltgold.com/products/puma-x-charles-f-stead-suede-puma-black-puma-white"
+    },
+    "puma-17": {
+      "brand": "puma",
+      "model": "Puma Speedcat *Mixed Feel*",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-mixed-feel-puma-black-cashew-brown-light-lavender"
+    },
+    "puma-18": {
+      "brand": "puma",
+      "model": "Puma Homura OG+",
+      "source": "https://www.asphaltgold.com/products/puma-homura-og-puma-black-matte-bronze"
+    },
+    "puma-19": {
+      "brand": "puma",
+      "model": "Puma x ROSÉ Speedcat VTG",
+      "source": "https://www.asphaltgold.com/products/puma-x-ros-speedcat-vtg-burgundy-burgundy-aubergine"
+    },
+    "puma-20": {
+      "brand": "puma",
+      "model": "Puma Speedcat OG",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-og-fresh-water"
+    },
+    "puma-21": {
+      "brand": "puma",
+      "model": "Puma MagMax Nitro 2",
+      "source": "https://www.asphaltgold.com/products/puma-magmax-nitro-2-chocolae-fondue-puma-black"
+    },
+    "puma-22": {
+      "brand": "puma",
+      "model": "Puma x Saysky Deviate Nitro Elite 4 W",
+      "source": "https://www.asphaltgold.com/products/puma-x-saysky-deviate-nitro-elite-4-w-flat-dark-gray-utra-purple"
+    },
+    "puma-23": {
+      "brand": "puma",
+      "model": "Puma Suede Bloom Wmns",
+      "source": "https://www.asphaltgold.com/products/puma-suede-bloom-wmns-rich-cocoa-chocolate-fondue"
+    },
+    "puma-24": {
+      "brand": "puma",
+      "model": "Puma Mostro Flex Mesh",
+      "source": "https://www.asphaltgold.com/products/puma-mostro-flex-mesh-warm-white-light-sand"
+    },
+    "puma-25": {
+      "brand": "puma",
+      "model": "Puma x Nahmias Suede Vintage",
+      "source": "https://www.asphaltgold.com/products/puma-x-nahmias-suede-vintage-flat-dark-gray-vapor-gray-honey-butter"
+    },
+    "puma-26": {
+      "brand": "puma",
+      "model": "Puma x Nahmias Suede Crochet *SB*",
+      "source": "https://www.asphaltgold.com/products/puma-x-nahmias-suede-crochet-sb-espresso-bean-burnt-sand"
+    },
+    "puma-27": {
+      "brand": "puma",
+      "model": "Puma x Danielle Cathari Suede Fuzzy",
+      "source": "https://www.asphaltgold.com/products/puma-x-danielle-cathari-suede-fuzzy-mars-red"
+    },
+    "puma-28": {
+      "brand": "puma",
+      "model": "Puma Deviate Pure Nitro W",
+      "source": "https://www.asphaltgold.com/products/puma-deviate-nitro-4-w-alpine-snow-warm-white"
+    },
+    "puma-29": {
+      "brand": "puma",
+      "model": "Puma x SAYSKY MagMax Nitro 2",
+      "source": "https://www.asphaltgold.com/products/puma-x-saysky-magmax-nitro-2-vivid-blue-puma-black"
+    },
+    "puma-30": {
+      "brand": "puma",
+      "model": "Puma K-Street MA Suede",
+      "source": "https://www.asphaltgold.com/products/puma-ksteet-ma-suede-puma-black-warm-white"
+    },
+    "puma-31": {
+      "brand": "puma",
+      "model": "Puma Bella Mina Pearl W",
+      "source": "https://www.asphaltgold.com/products/puma-bella-mina-pearl-w-puma-silver-warm-white"
+    },
+    "puma-32": {
+      "brand": "puma",
+      "model": "Puma x SAYSKY MagMax Nitro 2 W",
+      "source": "https://www.asphaltgold.com/products/puma-x-saysky-magmax-nitro-2-w-ultra-purple-puma-black"
+    },
+    "puma-33": {
+      "brand": "puma",
+      "model": "Puma Speedcat Nylon",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-nylon-gray-echo-puma-white"
+    },
+    "puma-34": {
+      "brand": "puma",
+      "model": "Puma Deviate Nitro 4 W",
+      "source": "https://www.asphaltgold.com/products/puma-deviate-nitro-4-w-chocolate-brown-purple-charcoal"
+    },
+    "puma-35": {
+      "brand": "puma",
+      "model": "Puma Speedcat Go",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-go-jasmine-flower-frosted-ivory"
+    },
+    "puma-36": {
+      "brand": "puma",
+      "model": "Puma x Charles F. Stead Suede",
+      "source": "https://www.asphaltgold.com/products/puma-x-charles-f-stead-suede-snow-mountain-blue-frosted-ivory"
+    },
+    "puma-37": {
+      "brand": "puma",
+      "model": "Puma Speedcat Silver",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-silver-feather-grey-puma-black"
+    },
+    "puma-38": {
+      "brand": "puma",
+      "model": "Puma K-Street MA Suede",
+      "source": "https://www.asphaltgold.com/products/puma-ksteet-ma-suede-frosted-ivory-puma-black"
+    },
+    "puma-39": {
+      "brand": "puma",
+      "model": "Puma x Charles F. Stead Suede",
+      "source": "https://www.asphaltgold.com/products/puma-x-charles-f-stead-suede-puma-white"
+    },
+    "puma-41": {
+      "brand": "puma",
+      "model": "Puma Suede Snake",
+      "source": "https://www.asphaltgold.com/products/puma-suede-snake-frosted-ivory-puma-black"
+    },
+    "puma-42": {
+      "brand": "puma",
+      "model": "Puma Speedcat Venus W",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-venus-w-pearl-pink"
+    },
+    "puma-43": {
+      "brand": "puma",
+      "model": "Puma Speedcat OG",
+      "source": "https://www.asphaltgold.com/products/puma-speedcat-og-ruby-noir-warm-white"
+    },
+    "puma-45": {
+      "brand": "puma",
+      "model": "Puma x Charles F. Stead Suede",
+      "source": "https://www.asphaltgold.com/products/puma-x-charles-f-stead-suede-honey-butter-puma-white"
+    },
+    "puma-46": {
+      "brand": "puma",
+      "model": "Puma Deviate Nitro 4",
+      "source": "https://www.asphaltgold.com/products/puma-deviate-nitro-4-espresso-brown-russet-brown"
+    },
+    "puma-47": {
+      "brand": "puma",
+      "model": "Puma Deviate Nitro 4",
+      "source": "https://www.asphaltgold.com/products/puma-deviate-nitro-4-chocolate-brown-purple-charcoal"
+    },
+    "puma-48": {
+      "brand": "puma",
+      "model": "Puma x Charles F. Stead Suede",
+      "source": "https://www.asphaltgold.com/products/puma-x-charles-f-stead-suede-ash-gray-frosted-ivory"
+    },
+    "puma-49": {
+      "brand": "puma",
+      "model": "Puma Suede Vibram",
+      "source": "https://www.asphaltgold.com/products/puma-suede-vibram-puma-black"
+    },
+    "puma-50": {
+      "brand": "puma",
+      "model": "Puma Arizona Suede",
+      "source": "https://www.asphaltgold.com/products/puma-arizona-suede-chocolate-fondue-chocolate-gum"
+    },
+    "puma-51": {
+      "brand": "puma",
+      "model": "Puma x Charles F. Stead Suede",
+      "source": "https://www.asphaltgold.com/products/puma-x-charles-f-stead-suede-royal-sapphire-alpine-snow"
+    },
+    "puma-52": {
+      "brand": "puma",
+      "model": "Puma Suede Vibram",
+      "source": "https://www.asphaltgold.com/products/puma-suede-vibram-chocotart-puma-black"
+    },
+    "puma-53": {
+      "brand": "puma",
+      "model": "Puma Bella Mina Croc W",
+      "source": "https://www.asphaltgold.com/products/puma-bella-mina-croc-w-chocolate-fondue-gum"
+    },
+    "mills-0": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES ENERSTRIKE ZENITH M2 FL WHITE/LAVENDER/HOT PINK 9107005",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-wanita-women-running-shoes-enerstrike-zenith-m2-fl-white-lavender-hot-pink-9107005"
+    },
+    "mills-1": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES ENERMAX STREAM M2 FL WHITE/IGNITE.PEACH/POWER.PINK 9108302",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-wanita-women-running-shoes-enermax-stream-m2-fl-white-ignite-peach-power-pink-9108302"
+    },
+    "mills-2": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERCHARGE M1 PASTEL JADE/ORANGE/NEON YELLOW 9105302",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enercharge-m1-pastel-jade-orange-neon-yellow-9105303"
+    },
+    "mills-3": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX CUSHION M4 JAVA.CYAN/WHITE/NAVY 9107203",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-cushion-m4-java-cyan-white-navy-9107203"
+    },
+    "mills-5": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERSTRIKE ZENITH M2 WHITE/WAVE.GREEN/STEEL.BLUE 9106907",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerstrike-zenith-m2-white-wave-green-steel-blue-9106907"
+    },
+    "mills-6": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERSTRIKE R26 WHITE/JAVA.CYAN/FRESH.ORANGE 9109101",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerstrike-r26-white-java-cyan-fresh-orange-9109101"
+    },
+    "mills-7": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX STREAM M2 WHITE/FLASH.YELLOW/BLACK 9108203",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-stream-m2-white-flash-yellow-black-9108203"
+    },
+    "mills-8": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX TYCOON M2 WHITE / FLASH YELLOW / HOT PINK 9108404",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-tycoon-m2-white-flash-yellow-hot-pink-9108404"
+    },
+    "mills-10": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES TREXIMO ENERLITE M2 FL WHITE/IGNITE.PEACH/POWER.PINK 9108802",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-wanita-women-running-shoes-treximo-enerlite-m2-fl-white-ignite-peach-power-pink-9108802"
+    },
+    "mills-11": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERCHARGE M2 WHITE/ACID GREEN/HOT PINK 9106604",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enercharge-m2-white-acid-green-hot-pink-9106604"
+    },
+    "mills-12": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX NERGETIC M3 WHITE/JAVA.CYAN/FRESH.ORANGE 9107301",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-nergetic-m3-white-java-cyan-fresh-orange-9107301"
+    },
+    "mills-14": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES TREXIMO ENERLITE M2 FL PALE.PINK/OFF.WHITE/VIOLET 9108803",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-treximo-enerlite-m2-fl-pale-pink-off-white-violet-9108803"
+    },
+    "mills-15": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERCHARGE M2 WHITE/STEEL BLUE/ACID GREEN 9106605",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enercharge-m2-white-steel-blue-acid-green-9106605"
+    },
+    "mills-16": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERPRO ZENITH LT.JADE/PINE/GREEN/OFF.WHITE 9104402",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerpro-zenith-lt-jade-pine-green-off-white-9104402"
+    },
+    "mills-17": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERPRO ZENITH HOT.PINK/JAVA.CYAN/WHITE 9104511",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerpro-zenith-hot-pink-java-cyan-white-9104511"
+    },
+    "mills-18": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERPRO ZENITH M2 WHITE/ACID GREEN/HOT PINK 9109401",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerpro-zenith-m2-white-acid-green-hot-pink-9109401"
+    },
+    "mills-19": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERPRO R26 HOT.PINK/JAVA.CYAN/WHITE 9104602",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerpro-r26-hot-pink-java-cyan-white-9104602"
+    },
+    "mills-20": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX DYNAPLATE WHITE/BLACK/OFF WHITE 9100710",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-dynaplate-white-black-off-white-9100710"
+    },
+    "mills-21": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERCHARGE M2 FLASH.YELLOW/BLACK 9106603",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enercharge-m2-flash-yellow-black-9106603"
+    },
+    "mills-22": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES TREXIMO ENERLITE M2 NAVY/FLASH.YELLOW/WHITE 9108704",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-treximo-enerlite-m2-navy-flash-yellow-white-9108704"
+    },
+    "mills-23": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX STREAM M2 BLACK/PHANTOM.BLACK 9108205",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-stream-m2-black-phantom-black-9108205"
+    },
+    "mills-24": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX NANOKNIT M2 NAVY/FLASH.YELLOW/WHITE 9108108",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-nanoknit-m2-navy-flash-yellow-white-9108108"
+    },
+    "mills-28": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES TREXIMO ENERLITE M2 FL MISTY.TEAL/WHITE/HOT.PINK 9108804",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-treximo-enerlite-m2-fl-misty-teal-white-hot-pink-9108804"
+    },
+    "mills-29": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERPRO ZENITH M2 WHITE/STEEL BLUE/ACID GREEN 9109402",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerpro-zenith-m2-white-steel-blue-acid-green-9109402"
+    },
+    "mills-30": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES ENERSTRIKE ZENITH M2 FL OFF WHITE/PAPER CREAM/ROSE PINK 9107007",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-wanita-women-running-shoes-enerstrike-zenith-m2-fl-off-white-paper-cream-rose-pink-9107007"
+    },
+    "mills-32": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX NANOKNIT M2 WHITE/JAVA.CYAN/BLACK 9108107",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-nanoknit-m2-white-java-cyan-black-9108108"
+    },
+    "mills-35": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES ENERSTRIKE ZENITH M2 FL COTTON PINK/WHITE/FLARE PEACH 9107006",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-wanita-women-running-shoes-enerstrike-zenith-m2-fl-cotton-pink-white-flare-peach-9107006"
+    },
+    "mills-36": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERSTRIKE HYPER WHITE/GREEN/BROKEN.WHITE 9105604",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerstrike-hyper-white-green-broken-white-9105604"
+    },
+    "mills-37": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERSTRIKE ZENITH M2 WHITE/OFF WHITE/BLACK 9106906",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerstrike-zenith-m2-white-off-white-black-9106906"
+    },
+    "mills-38": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX TYCOON M2 WHITE/JAVA.CYAN/ORANGE 9108403",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-tycoon-m2-white-java-cyan-orange-9108403"
+    },
+    "mills-39": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERSTRIKE R26 FLASH.YELLOW/BLACK 9109103",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerstrike-r26-flash-yellow-black-9109103"
+    },
+    "mills-40": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERSTRIKE ZENITH WINTER.WHITE/WHITE/GREEN 9104304",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerstrike-zenith-winter-white-white-green-9104304"
+    },
+    "mills-41": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX NERGETIC M3 FLASH.YELLOW/FRESH.ORANGE/BLACK 9107303",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-nergetic-m3-flash-yellow-fresh-orange-black-9107303"
+    },
+    "mills-42": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERPRO R26 FLASH.YELLOW/BLACK 9104603",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerpro-r26-flash-yellow-black-9104603"
+    },
+    "mills-43": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES TREXIMO ENERLITE M2 ALL.BLACK 9108705",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-treximo-enerlite-m2-all-black-9108705"
+    },
+    "mills-44": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERPRO ZENITH WHITE/BLACK 9104503",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerpro-zenith-white-black-9104503"
+    },
+    "mills-45": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERPRO ZENITH WHITE/OCEAN.BLUE/NEON.LIME 9104504",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerpro-zenith-white-ocean-blue-neon-lime-9104504"
+    },
+    "mills-46": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERSTRIKE FLY M2 WHITE/BLACK 9105203",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerstrike-fly-m2-white-black-9105204"
+    },
+    "mills-47": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES ENERMAX STREAM M2 FL ROSE.PINK/OFF.WHITE/VIOLET 9108303",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-wanita-women-running-shoes-enermax-stream-m2-fl-rose-pink-off-white-violet-9108303"
+    },
+    "mills-48": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES ENERMAX STREAM M2 FL MISTY.TEAL/OFF.WHITE/HOT.PINK 9108304",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-wanita-women-running-shoes-enermax-stream-m2-fl-misty-teal-off-white-hot-pink-9108304"
+    },
+    "mills-49": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERSTRIKE FLY M3 AQUA.BLUE/WHITE/FRESH.ORANGE 9108902",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enerstrike-fly-m3-aqua-blue-white-fresh-orange-9108902"
+    },
+    "mills-50": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERMAX NANOKNIT M2 BLACK/DK.GREY 9108109",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enermax-nanoknit-m2-black-dk-grey-9108109"
+    },
+    "mills-51": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES ENERCHARGE M2 RETRO BLUE/GLOW LIME/CYAN 9106606",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-enercharge-m2-retro-blue-glow-lime-cyan-9106606"
+    },
+    "mills-52": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI WANITA WOMEN RUNNING SHOES DYNAPLATE RUSH M2 FL COTTON PINK/FLARE PEACH/WHITE 9106706",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-wanita-women-running-shoes-dynaplate-rush-m2-fl-cotton-pink-flare-peach-white-9106706"
+    },
+    "mills-53": {
+      "brand": "mills",
+      "model": "MILLS SEPATU LARI RUNNING SHOES TREXIMO RUSHER WHITE / JAVA CYAN / BLACK 9109301",
+      "source": "https://mills.co.id/products/mills-sepatu-lari-running-shoes-treximo-rusher-white-java-cyan-black-9109301"
+    },
+    "ortuseight-0": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Off White Peach",
+      "source": "https://ortuseight.com/id/product/6356"
+    },
+    "ortuseight-1": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 W Flamingo Pink",
+      "source": "https://ortuseight.com/id/product/6018"
+    },
+    "ortuseight-2": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Dark navy Magenta",
+      "source": "https://ortuseight.com/id/product/6479"
+    },
+    "ortuseight-3": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Off White",
+      "source": "https://ortuseight.com/id/product/6548"
+    },
+    "ortuseight-4": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Sage Teal",
+      "source": "https://ortuseight.com/id/product/6050"
+    },
+    "ortuseight-5": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Electricity Navy",
+      "source": "https://ortuseight.com/id/product/6054"
+    },
+    "ortuseight-6": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 W Baby Blue Pink",
+      "source": "https://ortuseight.com/id/product/5973"
+    },
+    "ortuseight-7": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Sacramento Ortrange",
+      "source": "https://ortuseight.com/id/product/6306"
+    },
+    "ortuseight-8": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Mustard Sand",
+      "source": "https://ortuseight.com/id/product/5921"
+    },
+    "ortuseight-9": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 W Seafoam Green",
+      "source": "https://ortuseight.com/id/product/6234"
+    },
+    "ortuseight-10": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 White Magenta",
+      "source": "https://ortuseight.com/id/product/5917"
+    },
+    "ortuseight-11": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Vantablack",
+      "source": "https://ortuseight.com/id/product/6523"
+    },
+    "ortuseight-12": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST 3.0 Cloud Blue Lime",
+      "source": "https://ortuseight.com/id/product/6456"
+    },
+    "ortuseight-13": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERDRIVE 3.0 Sage Green Peach",
+      "source": "https://ortuseight.com/id/product/5476"
+    },
+    "ortuseight-14": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 3.1 Light Grey Ortrange",
+      "source": "https://ortuseight.com/id/product/2857"
+    },
+    "ortuseight-15": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 4.0 Off White Ice Blue",
+      "source": "https://ortuseight.com/id/product/6973"
+    },
+    "ortuseight-16": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 4.0 Electricity Navy",
+      "source": "https://ortuseight.com/id/product/5937"
+    },
+    "ortuseight-18": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 3.0 Light Grey Ortrange",
+      "source": "https://ortuseight.com/id/product/1955"
+    },
+    "ortuseight-19": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 4.0 Sky Blue",
+      "source": "https://ortuseight.com/id/product/6404"
+    },
+    "ortuseight-20": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 3.0 White Aqua",
+      "source": "https://ortuseight.com/id/product/4169"
+    },
+    "ortuseight-21": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFIT Electricity",
+      "source": "https://ortuseight.com/id/product/6436"
+    },
+    "ortuseight-22": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERSONIC 2.1  Sage Green",
+      "source": "https://ortuseight.com/id/product/6515"
+    },
+    "ortuseight-25": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST NEO Ortred Lime White",
+      "source": "https://ortuseight.com/id/product/637"
+    },
+    "ortuseight-27": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERDRIVE 2.2 All White",
+      "source": "https://ortuseight.com/id/product/2859"
+    },
+    "ortuseight-30": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 1.4 Black Cyan",
+      "source": "https://ortuseight.com/id/product/1954"
+    },
+    "ortuseight-31": {
+      "brand": "ortuseight",
+      "model": "Ortuseight AEROSWIFT Electricity",
+      "source": "https://ortuseight.com/id/product/6400"
+    },
+    "ortuseight-33": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 3.0  Castelion Green Neon",
+      "source": "https://ortuseight.com/id/product/1667"
+    },
+    "ortuseight-35": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 3.0  Scarlet Minion Yellow",
+      "source": "https://ortuseight.com/id/product/1781"
+    },
+    "ortuseight-36": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 2.2 Forestgreen Ortrange",
+      "source": "https://ortuseight.com/id/product/4377"
+    },
+    "ortuseight-37": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERSONIC 1.3 Black Gold",
+      "source": "https://ortuseight.com/id/product/1953"
+    },
+    "ortuseight-38": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 3.1 White Peach",
+      "source": "https://ortuseight.com/id/product/6352"
+    },
+    "ortuseight-42": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERDRIVE 1.2 Ortrange Black White",
+      "source": "https://ortuseight.com/id/product/634"
+    },
+    "ortuseight-44": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERDRIVE 2.2 All Black",
+      "source": "https://ortuseight.com/id/product/2858"
+    },
+    "ortuseight-46": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERBLAST ENCORE Navy",
+      "source": "https://ortuseight.com/id/product/1967"
+    },
+    "ortuseight-47": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 2.2 White Ortrange",
+      "source": "https://ortuseight.com/id/product/4378"
+    },
+    "ortuseight-48": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 1.3 Royal Blue Ortrange White",
+      "source": "https://ortuseight.com/id/product/639"
+    },
+    "ortuseight-50": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 2.0 Air Force Blue Ortred White",
+      "source": "https://ortuseight.com/id/product/844"
+    },
+    "ortuseight-51": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 3.1 Mantis Green Rose",
+      "source": "https://ortuseight.com/id/product/5877"
+    },
+    "ortuseight-52": {
+      "brand": "ortuseight",
+      "model": "Ortuseight RUNNING HYPERBLAST EVO Grey Ortred White",
+      "source": "https://ortuseight.com/id/product/587"
+    },
+    "ortuseight-54": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 4.0 Macchiato",
+      "source": "https://ortuseight.com/id/product/6965"
+    },
+    "ortuseight-56": {
+      "brand": "ortuseight",
+      "model": "Ortuseight AEROFLASH Ortus",
+      "source": "https://ortuseight.com/id/product/6552"
+    },
+    "ortuseight-58": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 4.0 White Teal Ortrange",
+      "source": "https://ortuseight.com/id/product/6483"
+    },
+    "ortuseight-60": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERFUSE 3.1 Bronze Ortrange",
+      "source": "https://ortuseight.com/id/product/6452"
+    },
+    "ortuseight-61": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 4.0 JR Aegon Blue Magenta",
+      "source": "https://ortuseight.com/id/product/6432"
+    },
+    "ortuseight-62": {
+      "brand": "ortuseight",
+      "model": "Ortuseight HYPERGLIDE 4.0 JR Sky Blue",
+      "source": "https://ortuseight.com/id/product/6424"
+    },
+    "ortuseight-63": {
+      "brand": "ortuseight",
+      "model": "Ortuseight SOLAR 2.0 peach",
+      "source": "https://ortuseight.com/id/product/6392"
+    },
+    "peg": {
+      "brand": "nike",
+      "model": "Nike Air Zoom Pegasus 40",
+      "source": "https://www.fit2run.com/products/nike-air-zoom-pegasus-40-mens"
+    },
+    "ultra": {
+      "brand": "adidas",
+      "model": "Adidas Ultraboost Light",
+      "source": "https://www.jimkiddsports.com.au/products/adidas-womens-ultraboost-light-hp9477"
+    },
+    "nitro": {
+      "brand": "puma",
+      "model": "Puma Velocity Nitro 3",
+      "source": "https://www.jimkiddsports.com.au/products/puma-mens-velocity-nitro-3-377748-17"
+    },
+    "gel": {
+      "brand": "asics",
+      "model": "Asics Gel Contend 9",
+      "source": "https://www.jimkiddsports.com.au/products/asics-mens-gel-contend-9-4e-width-1011b882-023"
+    },
+    "star": {
+      "brand": "nike",
+      "model": "Nike Star Runner 5",
+      "source": "https://www.nike.com/t/star-runner-5-big-kids-shoe-iR14PJwJ/HF7004-001"
+    },
+    "runfalcon": {
+      "brand": "adidas",
+      "model": "Adidas Runfalcon 3.0 K",
+      "source": "https://www.jimkiddsports.com.au/products/adidas-junior-runfalcon-3-0k-br-hp5845"
+    }
+  }
+}

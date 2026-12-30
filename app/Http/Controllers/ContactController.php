@@ -26,6 +26,6 @@ class ContactController extends Controller
 
         ContactMessage::create($data);
 
-        return back()->with('status', 'Pesanmu sudah terkirim ke tim Bumalo.ID! Kami akan segera menghubungimu.');
+        return back()->with('status', 'Pesanmu sudah terkirim ke tim Bumalo.id! Kami akan segera menghubungimu.');
     }
 }

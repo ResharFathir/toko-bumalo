@@ -1,7 +1,7 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Hubungi Kami | Bumalo.ID')
-@section('meta_description', 'Hubungi tim Bumalo.ID di Jl. Durian, Pekanbaru untuk konsultasi ukuran sepatu, info stok, atau status pesanan.')
+@section('title', 'Hubungi Kami | Bumalo.id')
+@section('meta_description', 'Hubungi tim Bumalo.id di Jl. Durian, Pekanbaru untuk konsultasi ukuran sepatu, info stok, atau status pesanan.')
 
 @section('content')
     <style>
@@ -30,7 +30,7 @@
     <section class="contact-hero">
         <div class="container">
             <div class="shop-page-heading mb-0">
-                <span class="eyebrow">Hubungi Bumalo.ID</span>
+                <span class="eyebrow">Hubungi Bumalo.id</span>
                 <h1>Ada pertanyaan? Tim kami siap membantu.</h1>
                 <p>Tanyakan ketersediaan ukuran, konsultasi model sepatu, atau kunjungi langsung toko kami di Pekanbaru.</p>
             </div>
@@ -74,25 +74,14 @@
                         <div class="contact-info-item">
                             <div class="contact-info-icon"><i class="fa fa-instagram"></i></div>
                             <div>
-                                <strong>Instagram & WhatsApp</strong>
-                                <span>@bumalo.id · Chat cepat via WhatsApp</span>
+                                <strong>Instagram</strong>
+                                <span>@bumalo.id</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <a href="https://wa.me/6281275001234" target="_blank" rel="noopener" class="shop-primary-button" style="background: #1f7a4c;">
-                            <i class="fa fa-whatsapp"></i> Chat Langsung via WhatsApp
-                        </a>
-                    </div>
-
                     <div class="contact-map">
-                        <iframe
-                            title="Lokasi Toko Bumalo.ID Pekanbaru"
-                            src="https://maps.google.com/maps?q=0.5166651,101.4324945&z=16&output=embed"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                        ></iframe>
+                        <a class="sheet" href="https://maps.google.com/maps?q=0.5166651,101.4324945" target="_blank" rel="noopener">Lihat lokasi di Google Maps ↗ (opsional)</a>
                     </div>
                 </div>
 
@@ -116,7 +105,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3 mb-md-0">
-                                <label class="contact-field">Nomor WhatsApp (Opsional)
+                                <label class="contact-field">Nomor telepon (Opsional)
                                     <input type="text" name="phone" value="{{ old('phone', auth()->user()?->phone) }}" placeholder="0812..." maxlength="25">
                                 </label>
                             </div>

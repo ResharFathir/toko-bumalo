@@ -166,6 +166,23 @@ class OrderControllerTest extends TestCase
             ->assertSee('type="hidden" name="payment_status" value="paid"', false);
     }
 
+    public function test_dashboard_queues_filter_orders_by_the_required_action(): void
+    {
+        $transfer = $this->createOrder(User::factory()->create());
+        $transfer->update(['payment_method' => 'manual_transfer', 'payment_proof' => 'payment-proofs/receipt.jpg']);
+        $refund = $this->createOrder(User::factory()->create());
+        $refund->update(['status' => 'cancelled', 'payment_status' => 'paid']);
+        $return = $this->createOrder(User::factory()->create());
+        $return->update(['status' => 'completed', 'payment_status' => 'paid', 'return_status' => 'Diajukan']);
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $this->get(route('admin.dashboard'))->assertOk()
+            ->assertViewHas('proofCount', 1)->assertViewHas('refundCount', 1)->assertViewHas('returnCount', 1);
+        foreach (['proof' => $transfer, 'refund' => $refund, 'return' => $return] as $queue => $order) {
+            $this->get(route('admin.orders.index', ['queue' => $queue]))->assertOk()
+                ->assertViewHas('orders', fn ($orders) => $orders->pluck('id')->all() === [$order->id]);
+        }
+    }
+
     private function createOrder(User $customer): Order
     {
         return Order::create([

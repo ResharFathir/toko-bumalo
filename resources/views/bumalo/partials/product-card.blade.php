@@ -14,6 +14,7 @@
             <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy">
         </a>
 
+        @if($product->isReferencePhoto())<small class="ref-sticker">Foto referensi</small>@endif
         <div class="bumalo-card-badges">
             @if ($product->stock < 1)
                 <span class="bumalo-badge out">Stok habis</span>

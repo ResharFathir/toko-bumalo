@@ -26,14 +26,14 @@ class ReviewController extends Controller
         $user = $request->user();
         $isVerifiedPurchase = OrderItem::query()
             ->where('product_id', $product->id)
-            ->whereHas('order', fn ($query) => $query->where('user_id', $user->id)->where('status', '!=', 'cancelled'))
+            ->whereHas('order', fn ($query) => $query->where('user_id', $user->id)->where('status', 'completed')->where('payment_status', 'paid'))
             ->exists();
 
         Review::updateOrCreate(
             ['product_id' => $product->id, 'user_id' => $user->id],
             [
                 'rating' => (int) $data['rating'],
-                'comment' => $data['comment'] ? trim($data['comment']) : null,
+                'comment' => ($data['comment'] ?? null) ? trim($data['comment']) : null,
                 'is_verified_purchase' => $isVerifiedPurchase,
             ],
         );

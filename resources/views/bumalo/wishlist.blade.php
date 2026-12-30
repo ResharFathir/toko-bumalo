@@ -1,6 +1,6 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Favorit Saya | Bumalo.ID')
+@section('title', 'Favorit Saya | Bumalo.id')
 
 @section('content')
     <main class="shop-page">

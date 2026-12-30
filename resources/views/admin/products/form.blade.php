@@ -33,7 +33,7 @@
         <div class="product-form-grid">
             <label class="product-field">Nama produk<input class="form-control admin-input" name="name" value="{{ old('name', $product->name) }}" maxlength="160" required></label>
             <label class="product-field">Brand<input class="form-control admin-input" name="brand" value="{{ old('brand', $product->brand) }}" maxlength="100" required></label>
-            <label class="product-field">Kategori<select class="form-control admin-input" name="category" required>@foreach (['Pria', 'Wanita', 'Anak-anak', 'Unisex'] as $category)<option value="{{ $category }}" @selected(old('category', $product->category) === $category)>{{ $category }}</option>@endforeach</select></label>
+            <label class="product-field">Kategori<input class="form-control admin-input" list="categories" name="category" maxlength="80" value="{{ old('category',$product->category) }}" required><datalist id="categories">@foreach(\App\Models\Product::distinct()->pluck('category')->merge(['Pria','Wanita','Anak-anak','Unisex'])->unique() as $category)<option value="{{ $category }}"></option>@endforeach</datalist></label>
             <label class="product-field">Harga (Rupiah)<input class="form-control admin-input" type="number" name="price" value="{{ old('price', $product->price) }}" min="0" step="1000" required></label>
             <label class="product-field">Harga sebelum diskon (opsional)<input class="form-control admin-input" type="number" name="compare_at_price" value="{{ old('compare_at_price', $product->compare_at_price) }}" min="0" step="1000"><span class="field-help">Isi lebih tinggi dari harga jual untuk menampilkan label diskon.</span></label>
             <div class="product-field field-wide">
@@ -60,6 +60,12 @@
                 </template>
             </div>
             <label class="product-field field-wide">Deskripsi<textarea class="form-control admin-textarea" name="description" maxlength="5000">{{ old('description', $product->description) }}</textarea></label>
+            @if($product->exists)
+                <div class="field-wide">
+                    <img class="product-thumb" style="width:120px;height:100px" src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+                    @if($product->isReferencePhoto())<p>Foto referensi · {{ $product->catalogPhoto()['model'] }}</p>@endif
+                </div>
+            @endif
             <label class="product-field field-wide">Foto produk<span class="field-help">JPG, PNG, atau WebP · maksimal 4 MB</span><input class="form-control admin-input" type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
             @if ($product->exists)<label class="product-field field-wide product-visible"><span><input class="form-check-input" type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active))> Tampilkan produk di katalog pelanggan</span></label>@endif
         </div>

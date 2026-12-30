@@ -1,6 +1,6 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Pesanan Saya | Bumalo.ID')
+@section('title', 'Pesanan Saya | Bumalo.id')
 
 @section('content')
     <style>
@@ -31,7 +31,7 @@
             <div class="shop-page-heading">
                 <span class="eyebrow">Akun Pelanggan</span>
                 <h1>Pesanan Saya</h1>
-                <p>Pantau status pengemasan, pengiriman, dan riwayat belanjamu di Bumalo.ID.</p>
+                <p>Pantau status pengemasan, pengiriman, dan riwayat belanjamu di Bumalo.id.</p>
             </div>
 
             @if (session('status'))
@@ -48,7 +48,7 @@
 
             @if ($orders->isEmpty())
                 <div class="customer-orders-empty">
-                    <i class="fa fa-shopping-bag fa-2x mb-3" style="color: var(--bumalo-accent);"></i>
+                    <i class="fa fa-shopping-cart fa-2x mb-3" style="color: var(--bumalo-accent);"></i>
                     <h2 class="h5 font-weight-bold">Belum ada pesanan</h2>
                     <p class="text-muted mb-4" style="font-size: 13.5px;">Produk yang kamu checkout akan tercatat rapi di sini.</p>
                     <a class="shop-primary-button" style="max-width: 220px;" href="{{ route('products') }}">Mulai Belanja</a>

@@ -1,7 +1,7 @@
 @extends('bumalo.layouts.app')
 
-@section('title', $search !== '' ? 'Hasil pencarian '.$search.' | Bumalo.ID' : 'Katalog Sepatu | Bumalo.ID')
-@section('meta_description', 'Cari sepatu berdasarkan nama, brand, kategori, ukuran, dan harga di katalog Bumalo.ID.')
+@section('title', $search !== '' ? 'Hasil pencarian '.$search.' | Bumalo.id' : 'Katalog Sepatu | Bumalo.id')
+@section('meta_description', 'Cari sepatu berdasarkan nama, brand, kategori, ukuran, dan harga di katalog Bumalo.id.')
 
 @section('content')
     <style>
@@ -127,7 +127,7 @@
 
     <section class="catalog-hero">
         <div class="container">
-            <span class="eyebrow">Koleksi Bumalo.ID</span>
+            <span class="eyebrow">Koleksi Bumalo.id</span>
             @if ($search !== '')
                 <h1>Hasil pencarian “{{ $search }}”</h1>
                 <p>Temukan sepatu yang sesuai dengan kata kunci dan filter pilihanmu.</p>
@@ -154,7 +154,7 @@
             <div class="catalog-category-pills">
                 <a href="{{ route('products', $preservedFilters) }}"
                    class="catalog-pill {{ $category === '' ? 'active' : '' }}">Semua</a>
-                @foreach (['Pria', 'Wanita', 'Anak-anak', 'Unisex'] as $catOption)
+                @foreach ($catalogCategories as $catOption)
                     <a href="{{ route('products', $preservedFilters + ['category' => $catOption]) }}"
                        class="catalog-pill {{ $category === $catOption ? 'active' : '' }}">{{ $catOption }}</a>
                 @endforeach
@@ -177,7 +177,7 @@
 
                     <select name="category" aria-label="Filter kategori">
                         <option value="">Semua Kategori</option>
-                        @foreach (['Pria', 'Wanita', 'Anak-anak', 'Unisex'] as $categoryOption)
+                        @foreach ($catalogCategories as $categoryOption)
                             <option value="{{ $categoryOption }}" @selected($category === $categoryOption)>{{ $categoryOption }}</option>
                         @endforeach
                     </select>

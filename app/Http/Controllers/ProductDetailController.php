@@ -13,6 +13,7 @@ class ProductDetailController extends Controller
     {
         abort_unless($product->is_active, 404);
 
+        $request->session()->put('recent', collect($request->session()->get('recent', []))->prepend($product->id)->unique()->take(8)->values()->all());
         $product->load(['sizeStocks', 'reviews' => fn ($query) => $query->with('user')->latest()]);
 
         $reviews = $product->reviews;
@@ -40,7 +41,7 @@ class ProductDetailController extends Controller
         $hasPurchased = $user
             ? OrderItem::query()
                 ->where('product_id', $product->id)
-                ->whereHas('order', fn ($query) => $query->where('user_id', $user->id)->where('status', '!=', 'cancelled'))
+                ->whereHas('order', fn ($query) => $query->where('user_id', $user->id)->where('status', 'completed')->where('payment_status', 'paid'))
                 ->exists()
             : false;
 

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Product;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
@@ -24,12 +25,13 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFour();
 
-        View::composer('bumalo.*', function ($view): void {
+        View::composer('bumalo.layouts.app', function ($view): void {
             $wishlistCount = Auth::check()
                 ? Auth::user()->wishlists()->whereHas('product', fn ($q) => $q->where('is_active', true))->count()
                 : 0;
 
             $view->with('wishlistCount', $wishlistCount);
+            $view->with('storeCategories', Product::where('is_active', true)->distinct()->orderBy('category')->pluck('category'));
         });
     }
 }

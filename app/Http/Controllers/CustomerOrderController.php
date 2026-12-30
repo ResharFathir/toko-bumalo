@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Models\Product;
 use App\Services\ShippingService;
+use App\Services\Store;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -61,12 +61,18 @@ class CustomerOrderController extends Controller
             'payment_proof.max' => 'Ukuran gambar maksimal 4 MB.',
         ]);
 
-        if ($order->payment_proof !== null && str_starts_with($order->payment_proof, 'payment-proofs/')) {
-            Storage::disk('public')->delete($order->payment_proof);
-        }
-
-        $path = $request->file('payment_proof')->store('payment-proofs', 'public');
-        $order->update(['payment_proof' => $path]);
+        DB::transaction(function () use ($order, $request) {
+            $locked = Order::lockForUpdate()->findOrFail($order->id);
+            abort_unless($locked->status === 'pending' && $locked->payment_status === 'pending', 422);
+            $path = $request->file('payment_proof')->store('payment-proofs', 'local');
+            abort_unless($path, 500);
+            $old = $locked->payment_proof;
+            $locked->update(['payment_proof' => $path, 'proof_note' => null]);
+            Store::log('Bukti transfer diterima untuk ditinjau.', $locked);
+            if ($old && str_starts_with($old, 'payment-proofs/')) {
+                DB::afterCommit(fn () => Storage::disk('local')->delete($old));
+            }
+        });
 
         return back()->with('status', 'Bukti transfer berhasil diunggah. Admin akan segera memverifikasi pembayaranmu.');
     }
@@ -82,36 +88,9 @@ class CustomerOrderController extends Controller
                 return false;
             }
 
-            foreach ($lockedOrder->items as $item) {
-                if ($item->product_id === null) {
-                    continue;
-                }
-
-                $product = Product::query()->lockForUpdate()->find($item->product_id);
-
-                if (! $product) {
-                    continue;
-                }
-
-                $product->ensureSizeStocksExist();
-                $sizeStock = $product->sizeStocks()->where('size', $item->size)->first();
-
-                if (! $sizeStock) {
-                    $sizeStock = $product->sizeStocks()->create(['size' => $item->size, 'stock' => 0]);
-                    $sizes = $product->sizes ?? [];
-                    $sizes[] = $item->size;
-                    $product->sizes = array_values(array_unique($sizes));
-                    $product->save();
-                }
-
-                $sizeStock->increment('stock', $item->quantity);
-                $product->increment('stock', $item->quantity);
-            }
-
-            $lockedOrder->update([
-                'status' => 'cancelled',
-                'payment_status' => $lockedOrder->payment_status === 'paid' ? 'refunded' : $lockedOrder->payment_status,
-            ]);
+            Store::release($lockedOrder);
+            $lockedOrder->update(['status' => 'cancelled']);
+            Store::log('Pesanan dibatalkan. Stok dikembalikan.', $lockedOrder);
 
             return true;
         });

@@ -1,6 +1,6 @@
 @extends('bumalo.layouts.app')
 
-@section('title', 'Keranjang Belanja | Bumalo.ID')
+@section('title', 'Keranjang Belanja | Bumalo.id')
 
 @section('content')
     <style>
@@ -71,9 +71,9 @@
 
             @if ($items === [])
                 <div class="cart-empty">
-                    <i class="fa fa-shopping-bag fa-2x mb-3" style="color: var(--bumalo-accent);" aria-hidden="true"></i>
+                    <i class="fa fa-shopping-cart fa-2x mb-3" style="color: var(--bumalo-accent);" aria-hidden="true"></i>
                     <h2 class="h4 font-weight-bold mb-2">Keranjangmu masih kosong</h2>
-                    <p class="text-muted mb-4" style="font-size: 14px;">Jelajahi koleksi Bumalo.ID dan temukan sepatu olahraga favoritmu.</p>
+                    <p class="text-muted mb-4" style="font-size: 14px;">Jelajahi koleksi Bumalo.id dan temukan sepatu olahraga favoritmu.</p>
                     <a class="shop-primary-button" style="max-width: 240px;" href="{{ route('products') }}">Jelajahi Produk</a>
                 </div>
             @else
@@ -86,6 +86,7 @@
                                 </a>
                                 <div>
                                     <h2><a href="{{ route('products.show', $item['product']) }}">{{ $item['product']->name }}</a></h2>
+                                    @if($item['product']->isReferencePhoto())<small>Foto referensi</small>@endif
                                     <p class="cart-item-meta">{{ $item['product']->brand }} · Ukuran {{ $item['size'] }} · {{ $item['stock'] }} tersedia</p>
                                     <span class="cart-item-price">Rp {{ number_format((float) $item['line_total'], 0, ',', '.') }}</span>
                                     @if (! $item['available'])

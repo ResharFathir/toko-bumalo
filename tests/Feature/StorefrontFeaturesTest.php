@@ -125,7 +125,7 @@ class StorefrontFeaturesTest extends TestCase
         $this->assertEquals('08123456789', $customer->fresh()->phone);
 
         // Customer uploads manual transfer payment proof
-        Storage::fake('public');
+        Storage::fake('local');
         $this->actingAs($customer)
             ->post(route('orders.payment-proof', $order), [
                 'payment_proof' => UploadedFile::fake()->image('bukti.jpg'),
@@ -133,13 +133,14 @@ class StorefrontFeaturesTest extends TestCase
             ->assertRedirect();
 
         $this->assertNotNull($order->fresh()->payment_proof);
-        Storage::disk('public')->assertExists($order->fresh()->payment_proof);
+        Storage::disk('local')->assertExists($order->fresh()->payment_proof);
 
         // Customer cancels pending order and stock is restored
         $this->actingAs($customer)
             ->post(route('orders.cancel', $order))
             ->assertRedirect();
 
+        $this->assertEquals(0, $voucher->fresh()->used_count);
         $this->assertEquals('cancelled', $order->fresh()->status);
         $this->assertEquals(5, $product->fresh()->stock);
         $this->assertEquals(5, $product->fresh()->availableStockForSize('41'));

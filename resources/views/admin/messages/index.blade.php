@@ -4,9 +4,13 @@
 @section('heading', 'Pesan pelanggan')
 
 @section('content')
+    <div class="rail">
+        <a href="{{ route('admin.messages.index') }}">Semua pesan</a>
+        <a href="{{ route('admin.messages.index',['unread'=>1]) }}">Belum dibaca</a>
+    </div>
     <div class="admin-page-head">
         <div>
-            <h2>Kotak masuk pelanggan</h2>
+            <h2>{{ request()->boolean('unread')?'Pesan belum dibaca':'Kotak masuk pelanggan' }}</h2>
             <p>Pertanyaan dan masukan yang dikirim dari halaman Kontak.</p>
         </div>
     </div>

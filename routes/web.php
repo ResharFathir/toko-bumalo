@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HomeSlideController as AdminHomeSlideController;
+use App\Http\Controllers\Admin\OperationsController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StockAlertController as AdminStockAlertController;
@@ -14,10 +15,12 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MemberController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProductComparisonController;
 use App\Http\Controllers\ProductDetailController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecoveryController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\StockAlertController;
 use App\Http\Controllers\WishlistController;
@@ -118,3 +121,26 @@ Route::get('/accessories', function () {
 Route::get('/product-detail', function () {
     return redirect()->route('products');
 })->name('product.detail');
+
+Route::view('/bantuan', 'bumalo.help')->name('help');
+Route::get('/promo', [MemberController::class, 'promo'])->name('promo');
+Route::middleware('auth')->group(function () {
+    Route::get('/akun', [MemberController::class, 'account'])->name('account');
+    Route::post('/alamat', [MemberController::class, 'address'])->name('address');
+    Route::delete('/alamat/{id}', [MemberController::class, 'remove'])->name('address.remove');
+    Route::get('/orders/{order}/proof', [MemberController::class, 'proof'])->name('proof');
+    Route::get('/orders/{order}/invoice', [MemberController::class, 'invoice'])->name('invoice');
+    Route::post('/orders/{order}/action', [MemberController::class, 'action'])->name('member.action');
+});
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('operasional/{page}', [OperationsController::class, 'index'])->name('ops');
+    Route::post('pengaturan', [OperationsController::class, 'settings'])->name('settings');
+    Route::post('pelanggan/{user}', [OperationsController::class, 'block'])->name('block');
+    Route::post('pesanan/{order}', [OperationsController::class, 'resolve'])->name('resolve');
+    Route::delete('ulasan/{review}', [OperationsController::class, 'moderate'])->name('moderate');
+    Route::post('katalog', [OperationsController::class, 'rename'])->name('rename');
+});
+
+Route::post('/admin/pemulihan/{user}', [RecoveryController::class, 'issue'])->middleware(['auth', 'admin', 'throttle:10,1'])->name('admin.recovery');
+Route::view('/pemulihan', 'auth.recovery')->name('recovery');
+Route::post('/pemulihan', [RecoveryController::class, 'reset'])->middleware('throttle:6,1')->name('recovery.reset');

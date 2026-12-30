@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
+use App\Services\Store;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -100,6 +101,8 @@ class ProductController extends Controller
         }
 
         DB::transaction(function () use ($product, $data, $sizeStocks): void {
+            $product = Product::lockForUpdate()->findOrFail($product->id);
+            Store::log('Stok '.$product->name.' • '.$product->stock.' → '.$data['stock']);
             $product->update($data);
             $product->sizeStocks()->delete();
             $product->sizeStocks()->createMany($sizeStocks);
