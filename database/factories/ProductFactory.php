@@ -10,6 +10,11 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ProductFactory extends Factory
 {
+    public static function catalogName(string $brand, string $category, int $number): string
+    {
+        return sprintf('%s Sneakers %s %03d', $brand, $category === 'Anak-anak' ? 'Anak' : $category, $number);
+    }
+
     /**
      * Define the model's default state.
      *
@@ -26,9 +31,9 @@ class ProductFactory extends Factory
         $price = fake()->numberBetween(300000, 1800000);
 
         return [
-            'name' => fake()->words(3, true),
             'brand' => fake()->randomElement(['Nike', 'Adidas', 'Puma', 'Asics', 'New Balance', 'Mills', 'Ortuseight']),
             'category' => $category,
+            'name' => fn (array $attributes) => self::catalogName($attributes['brand'], $attributes['category'], fake()->unique()->numberBetween(1000, 99999)),
             'price' => $price,
             'compare_at_price' => fake()->boolean(25) ? $price + fake()->numberBetween(10000, 500000) : null,
             'stock' => fake()->numberBetween(0, 50),

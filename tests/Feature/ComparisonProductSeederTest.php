@@ -4,12 +4,24 @@ namespace Tests\Feature;
 
 use App\Models\Product;
 use Database\Seeders\ComparisonProductSeeder;
+use Database\Seeders\ProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ComparisonProductSeederTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_catalog_names_are_unique_and_match_the_product_category(): void
+    {
+        $this->seed(ProductSeeder::class);
+        $this->assertSame(100, Product::distinct()->count('name'));
+        $this->assertDatabaseHas('products', ['name' => 'Nike Air Zoom Pegasus 40']);
+        foreach (Product::where('id', '>', 8)->get() as $product) {
+            $category = $product->category === 'Anak-anak' ? 'Anak' : $product->category;
+            $this->assertSame(sprintf('%s Sneakers %s %03d', $product->brand, $category, $product->id), $product->name);
+        }
+    }
 
     public function test_seeder_adds_200_named_products_and_renames_legacy_records_without_duplicates(): void
     {

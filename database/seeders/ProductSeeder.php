@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Product;
 use App\Services\CatalogDescriptions;
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Seeder;
 
 class ProductSeeder extends Seeder
@@ -45,7 +46,11 @@ class ProductSeeder extends Seeder
             ->create();
 
         foreach ($additionalProducts as $product) {
-            $product->update(['description' => CatalogDescriptions::forProduct($product->name, $product->brand, $product->category, $product->id)]);
+            $name = ProductFactory::catalogName($product->brand, $product->category, $product->id);
+            $product->update([
+                'name' => $name,
+                'description' => CatalogDescriptions::forProduct($name, $product->brand, $product->category, $product->id),
+            ]);
             $stockPerSize = intdiv($product->stock, count($product->sizes));
             $remainingStock = $product->stock % count($product->sizes);
             $sizeStocks = [];
