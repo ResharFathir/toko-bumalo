@@ -6,6 +6,7 @@ use App\Models\HomeSlide;
 use App\Models\Product;
 use App\Models\Voucher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -30,11 +31,15 @@ class HomeController extends Controller
             ->take(8)
             ->get();
 
-        $categoryCounts = Product::query()
-            ->where('is_active', true)
-            ->selectRaw('category, COUNT(*) as total')
-            ->groupBy('category')
-            ->pluck('total', 'category');
+        $campaigns = DB::table('banners')->where('active', true)
+            ->where(fn ($q) => $q->whereNull('starts_at')->orWhere('starts_at', '<=', now()))
+            ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()))
+            ->orderBy('position')->orderBy('id')->get();
+
+        $selection = Product::where('is_active', true)->where('stock', '>', 0)->with('sizeStocks')->limit(4);
+        $best = (clone $selection)->joinSub(Product::sales(), 'sales', 'sales.product_id', '=', 'products.id')
+            ->select('products.*', 'sales.sold')->where('sales.sold', '>', 0)->orderByDesc('sales.sold')->orderBy('products.id')->get();
+        $deals = (clone $selection)->whereRaw(Product::FLASH_SQL, [now(), now()])->orderBy('flash_end')->get();
 
         $brands = Product::query()
             ->where('is_active', true)
@@ -62,8 +67,8 @@ class HomeController extends Controller
             'recent' => Product::whereIn('id', $request->session()->get('recent', []))->where('is_active', true)->get()->sortBy(fn ($p) => array_search($p->id, $request->session()->get('recent', [])))->take(4),
             'homeSlides' => $homeSlides,
             'featuredProducts' => $featuredProducts,
-            'productCount' => Product::where('is_active', true)->count(),
-            'categoryCounts' => $categoryCounts,
+            'campaigns' => $campaigns, 'best' => $best, 'deals' => $deals,
+            'sports' => Product::where('is_active', true)->whereNotNull('sport')->distinct()->pluck('sport')->all(),
             'brands' => $brands,
             'activeVoucher' => $activeVoucher,
             'wishlistedIds' => $wishlistedIds,

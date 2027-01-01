@@ -5,16 +5,16 @@
     $comparisonIsFull = is_array($comparisonIds) && count($comparisonIds) >= 4;
     $avgRating = $product->reviews_avg_rating ? round((float) $product->reviews_avg_rating, 1) : null;
     $reviewCount = (int) ($product->reviews_count ?? 0);
-    $sizes = collect($product->sizes ?? []);
+    $sizes = collect($product->availableSizes());
 @endphp
 
 <article class="bumalo-card" data-wishlist-card>
     <div class="bumalo-card-media">
         <a href="{{ route('products.show', $product) }}" class="d-block h-100">
-            <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy">
+            <img src="{{ $product->imageUrl() }}" alt="{{ $product->displayName() }}" loading="lazy">
         </a>
 
-        @if($product->isReferencePhoto())<small class="ref-sticker">Foto referensi</small>@endif
+        <button type="button" class="quick-open" data-preview="{{ route('products.preview',$product) }}" data-id="{{ $product->id }}" aria-label="Lihat cepat {{ $product->displayName() }}"><i class="fa fa-eye" aria-hidden="true"></i><span> Lihat cepat</span></button>
         <div class="bumalo-card-badges">
             @if ($product->stock < 1)
                 <span class="bumalo-badge out">Stok habis</span>
@@ -32,7 +32,7 @@
                 data-wishlist-toggle
                 data-wishlist-url="{{ route('wishlist.toggle', $product) }}"
                 @if (! empty($removeCardOnUnwishlist)) data-wishlist-remove-card="true" @endif
-                aria-label="Simpan {{ $product->name }} ke favorit"
+                aria-label="Simpan {{ $product->displayName() }} ke favorit"
                 title="Simpan ke favorit"
             >
                 <i class="fa {{ $isWishlisted ? 'fa-heart' : 'fa-heart-o' }}" aria-hidden="true"></i>
@@ -45,6 +45,8 @@
     </div>
 
     <div class="bumalo-card-body">
+        @if($product->flashActive())<span class="sale-time" data-deadline="{{ $product->flash_end->timestamp }}">Flash Sale</span>@endif
+        @if(isset($product->sold))<small>{{ $product->sold }} pasang terjual</small>@endif
         <div class="bumalo-card-top">
             <span class="bumalo-card-brand">{{ $product->brand }}</span>
             @if ($reviewCount > 0)
@@ -56,7 +58,7 @@
         </div>
 
         <h3 class="bumalo-card-title">
-            <a href="{{ route('products.show', $product) }}">{{ $product->name }}</a>
+            <a href="{{ route('products.show', $product) }}">{{ $product->displayName() }}</a>
         </h3>
 
         @if ($sizes->isNotEmpty())
@@ -72,9 +74,9 @@
 
         <div class="bumalo-card-footer">
             <span class="bumalo-card-price">
-                Rp {{ number_format((float) $product->price, 0, ',', '.') }}
+                Rp {{ number_format((float) $product->sellingPrice(), 0, ',', '.') }}
                 @if ($product->isDiscounted())
-                    <span class="bumalo-card-original-price">Rp {{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</span>
+                    <span class="bumalo-card-original-price">Rp {{ number_format((float) $product->originalPrice(), 0, ',', '.') }}</span>
                     <span class="bumalo-card-discount">-{{ $product->discountPercentage() }}%</span>
                 @endif
             </span>

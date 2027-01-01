@@ -63,7 +63,6 @@
                                         <a href="{{ route('products.show', $product) }}">
                                             <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy" style="width: 100%; max-height: 150px; object-fit: contain; border-radius: 10px;">
                                             <span class="d-block mt-2 text-dark">{{ $product->name }}</span>
-                                            @if($product->isReferencePhoto())<small>Foto referensi</small>@endif
                                         </a>
                                         <form method="POST" action="{{ route('comparison.destroy', $product) }}" class="mt-2">
                                             @csrf
@@ -91,12 +90,12 @@
                                 <th scope="row">Harga</th>
                                 @foreach ($products as $product)
                                     <td>
-                                        <strong class="text-danger">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</strong>
-                                        @if ($lowestPrice !== null && (float) $product->price === $lowestPrice)
+                                        <strong class="text-danger">Rp {{ number_format((float) $product->sellingPrice(), 0, ',', '.') }}</strong>
+                                        @if ($lowestPrice !== null && (float) $product->sellingPrice() === $lowestPrice)
                                             <span class="d-block badge badge-success mt-1">Harga termurah</span>
                                         @endif
                                         @if ($product->isDiscounted())
-                                            <span class="d-block text-muted"><del>Rp {{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</del></span>
+                                            <span class="d-block text-muted"><del>Rp {{ number_format((float) $product->originalPrice(), 0, ',', '.') }}</del></span>
                                             <span class="badge badge-danger">Diskon {{ $product->discountPercentage() }}%</span>
                                         @endif
                                     </td>

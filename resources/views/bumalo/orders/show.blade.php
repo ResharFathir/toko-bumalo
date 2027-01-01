@@ -34,8 +34,14 @@
         .order-detail-total { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 15px; border-top: 1px solid var(--bumalo-border); font-size: 16px; font-weight: 800; }
         .order-info-box { padding: 14px; border-radius: 12px; background: var(--bumalo-paper); font-size: 12.5px; line-height: 1.7; color: #4a453f; }
         .payment-proof-thumb { max-width: 100%; max-height: 240px; border-radius: 10px; border: 1px solid var(--bumalo-border); object-fit: contain; }
-        @media (max-width: 991px) { .order-detail-layout { grid-template-columns: 1fr; } }
-        @media (max-width: 575px) { .order-tracker { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 991px) { .order-detail-layout { grid-template-columns: minmax(0,1fr); } }
+        @media (max-width: 575px) {
+            .order-tracker { grid-template-columns:repeat(2,minmax(0,1fr)); padding:16px; }
+            .order-detail-card { padding:16px; }
+            .order-detail-head,.order-detail-line,.order-detail-total { flex-wrap:wrap; gap:8px; }
+            .order-detail-line .font-weight-bold { margin-left:auto; }
+            .shop-page .shop-page-heading h1 { font-size:clamp(21px,6.5vw,32px); overflow-wrap:anywhere; }
+         }
     </style>
 
     <main class="shop-page">
@@ -44,10 +50,7 @@
                 <div class="shop-page-heading mb-0">
                     <span class="eyebrow">Rincian Pesanan</span>
                     <h1>{{ $order->order_number }}</h1>
-                    <p>Dibuat {{ $order->created_at->format('d M Y, H:i') }}</p>
-                </div>
-                <div class="d-flex flex-wrap no-print" style="gap: 10px;">
-                    <button type="button" onclick="window.print()" class="nav-pill-btn"><i class="fa fa-print"></i> Cetak Struk</button>
+                    <p>Dibuat {{ $order->created_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</p>
                 </div>
             </div>
 
@@ -61,7 +64,7 @@
 
             @if ($order->status !== 'cancelled')
                 <div class="order-tracker" aria-label="Status progres pesanan">
-                    @foreach ([1 => 'Menunggu Konfirmasi', 2 => 'Sedang Diproses', 3 => 'Dalam Pengiriman', 4 => 'Pesanan Selesai'] as $stepNum => $stepLabel)
+                    @foreach ([1 => 'Menunggu Konfirmasi', 2 => 'Sedang Diproses', 3 => $order->shipping_method === 'pickup' ? 'Siap Diambil' : 'Dalam Pengiriman', 4 => 'Pesanan Selesai'] as $stepNum => $stepLabel)
                         <div class="tracker-step {{ $currentStep > $stepNum ? 'is-done' : ($currentStep === $stepNum ? 'is-current' : '') }}">
                             <div class="tracker-dot">
                                 @if ($currentStep > $stepNum)
@@ -80,7 +83,7 @@
                 <section class="order-detail-card">
                     <div class="order-detail-head">
                         <div>
-                            <strong style="font-size: 16px;">Daftar Item Sepatu</strong>
+                            <strong style="font-size: 16px;">Rincian produk</strong>
                             <div class="text-muted" style="font-size: 12.5px;">{{ $order->items->sum('quantity') }} pasang sepatu</div>
                         </div>
                         <span class="customer-order-status status-{{ $order->status }}">{{ $order->statusLabel() }}</span>
@@ -88,9 +91,12 @@
 
                     @foreach ($order->items as $item)
                         <div class="order-detail-line">
-                            <div>
-                                <strong>{{ $item->product_name }}</strong><br>
-                                <small class="text-muted">{{ $item->brand }} · Ukuran {{ $item->size }} · {{ $item->quantity }} × Rp {{ number_format((float) $item->unit_price, 0, ',', '.') }}</small>
+                            <div class="order-product">
+                                @if($item->product)
+                                    <img src="{{ $item->product->imageUrl() }}" alt="" width="76" height="76">
+                                @endif
+                                <div><strong>{{ $item->product_name }}</strong><br>
+                                <small class="text-muted">{{ $item->brand }} · Ukuran {{ $item->size }} · {{ $item->quantity }} × Rp {{ number_format((float) $item->unit_price, 0, ',', '.') }}</small></div>
                             </div>
                             <span class="font-weight-bold">Rp {{ number_format((float) $item->line_total, 0, ',', '.') }}</span>
                         </div>
@@ -115,12 +121,18 @@
                         <span style="color: var(--bumalo-accent);">Rp {{ number_format($order->grandTotal(), 0, ',', '.') }}</span>
                     </div>
 
+                    @if($order->payment_method==='midtrans' && $order->status==='pending' && $order->payment_status==='pending')
+                        <div class="rail">
+                            <form method="post" action="{{ route('payments.start',$order) }}">@csrf<button>Bayar via Midtrans {{ config('services.midtrans.production')?'':'(sandbox)' }}</button></form>
+                            <form method="post" action="{{ route('payments.check',$order) }}">@csrf<button>Cek pembayaran</button></form>
+                        </div>
+                    @endif
                     @if ($order->payment_method === 'manual_transfer' && $order->status !== 'cancelled')
                         <div class="mt-4 pt-4 border-top no-print">
                             <h3 class="h6 font-weight-bold mb-2">Pembayaran Transfer Bank Manual</h3>
                             <div class="order-info-box mb-3">
-                                Nominal simulasi <strong>Rp {{ number_format($order->grandTotal(), 0, ',', '.') }}</strong><br>
-                                <strong>Simulasi · {{ $order->bank_details ?? 'Bank demo' }} · Jangan transfer uang asli</strong>
+                                Nominal transfer <strong>Rp {{ number_format($order->grandTotal(), 0, ',', '.') }}</strong><br>
+                                <strong>{{ $order->bank_details ?? 'Bank demo' }} @if(config('services.store_demo') || str_contains(strtolower($order->bank_details ?? 'demo'),'demo')) · Simulasi, jangan transfer uang asli @endif</strong>
                             </div>
 
                             @if ($order->payment_proof)
@@ -149,7 +161,7 @@
                 </section>
 
                 <aside class="order-detail-card">
-                    <h2>Pengiriman & Pembayaran</h2>
+                    <h2>{{ $order->shipping_method === 'pickup' ? 'Pengambilan' : 'Pengiriman' }} & Pembayaran</h2>
                     <div class="order-info-box mb-3">
                         <strong>{{ $order->customer_name }}</strong><br>
                         {{ $order->phone }}<br>
@@ -173,7 +185,7 @@
                         @if ($order->tracking_url)
                             <a href="{{ $order->tracking_url }}" target="_blank" rel="noopener noreferrer">Lacak paket</a><br>
                         @endif
-                        <strong>Pembayaran:</strong> {{ $order->payment_method === 'cod' ? 'Bayar di Tempat / Ambil di Toko (COD)' : ($order->payment_method==='demo'?'Simulasi':'Transfer Bank Manual') }}<br>
+                        <strong>Pembayaran:</strong> {{ $order->payment_method === 'cod' ? 'Bayar di Tempat / Ambil di Toko (COD)' : ($order->payment_method==='midtrans'?'Midtrans':($order->payment_method==='demo'?'Simulasi':'Transfer Bank Manual')) }}<br>
                         <strong>Status Bayar:</strong> {{ $order->paymentStatusLabel() }}
                     </div>
 

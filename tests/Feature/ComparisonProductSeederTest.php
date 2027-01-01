@@ -23,6 +23,9 @@ class ComparisonProductSeederTest extends TestCase
         $this->assertSame($legacyProduct->id, Product::query()->where('name', 'Asics Swift Runner 05')->value('id'));
 
         $firstDemoProduct = Product::query()->where('name', 'Nike Air Zoom Pulse 01')->firstOrFail();
+        $this->assertStringContainsString($firstDemoProduct->name, $firstDemoProduct->description);
+        $this->assertSame(0, Product::where('description', 'like', 'Produk contoh%')->count());
+        $this->assertSame(200, Product::where('name', '!=', 'Produk Toko yang Sudah Ada')->distinct()->count('description'));
         $this->assertDatabaseHas('product_sizes', [
             'product_id' => $firstDemoProduct->id,
             'size' => '39',

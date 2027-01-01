@@ -28,7 +28,8 @@ class StockAlertController extends Controller
             return back()->withErrors(['size' => 'Ukuran ini sudah tersedia, silakan pesan langsung.'])->withInput();
         }
 
-        $product->stockAlerts()->create([
+        $product->stockAlerts()->firstOrCreate([
+            'notified_at' => null,
             'size' => $data['size'],
             'email' => $data['email'],
         ]);

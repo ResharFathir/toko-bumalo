@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -30,7 +31,7 @@ class MemberController extends Controller
                 ->with('product.sizeStocks')->latest('id')->get()->unique(fn ($alert) => $alert->product_id.'-'.$alert->size),
             'addresses' => DB::table('addresses')->where('user_id', $user->id)->get(),
             'events' => DB::table('store_events')->join('orders', 'orders.id', '=', 'store_events.order_id')->where('store_events.user_id', $user->id)->select('store_events.*', 'orders.order_number')->latest('store_events.id')->paginate(10),
-            'spent' => $user->orders()->where('status', 'completed')->where('payment_status', 'paid')->sum('total'),
+            'spent' => $user->orders()->where('status', 'completed')->where('payment_status', 'paid')->sum(DB::raw('total - '.Order::REFUND_SQL)),
         ]);
     }
 
@@ -75,7 +76,7 @@ class MemberController extends Controller
     public function action(Request $request, Order $order): RedirectResponse
     {
         abort_unless($request->user()->id === $order->user_id, 404);
-        $data = $request->validate(['action' => 'required|in:repeat,return,receive,simulate', 'reason' => 'required_if:action,return|nullable|string|max:240']);
+        $data = $request->validate(['action' => 'required|in:repeat,return,receive,simulate', 'quantities' => 'sometimes|array', 'quantities.*' => 'integer|min:0', 'reason' => 'required_if:action,return|nullable|string|max:240']);
         if ($data['action'] === 'repeat') {
             $cart = $request->session()->get('cart', []);
             $added = 0;
@@ -103,10 +104,26 @@ class MemberController extends Controller
             $o = Order::lockForUpdate()->findOrFail($order->id);
             if ($data['action'] === 'return') {
                 abort_unless($o->status === 'completed' && $o->payment_status === 'paid' && ! $o->return_status, 422);
-                $o->update(['return_status' => 'Diajukan', 'return_reason' => $data['reason']]);
+                $items = $o->items()->lockForUpdate()->get();
+                $quantities = $data['quantities'] ?? $items->pluck('quantity', 'id')->all();
+                if (array_diff(array_keys($quantities), $items->modelKeys()) || ! array_sum($quantities)) {
+                    throw ValidationException::withMessages(['order' => 'Pilih barang yang akan dikembalikan.']);
+                }
+                $gross = 0;
+                foreach ($items as $item) {
+                    $qty = (int) ($quantities[$item->id] ?? 0);
+                    if ($qty > $item->quantity) {
+                        throw ValidationException::withMessages(['order' => 'Jumlah retur melebihi jumlah pembelian.']);
+                    }
+                    $item->update(['return_qty' => $qty]);
+                    $gross += $qty * (float) $item->unit_price;
+                }
+                $full = array_sum($quantities) === $items->sum('quantity');
+                $refund = $full ? $o->grandTotal() : round($gross * max(0, 1 - $o->discount_amount / max(1, (float) $o->subtotal)));
+                $o->update(['return_amount' => $refund, 'return_status' => 'Diajukan', 'return_reason' => $data['reason']]);
                 Store::log('Pengajuan retur diterima admin.', $o);
             } elseif ($data['action'] === 'simulate') {
-                abort_unless($o->payment_method === 'demo' && $o->status === 'pending' && $o->payment_status === 'pending', 422);
+                abort_unless(config('services.store_demo') && ! app()->isProduction() && $o->payment_method === 'demo' && $o->status === 'pending' && $o->payment_status === 'pending', 422);
                 $o->update(['payment_status' => 'paid']);
                 Store::log('Pembayaran simulasi berhasil. Tidak ada dana yang dipindahkan.', $o);
             } else {

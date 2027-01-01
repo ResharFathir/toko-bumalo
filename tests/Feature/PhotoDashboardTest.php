@@ -18,8 +18,8 @@ class PhotoDashboardTest extends TestCase
         $this->assertStringEndsWith('/assets/shoes/peg.webp', $product->imageUrl());
         $product->update(['name' => 'Nike Street Runner 05']);
         $this->assertTrue($product->isReferencePhoto());
-        $this->get(route('products.show', $product))->assertOk()->assertSee('Foto referensi')->assertSee($product->catalogPhoto()['model']);
-        $this->get(route('products'))->assertOk()->assertSee('Foto referensi');
+        $this->get(route('products.show', $product))->assertOk()->assertDontSee('Foto referensi')->assertDontSee('Sumber foto')->assertSee($product->imageUrl());
+        $this->get(route('products'))->assertOk()->assertDontSee('Foto referensi')->assertSee($product->imageUrl());
         $product->update(['image' => 'products/milik-toko.jpg']);
         $this->assertFalse($product->isReferencePhoto());
         $this->assertStringEndsWith('/storage/products/milik-toko.jpg', $product->imageUrl());

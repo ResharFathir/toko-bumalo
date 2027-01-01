@@ -2,7 +2,7 @@
 @section('content')
 <main class="container studio">
 <small>HEMAT BELANJA</small><h1>Promo & voucher</h1>
-<div class="rail"><a href="{{ route('products',['discounted'=>1]) }}">Lihat sepatu diskon →</a></div>
+<div class="rail"><a href="{{ route('products',['flash'=>1]) }}">Flash Sale →</a><a href="{{ route('products',['discounted'=>1]) }}">Lihat sepatu diskon →</a></div>
 <div class="row">
 @forelse($vouchers as $v)
 <section class="col-md-6"><div class="sheet">

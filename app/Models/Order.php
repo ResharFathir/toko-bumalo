@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'due_at', 'proof_note', 'return_status', 'return_reason', 'bank_details',
+    'payment_url', 'return_amount', 'due_at', 'proof_note', 'return_status', 'return_reason', 'bank_details',
     'user_id',
     'order_number',
     'customer_name',
@@ -31,6 +31,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Order extends Model
 {
+    public const REFUND_SQL = "CASE WHEN return_status = 'Selesai' THEN return_amount ELSE 0 END";
+
+    public function netTotal(): float
+    {
+        return $this->grandTotal() - ($this->return_status === 'Selesai' ? (float) $this->return_amount : 0);
+    }
+
     public const STATUS_LABELS = [
         'pending' => 'Menunggu konfirmasi',
         'confirmed' => 'Diproses',
@@ -47,6 +54,10 @@ class Order extends Model
 
     public function statusLabel(): string
     {
+        if ($this->shipping_method === 'pickup' && $this->status === 'shipped') {
+            return 'Siap diambil';
+        }
+
         return self::STATUS_LABELS[$this->status] ?? $this->status;
     }
 

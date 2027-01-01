@@ -10,29 +10,15 @@
 
     <title>@yield('title', 'Bumalo.id | Sepatu Nyaman untuk Setiap Langkah')</title>
 
+    <link rel="preload" href="{{ asset('assets/fonts/anton.ttf') }}" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/font-awesome.css') }}">
 
     <style>
-        :root {
-            --bumalo-paper: #f6f3ee;
-            --bumalo-cream: #faf9f7;
-            --bumalo-card: #ffffff;
-            --bumalo-ink: #1e1d1a;
-            --bumalo-muted: #6f6a63;
-            --bumalo-accent: #b65c37;
-            --bumalo-accent-dark: #934525;
-            --bumalo-accent-soft: #f9ebe4;
-            --bumalo-border: #e8e1d8;
-            --bumalo-success: #1f7a4c;
-            --bumalo-danger: #b5382a;
-        }
-
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
             margin: 0;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bumalo-cream);
             color: var(--bumalo-ink);
             -webkit-font-smoothing: antialiased;
@@ -52,7 +38,7 @@
         .promo-bar strong { color: #f4b393; font-weight: 700; }
         .promo-bar a { color: #fff; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; font-weight: 600; }
 
-        /* Sticky Glassmorphic Navbar */
+        /* Store navigation */
         .bumalo-header {
             position: sticky;
             top: 0;
@@ -603,15 +589,6 @@
             padding: 64px 0 32px;
             margin-top: 0;
         }
-        .bumalo-footer-brand {
-            color: #fff;
-            font-size: 21px;
-            font-weight: 800;
-            letter-spacing: .04em;
-            display: inline-block;
-            margin-bottom: 12px;
-        }
-        .bumalo-footer-brand span { color: var(--bumalo-accent); }
         .bumalo-footer h4 {
             color: #fff;
             font-size: 14px;
@@ -683,12 +660,16 @@
         }
     </style>
     @stack('styles')
-<link rel="stylesheet" href="{{ asset('assets/css/studio.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/studio.css') }}">
 </head>
 
 <body>
     <div class="promo-bar">
-        Gratis ambil di toko Pekanbaru &nbsp; / &nbsp; <a href="{{ route('promo') }}">Lihat promo →</a>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <path d="M3 10v11h18V10M2 9l2-6h16l2 6a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9ZM9 21v-6h6v6"/>
+        </svg>
+        Gratis ambil di toko Pekanbaru
+        <a href="{{ route('promo') }}">Lihat Promo</a>
     </div>
 
     <header class="bumalo-header" id="bumalo-header">
@@ -699,7 +680,6 @@
                 </a>
 
                 <ul class="bumalo-nav-links">
-                    <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a></li>
                     <li class="bumalo-has-dropdown">
                         <a href="{{ route('products') }}" class="{{ request()->routeIs('products*') ? 'active' : '' }}">
                             Katalog <i class="fa fa-angle-down" aria-hidden="true"></i>
@@ -709,43 +689,55 @@
                             @foreach($storeCategories as $sectionName)
                                 <li><a href="{{ route('products',['category'=>$sectionName]) }}">{{ $sectionName }}</a></li>
                             @endforeach
+                            <li><a href="{{ route('products',['sort'=>'bestseller']) }}">Terlaris</a></li>
+                            <li><a href="{{ route('products',['flash'=>1]) }}">Flash Sale</a></li>
+                            <li><a href="{{ route('comparison.index') }}">Bandingkan Produk</a></li>
                         </ul>
                     </li>
-                    <li><a href="{{ route('promo') }}">Promo</a></li>
-                    <li><a href="{{ route('help') }}">Bantuan</a></li>
-                    <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">Tentang</a></li>
-                    <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Kontak</a></li>
+                    @foreach(['Pria', 'Wanita', 'Anak-anak'] as $sectionName)
+                        @if ($storeCategories->contains($sectionName))
+                            <li><a href="{{ route('products', ['category' => $sectionName]) }}">{{ $sectionName === 'Anak-anak' ? 'Anak' : $sectionName }}</a></li>
+                        @endif
+                    @endforeach
+                    <li><a href="{{ route('home') }}#brand">Brand</a></li>
+                    <li><a class="sale-link" href="{{ route('promo') }}">Promo</a></li>
                 </ul>
 
                 <div class="bumalo-nav-actions">
-                    <a href="{{ route('products') }}" onclick="event.preventDefault();document.getElementById('finder').showModal()" class="nav-icon-btn" aria-label="Cari produk" title="Cari produk">
+                    <form class="nav-search" action="{{ route('products') }}" role="search">
+                        <button type="submit" aria-label="Cari produk">
+                            <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>
+                            </svg>
+                        </button>
+                        <input type="search" name="q" maxlength="120" placeholder="Cari sepatu" aria-label="Cari sepatu">
+                    </form>
+                    <a href="{{ route('products') }}" onclick="event.preventDefault();document.getElementById('finder').showModal()" class="nav-icon-btn mobile-search" aria-label="Cari produk" title="Cari produk">
                         <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7"></circle>
                             <path d="m16 16 4 4"></path>
                         </svg>
                     </a>
 
-                    @auth
-                        <a href="{{ route('wishlist.index') }}" class="nav-icon-btn {{ request()->routeIs('wishlist.*') ? 'active' : '' }}" aria-label="Favorit saya" title="Favorit saya">
-                            <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
-                            </svg>
-                            <span class="nav-badge {{ ($wishlistCount ?? 0) > 0 ? '' : 'd-none' }}" data-wishlist-badge>{{ $wishlistCount ?? 0 }}</span>
-                        </a>
-                    @endauth
+                    <a href="{{ auth()->check() ? route('wishlist.index') : route('login') }}" class="nav-icon-btn {{ request()->routeIs('wishlist.*') ? 'active' : '' }}" aria-label="Favorit saya" title="Favorit saya">
+                        <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+                        </svg>
+                        <span class="nav-badge {{ ($wishlistCount ?? 0) > 0 ? '' : 'd-none' }}" data-wishlist-badge>{{ $wishlistCount ?? 0 }}</span>
+                    </a>
 
                     @php($comparisonIds = session('comparison_product_ids', []))
                     @php($comparisonCount = is_array($comparisonIds) ? count($comparisonIds) : 0)
-                    <a href="{{ route('comparison.index') }}" class="nav-icon-btn comparison-nav-btn {{ request()->routeIs('comparison.*') ? 'active' : '' }}" aria-label="Bandingkan produk" title="Bandingkan produk">
-                        <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="4" width="8" height="16" rx="1.5"></rect>
-                            <rect x="13" y="4" width="8" height="16" rx="1.5"></rect>
-                            <path d="M5.5 9h3M5.5 13h3M15.5 9h3M15.5 13h3"></path>
-                        </svg>
-                        @if ($comparisonCount > 0)
+                    @if ($comparisonCount > 0)
+                        <a href="{{ route('comparison.index') }}" class="nav-icon-btn comparison-nav-btn {{ request()->routeIs('comparison.*') ? 'active' : '' }}" aria-label="Bandingkan produk" title="Bandingkan produk">
+                            <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="8" height="16" rx="1.5"></rect>
+                                <rect x="13" y="4" width="8" height="16" rx="1.5"></rect>
+                                <path d="M5.5 9h3M5.5 13h3M15.5 9h3M15.5 13h3"></path>
+                            </svg>
                             <span class="nav-badge">{{ $comparisonCount }}</span>
-                        @endif
-                    </a>
+                        </a>
+                    @endif
 
                     @php($storeCart = session('cart', []))
                     @php($cartCount = is_array($storeCart) ? array_sum(array_map(fn ($sizes) => is_array($sizes) ? array_sum(array_map('intval', $sizes)) : 0, $storeCart)) : 0)
@@ -788,12 +780,11 @@
                             </ul>
                         </div>
                     @else
-                        <a href="{{ route('login') }}" class="nav-pill-btn primary">
+                        <a href="{{ route('login') }}" class="nav-icon-btn" title="Masuk" aria-label="Masuk">
                             <svg class="nav-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="8" r="4"></circle>
                                 <path d="M5 21a7 7 0 0 1 14 0"></path>
                             </svg>
-                            <span class="hide-mobile">Masuk</span>
                         </a>
                     @endauth
 
@@ -821,14 +812,19 @@
                 @foreach($storeCategories as $sectionName)
                     <li><a href="{{ route('products',['category'=>$sectionName]) }}">{{ $sectionName }}</a></li>
                 @endforeach
+                <li><a href="{{ route('products',['sort'=>'bestseller']) }}">Terlaris</a></li>
+                <li><a href="{{ route('products',['flash'=>1]) }}">Flash Sale</a></li>
                 <li><a href="{{ route('comparison.index') }}" class="{{ request()->routeIs('comparison.*') ? 'active' : '' }}">Bandingkan Produk ({{ $comparisonCount }})</a></li>
                 <li><a href="{{ route('cart.index') }}" class="{{ request()->routeIs('cart.*') ? 'active' : '' }}">Keranjang ({{ $cartCount }})</a></li>
                 @auth
+                    @if (auth()->user()->role === 'admin')
+                        <li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
+                    @endif
                     <li><a href="{{ route('wishlist.index') }}" class="{{ request()->routeIs('wishlist.*') ? 'active' : '' }}">Favorit Saya</a></li>
                     @if (auth()->user()->role === 'customer')
                         <li><a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">Pesanan Saya</a></li>
                         <li><a href="{{ route('account') }}">Notifikasi & Alamat</a></li>
-                                    <li><a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">Profil & Alamat</a></li>
+                        <li><a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">Profil & Alamat</a></li>
                     @endif
                 @endauth
                 <li><a href="{{ route('promo') }}">Promo</a></li>
@@ -849,7 +845,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 mb-4 mb-lg-0">
-                    <span class="bumalo-footer-brand">Bumalo<span>.id</span></span>
+                    <span class="wordmark">Bumalo<i>.id</i></span>
                     <p style="font-size: 13.5px; line-height: 1.75; max-width: 320px; margin-bottom: 16px;">
                         Butik sepatu olahraga dan gaya hidup di Pekanbaru. Setiap pasang dipilih untuk kenyamanan, daya tahan, dan tampilan yang yakin di setiap langkah.
                     </p>
@@ -871,6 +867,7 @@
                 <div class="col-lg-2 col-6 mb-4 mb-lg-0">
                     <h4>Layanan</h4>
                     <ul>
+                        <li><a href="{{ route('help') }}">Bantuan</a></li>
                         <li><a href="{{ route('about') }}">Tentang Kami</a></li>
                         <li><a href="{{ route('contact') }}">Hubungi Tim</a></li>
                         <li><a href="{{ route('cart.index') }}">Keranjang</a></li>
@@ -931,6 +928,12 @@
                 document.body.style.overflow = open ? 'hidden' : '';
             };
 
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+                    setDrawer(false);
+                    openBtn.focus();
+                }
+            });
             openBtn?.addEventListener('click', () => setDrawer(true));
             closeBtns.forEach((btn) => btn.addEventListener('click', () => setDrawer(false)));
 
@@ -998,6 +1001,7 @@
             });
         })();
     </script>
+    @include('bumalo.partials.shopping-tools')
     @stack('scripts')
 </body>
 

@@ -1,81 +1,170 @@
-:root {
-    --bumalo-ink:#101622; --bumalo-muted:#596575; --bumalo-accent:#234be7;
-    --bumalo-accent-dark:#1835aa; --bumalo-accent-soft:#e8eeff;
-    --bumalo-paper:#eff2f6; --bumalo-cream:#f8fafc; --bumalo-border:#dde3eb;
-    --blue:#2149ec; --lime:#d0ff43;
+@font-face {
+    font-family: Anton;
+    src: url('../fonts/anton.ttf') format('truetype');
+    font-display: swap;
 }
-body { font-family:"Segoe UI",Arial,sans-serif }
-body:has(.showroom) {background:white}
-@media(min-width:1200px){.container{max-width:1240px;width:94%}}
-.wordmark {font:italic 1000 35px/1 Arial,sans-serif;letter-spacing:-2.7px;color:#0d1730}
-.wordmark i {color:var(--blue)}
-.promo-bar,.bumalo-footer {background:#0b1426}
-.promo-bar a {color:var(--lime)}
-.bumalo-header {background:#fff;border-color:#edf0f4}
-.nav-pill-btn.primary,.shop-primary-button,.nav-badge {background:var(--blue);color:white}
-.nav-pill-btn.primary:hover,.shop-primary-button:hover{background:#162e9c;color:white}
-.bumalo-card {border-radius:18px;border:1px solid #e6e9f1;box-shadow:none}
-.bumalo-card-media {background:#f2f4f7;aspect-ratio:1.17}
-.bumalo-card-media img {object-fit:contain;mix-blend-mode:multiply;padding:7%}
-.bumalo-card:hover {box-shadow:0 16px 34px #0c214012;border-color:#bacafc}
-.bumalo-card-price {letter-spacing:-.04em}
+:root {
+    --bumalo-ink: #111;
+    --bumalo-muted: #626262;
+    --bumalo-accent: #191919;
+    --bumalo-accent-dark: #393939;
+    --bumalo-accent-soft: #f0f0f0;
+    --bumalo-paper: #f5f5f5;
+    --bumalo-cream: #fff;
+    --bumalo-border: #dedede;
+    --bumalo-card: #fff;
+    --bumalo-success: #1f7a4c;
+    --bumalo-danger: #b5382a;
+    --orange: #ff530d;
+    --gutter: clamp(18px, 4.6vw, 96px);
+}
+body {font-family: Arial, sans-serif}
+@media(min-width:1200px){.container{max-width:1320px;width:94%}}
+.bumalo-header .container,.showroom .container,.bumalo-footer .container,.catalog-hero .container,.catalog-body .container {
+    width:100%; max-width:1920px; padding-inline:var(--gutter)
+}
+.promo-bar {display:flex;align-items:center;justify-content:center;gap:9px;background:#0c0c0c;color:white;min-height:34px}
+.promo-bar a {margin-left:4px}
+.promo-bar a:hover {color:#ff9669}
+.bumalo-header {background:white;border-color:#eee}
+.wordmark {
+    display:inline-block; color:#0b0b0b; font:400 33px/1 Anton,Impact,sans-serif;
+    transform:skew(-11deg) scaleX(1.12);transform-origin:left;letter-spacing:-.025em;
+    text-transform:uppercase; margin-right:16px
+}
+.wordmark i {font-style:normal;color:var(--orange)}
+.bumalo-nav-links {gap:clamp(3px,.65vw,16px)}
+.bumalo-nav-links>li>a {padding:12px 10px;color:#0c0c0c;border-radius:0;font-size:15px}
+.bumalo-nav-links>li>a:hover,.bumalo-nav-links>li>a.active {background:none;box-shadow:inset 0 -2px}
+.bumalo-nav-links>li>.sale-link {color:#db3c00}
+.bumalo-dropdown {border-radius:4px;top:100%}
+.nav-icon-btn,.mobile-menu-toggle {border:none;border-radius:50%}
+.nav-button-icon {width:23px;height:23px;flex-basis:23px;stroke-width:1.8}
+.nav-search {display:flex;align-items:center;gap:8px;background:#f4f4f4;border-radius:30px;padding:0 16px;width:clamp(165px,15vw,250px);height:42px;margin-right:6px}
+.nav-search:focus-within {outline:2px solid}
+.nav-search button {border:0;padding:0;background:transparent;cursor:pointer}
+.nav-search input {width:100%;min-width:0;border:0;outline:0;background:none;font-size:14px}
+.mobile-search {display:none}
+.nav-badge {background:#db4000}
+.nav-pill-btn,.shop-primary-button,.shop-secondary-button,.rail a,.rail button,.sheet button,#finder button {border-radius:30px}
+.shop-primary-button:hover,.nav-pill-btn.primary:hover {background:#333}
+.bumalo-footer {background:#101010;--bumalo-accent:#ff7239}
+.bumalo-footer .wordmark {color:white;margin-bottom:18px}
+.bumalo-footer-newsletter button {background:white;color:#141414}
+.bumalo-footer-newsletter button:hover {background:#ddd}
+.bumalo-footer-newsletter :is(input,button) {border-radius:3px}
+.bumalo-footer h4 {text-transform:uppercase}
+#finder {width:min(94%,560px);border:0;border-radius:24px;margin:auto;padding:10px}
+#finder form {background:#f4f4f4;border-radius:28px;display:flex;align-items:center;gap:8px;padding:10px 14px}
+#finder input {background:none;border:0;width:100%;min-width:0}
+#finder::backdrop {background:#0008;backdrop-filter:blur(5px)}
+.rail a,.rail button,.sheet button,#finder button {
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 20px;
+    color:white;background:#111;border:0;cursor:pointer;font-weight:650;font-size:14px
+}
+#finder button[type=button] {background:none;color:#111;font-size:24px;padding:0 6px}
+
+/* Campaign and featured products */
+.campaign,.spotlight {position:relative;isolation:isolate;overflow:hidden}
+.campaign {background:#151515;color:white;height:max(420px,38.5vw)}
+.campaign-slide,.spotlight-item {
+    position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;
+    transition:opacity .4s ease,visibility .4s
+}
+[data-home-slide].is-active {opacity:1;visibility:visible}
+.campaign-slide img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 60%}
+.pitch {position:relative;margin-left:max(7%, (100% - 1650px) / 2);padding-bottom:8px}
+.collection-label {display:flex;align-items:center;gap:11px;text-transform:uppercase;font-weight:700;letter-spacing:.17em;font-size:clamp(11px,.9vw,15px)}
+.collection-label:before {content:"";display:block;width:33px;height:3px;background:var(--orange);transform:skew(-16deg)}
+.showroom .pitch :is(h1,h2) {
+    margin:1.45vw 0 2.15vw;font:400 clamp(72px,7.25vw,160px)/1.01 Anton,Impact,sans-serif;
+    text-transform:uppercase;letter-spacing:-.018em;transform:skew(-9deg);color:#fff
+}
+.showroom .pitch :is(h1,h2) span {color:var(--orange)}
+.explore {
+    display:inline-flex;align-items:center;justify-content:center;gap:22px;background:white;
+    border-radius:40px;color:#111;padding:14px 23px;font-size:15px;font-weight:bold
+}
+.explore:hover {background:#eee;color:#111}
+.explore svg {transition:transform .2s}
+.explore:hover svg {transform:translateX(4px)}
+.campaign-dots,.switcher {position:absolute;display:flex;gap:10px;align-items:center;bottom:5.5%}
+.switcher {right:var(--gutter)}
+.switcher button {
+    color:inherit;border:1px solid #fffc;background:#0003;border-radius:50%;
+    height:44px;width:44px;font-size:24px;line-height:1;cursor:pointer;transition:background .2s
+}
+.switcher button:hover {background:white;color:black}
+.campaign-dots {left:50%;transform:translateX(-50%);gap:7px;bottom:3.5%}
+.campaign-dots button {padding:12px 0;cursor:pointer;background:none;border:0}
+.campaign-dots button:before {content:"";display:block;width:34px;height:3px;background:#ffffff80}
+.campaign-dots [aria-pressed=true]:before {background:var(--orange)}
+.brandline {
+    display:flex;align-items:center;justify-content:safe center;gap:clamp(44px,7vw,142px);
+    padding:0 var(--gutter);overflow:auto;scrollbar-width:none;border-bottom:1px solid #e5e5e5;scroll-margin-top:78px
+}
+.brandline a {display:grid;place-items:center;height:clamp(98px,8.3vw,142px);flex:none}
+.brandline a:hover {transform:scale(1.09);color:black}
+.brandline img {width:clamp(54px,4.3vw,76px);filter:brightness(0)}
+.brandline .mark-nike,.brandline .mark-asics {width:clamp(76px,6vw,106px)}
+.brandline .mark-adidas,.brandline .mark-puma {width:clamp(47px,3.6vw,66px)}
+.brandline span {font:400 clamp(21px,1.8vw,34px)/1 Anton,sans-serif;letter-spacing:-.025em;text-transform:uppercase;transform:skew(-12deg)}
+.brandline .mark-mills {transform:skew(-12deg) scaleX(1.35)}
+.showroom .container {padding-bottom:55px}
+.collection-head,.coupon,.rail {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.collection-head,.coupon {justify-content:space-between}
+.collection-head {margin:clamp(30px,3vw,56px) 0 22px}
+.collection-head a {font-weight:600;font-size:14px;color:#101010;display:flex;align-items:center;gap:10px}
+.collection-head a span {font-size:21px}
+.collection-head a:hover {text-decoration:underline;text-underline-offset:4px}
+.showroom h2,.shop-page-heading h1,body .catalog-hero h1 {
+    font:400 clamp(30px,2.65vw,52px)/1.16 Anton,Impact,sans-serif;
+    text-transform:uppercase;letter-spacing:0;margin:0
+}
+.tiles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
+.spotlight {height:clamp(300px,31vw,530px);margin-top:50px;background:#f4f4f4}
+.spotlight-item {padding:0 7%;justify-content:space-between;gap:5%;mix-blend-mode:multiply}
+.spotlight-item:hover {color:#111}
+.spotlight-item h2 {margin:24px 0;font-size:clamp(28px,3.6vw,70px);overflow-wrap:anywhere}
+.spotlight-item img {height:100%;width:50%;object-fit:contain;flex:none}
+.spotlight-link {font-size:14px;font-weight:bold;text-decoration:underline;text-underline-offset:5px}
+.spotlight .switcher button {border-color:#111;background:white}
+.spotlight .switcher button:hover {background:#111;color:white}
+.coupon {background:#111;color:white;margin:36px 0 0;padding:30px}
+.coupon small {letter-spacing:.12em;color:#ff9361}
+.coupon a {color:#fff;text-decoration:underline}
+.coupon button {cursor:pointer;border:1px dashed white;background:transparent;padding:14px;color:white}
+.coupon h2 {margin:10px 0}
+
+/* Shared shop cards */
+.bumalo-card {min-width:0;border:0;border-radius:0}
+.bumalo-card:hover {transform:none;box-shadow:none}
+.bumalo-card-media {background:#f5f5f5;aspect-ratio:1}
+.bumalo-card-media img {object-fit:contain;mix-blend-mode:multiply}
+.bumalo-card-body {padding:16px 2px 0}
+.bumalo-badge {border-radius:0;box-shadow:none;text-transform:uppercase}
+.bumalo-wishlist-btn {border:none;background:none;color:#111;font-size:20px;box-shadow:none;top:7px;right:7px}
+.bumalo-card-title {font-size:17px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.bumalo-card-price {letter-spacing:-.025em}
 .bumalo-card-footer,.bumalo-card-sizes {flex-wrap:wrap;gap:6px}
-.bumalo-card-cta {color:var(--blue)}
-.bumalo-card-badges .bumalo-badge:not(.out,.low){background:white;color:#344258}
-.bumalo-size-chip {border-radius:6px}
-.bumalo-card-title {letter-spacing:-.025em}
-.showroom {padding-top:22px}
-.drop {display:grid;grid-template-columns:46% 54%;position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:linear-gradient(110deg,#f0f5ff 6%,#dce8ff 52%,#aac8ff)}
-.drop:before,.drop:after {content:"";position:absolute;border:1px solid #ffffffbf;width:72%;height:79%;border-radius:100%;transform:rotate(-33deg);right:-8%;top:10%;z-index:-1}
-.drop:after {width:64%;height:66%;right:-4%;top:16%;border:2px solid #ffffff8a}
-.pitch {padding:clamp(32px,4vw,64px) 0 clamp(32px,4vw,64px) 11%;align-self:center;z-index:1}
-.pitch small,.studio small,.coupon small {font-size:11px;letter-spacing:.13em;font-weight:750;color:#2241a1}
-.pitch small i {display:inline-block;width:23px;height:10px;transform:skew(-26deg);background:repeating-linear-gradient(90deg,var(--blue) 0 5px,transparent 5px 8px);margin-right:6px}
-.pitch h1 {margin:20px 0;font:800 clamp(58px,6.5vw,90px)/.98 Arial,sans-serif;letter-spacing:-.049em;color:#101c39}
-.pitch h1 span {color:var(--blue)}
-.pitch p {max-width:335px;font-size:17px;color:#405172;line-height:1.5;margin:0 0 28px}
-.explore,.rail a,.rail button,.sheet button,#finder button {display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 20px;color:white;background:var(--blue);border:0;border-radius:30px;cursor:pointer;font-weight:650;font-size:14px}
-.explore {background:#0b152d;gap:24px;padding:9px 10px 9px 21px}
-.explore span {display:grid;place-items:center;width:34px;height:34px;background:var(--lime);color:black;border-radius:50%;font-size:19px}
-.explore:hover,.rail a:hover,.sheet button:hover {color:white;background:#1431af}
-.stage {position:relative;min-height:440px}
-.sneaker {position:absolute;inset:0;display:grid;place-items:center;visibility:hidden;opacity:0;transform:translateX(14px);transition:opacity .45s,transform .45s}
-.sneaker.is-active {visibility:visible;opacity:1;transform:none}
-.sneaker img {position:absolute;width:100%;height:101%;top:-7%;left:-3%;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-7deg)}
-.sneaker {mix-blend-mode:multiply}
-.sneaker b {position:absolute;bottom:31px;left:4%;font-size:14px;max-width:55%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.switcher {position:absolute;bottom:20px;right:24px;display:flex;align-items:center;gap:6px}
-.switcher button {cursor:pointer;border:none;background:white;border-radius:100%;height:42px;width:42px;font-size:20px}
-.switcher [data-slider-to] {width:7px;height:7px;padding:0;background:#748db8}
-.switcher .is-active {background:#10275d}
-.browse,.browse-links,.collection-head,.brandline,.coupon,.rail {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.browse,.collection-head,.coupon {justify-content:space-between}
-.browse {margin:22px 0 42px}
-.browse form,#finder form {background:#f2f4f8;border-radius:28px;display:flex;align-items:center;gap:14px;padding:14px 20px;flex:1;max-width:440px}
-.browse input,#finder input {background:none;border:0;width:100%;min-width:0}
-.browse-links a,.brandline a {padding:12px 21px;border:1px solid #dfe4ec;border-radius:24px;font-size:14px;font-weight:600}
-.browse-links a:last-child {color:#c13029;background:#fff0ed;border-color:#fff0ed}
-.browse-links a:hover,.brandline a:hover {color:white;background:#101622}
-.collection-head {margin:36px 0 20px}
-.collection-head a {font-weight:600;font-size:14px;color:var(--blue)}
-.showroom h2,.studio h2,.ops h2 {font-size:clamp(24px,3vw,34px);letter-spacing:-.055em;font-weight:750;margin:0}
-.tiles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.coupon {background:#101c39;color:white;margin:36px 0;padding:30px;border-radius:20px}
-.coupon small,.coupon a {color:var(--lime)}
-.coupon button {cursor:pointer;border:1px dashed #fff;background:transparent;padding:14px;color:white;border-radius:12px}
-.brandline {justify-content:center;margin:45px 0}
+.bumalo-card-footer {border:0;padding-top:0}
+.bumalo-card-original-price {display:inline-block;margin-left:3px}
+.bumalo-card-discount {position:absolute;top:10px;left:auto;right:50px;border-radius:0;color:white;background:#c43c08}
+.bumalo-card-compare,.bumalo-size-chip {border-radius:2px}
+.bumalo-card-compare:hover:not(:disabled) {background:#f7f7f7}
+.bumalo-card-compare .nav-button-icon {width:16px;height:16px;flex-basis:16px}
+.cart-item-image {object-fit:contain!important;background:white}
 .rail {margin:15px 0 26px}
 .studio {padding-top:52px;padding-bottom:76px;min-height:70vh}
-.studio h1 {font-size:clamp(34px,5vw,60px);letter-spacing:-.065em;font-weight:800}
+.studio h1 {font:400 clamp(34px,5vw,60px)/1.1 Anton,sans-serif;text-transform:uppercase}
+.studio h2,.ops h2 {font-size:clamp(24px,3vw,34px);letter-spacing:-.055em;font-weight:750;margin:0}
 .studio h2 {margin:18px 0}
-.sheet {display:block;background:white;color:#162139;border:1px solid #dde4ef;border-radius:18px;padding:22px;margin-bottom:12px;overflow-wrap:anywhere}
+.studio small {font-size:11px;letter-spacing:.13em;font-weight:750}
+.sheet {display:block;background:white;color:#111;border:1px solid var(--bumalo-border);padding:22px;margin-bottom:12px;overflow-wrap:anywhere}
 .sheet summary {font-weight:700;cursor:pointer}
 .sheet p {margin:12px 0}
 .sheet label,.ops label{display:block;width:100%;font-weight:600}
 .sheet input,.rail input,.ops input,.ops select {padding:11px;border:1px solid #ccd4df;border-radius:10px;width:100%;margin:6px 0}
-#finder {width:min(94%,560px);border:0;border-radius:24px;margin:auto;padding:10px}
-#finder form {max-width:none}
-#finder::backdrop {background:#08112188;backdrop-filter:blur(6px)}
 .dark body {background:#0b1120!important;font-family:"Segoe UI",Arial,sans-serif}
 .dark .admin-topbar,.dark .admin-sidebar {background:#101a2f}
 .dark .card,.ops {border-radius:18px;background:#131e35;border:1px solid #263450;box-shadow:none}
@@ -97,87 +186,184 @@ body:has(.showroom) {background:white}
 .metrics {margin:24px 0}
 .metrics div {flex:1;background:#1c2d50;padding:18px;border-radius:12px;white-space:nowrap}
 .metrics strong {display:block;font-size:20px;color:#bbd4ff}
-@media(max-width:1199px){
-    .bumalo-nav-links>li>a{padding:8px}
-    .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .browse-links a{padding:11px 13px}
-}
-@media(max-width:991px){
-    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .stage{min-height:380px}
-    .browse form{max-width:none;flex-basis:100%}
-    .sneaker b{max-width:45%;font-size:12px}
-    .pitch small{letter-spacing:0}
-}
-@media(max-width:767px){
-    .drop{display:block;border-radius:20px}
-    .drop:before,.drop:after{top:49%;width:115%;height:40%}
-    .pitch{padding:26px 22px 0}
-    .pitch h1{font-size:clamp(50px,13vw,70px);margin:14px 0}
-    .pitch p{font-size:14px;margin-bottom:14px}
-    .stage{min-height:280px}
-    .switcher{right:12px;bottom:12px}
-    .sneaker b{bottom:23px;left:6%}
-    .sneaker img{left:2%}
-    .browse-links{gap:6px;flex-wrap:nowrap;overflow:auto;white-space:nowrap;padding-bottom:5px}
-    .browse-links a{padding:9px 12px;font-size:13px}
-    .browse{margin:14px 0 20px}
-    .tiles{gap:10px}
-    .tiles .bumalo-card-body{padding:11px}
-    .tiles .bumalo-card-price{font-size:14px}
-    .tiles .bumalo-card-compare{font-size:11px}
-    .wordmark{font-size:26px}
-    .bumalo-nav-actions{gap:4px}
-    .bumalo-nav-inner{gap:6px}
-    .showroom{padding-top:12px}
-    .ops-shortcuts a{font-size:12px;padding:8px 12px}
-    .admin-topbar h1{font-size:17px}
-}
-@media(max-width:400px){
-    .bumalo-nav-actions .nav-icon-btn[title="Cari produk"]{display:none}
-    .tiles .bumalo-card-badges{left:5px;top:5px}
-    .tiles .bumalo-card-badges .bumalo-badge{font-size:9px;padding:4px}
-    .tiles .bumalo-wishlist-btn{top:5px;right:5px;width:29px;height:29px}
-}
 @media print{
     .admin-topbar,.admin-sidebar,.ops .tools,.sidebar-backdrop,.rail{display:none!important}
     .dark body,.admin-main,.admin-content,.ops,.ops *{background:white!important;color:black!important;border:0;overflow:visible;padding:3px;font-size:10pt}
     .metrics div{white-space:normal}
     .ops table{white-space:normal}
 }
-@media(prefers-reduced-motion:reduce){.sneaker{transition:none}}
-@media(max-width:640px){
-    .bumalo-nav-actions .nav-pill-btn{padding:0 9px;gap:4px}
-    .bumalo-nav-actions .nav-icon-btn,.bumalo-nav-actions .mobile-menu-toggle{width:35px;height:36px}
-    .bumalo-nav-inner{height:62px}
-    .pitch h1{font-size:clamp(44px,13vw,66px)}
-    .stage{min-height:245px}
-    .switcher button:not([data-slider-to]){width:34px;height:34px}
-    .sneaker b{bottom:19px}
-    .browse-links{max-width:100%;scrollbar-width:none;gap:4px}
-    .browse-links a{padding:8px 9px;font-size:12px}
-    .sneaker b{max-width:51%}
-    .tiles .bumalo-card{min-width:0}
-    .tiles .bumalo-card-compare{white-space:normal}
-    .ops .admin-table-wrap{padding:0}
+@media(max-width:1320px){
+    .bumalo-nav-actions .hide-mobile {display:none}
 }
-@media(max-width:350px){.wordmark{font-size:22px}.bumalo-nav-actions a[title="Favorit saya"]{display:none}}
-body .catalog-hero{background:linear-gradient(115deg,#f5f8ff,#dce8ff)}
-body .catalog-pill.active,body .catalog-pill:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-body .catalog-pill{border-color:var(--bumalo-border)}
-.auth-card .auth-link,.dark .password-toggle{color:#abc3ff}
-.ops a:hover{text-decoration:underline}
-
-.ref-sticker {position:absolute;bottom:7px;left:10px;font-size:10px;color:#43516b;line-height:1.5;pointer-events:none}
-.sneaker .ref-sticker {top:12px;right:24px;left:auto;bottom:auto;font-size:12px}
-.photo-info {display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;font-size:13px;color:#526079;margin:14px 0}
-.photo-info a {color:#224bcc;text-decoration:underline}
-.bumalo-card-media img {padding:0}
-.cart-item-image {object-fit:contain!important;background:white}
-.sneaker img {transform:rotate(-12deg);height:120%;top:-16%}
-@media(max-width:575px){.ref-sticker{font-size:9px;bottom:3px}.sneaker .ref-sticker{top:4px;right:12px;font-size:10px}}
-
+@media(max-width:1199px){
+    .bumalo-nav-links>li>a {padding-inline:6px;font-size:14px}
+    .bumalo-nav-actions {gap:3px}
+    .brandline {gap:5.2vw}
+    .tiles {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1050px){
+    .bumalo-nav-links {display:none}
+    .mobile-menu-toggle {display:inline-flex}
+    .showroom .pitch :is(h1,h2) {font-size:64px;margin:18px 0 24px}
+    .campaign {height:380px}
+    .campaign-slide img {object-position:53% center}
+    .tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .brandline {gap:5vw}
+}
+@media(max-width:767px){
+    .bumalo-nav-inner {gap:4px;min-height:62px}
+    .wordmark {font-size:26px}
+    .nav-search {display:none}
+    .mobile-search {display:inline-flex}
+    .bumalo-nav-actions .nav-pill-btn {padding:0 6px;gap:4px}
+    .bumalo-nav-actions .nav-icon-btn,.bumalo-nav-actions .mobile-menu-toggle {width:36px;height:38px}
+    .promo-bar {font-size:11px;gap:6px}
+    .nav-button-icon {height:21px;width:21px;flex-basis:21px}
+    .showroom .pitch :is(h1,h2) {font-size:8.6vw}
+    .explore {font-size:13px;padding:12px 18px;gap:15px}
+    .switcher {gap:7px}
+    .switcher button {width:37px;height:37px;font-size:21px}
+    .brandline {gap:40px;scroll-margin-top:64px}
+    .brandline a {height:80px}
+    .brandline img {width:48px}
+    .brandline .mark-nike,.brandline .mark-asics {width:64px}
+    .brandline .mark-puma,.brandline .mark-adidas {width:40px}
+    .tiles {gap:24px 10px}
+    .collection-head {margin:24px 0 16px}
+    .collection-head h2 {font-size:26px}
+    .collection-head a {font-size:12px;gap:4px}
+    .bumalo-card-body {padding:12px 0 0}
+    .bumalo-card-discount {top:32px;left:6px;right:auto;margin:0;font-size:9px}
+    .bumalo-card-original-price {display:block;margin:1px 0 0}
+    .bumalo-card-footer {align-items:start;min-height:39px}
+    .bumalo-card-price,.bumalo-card-title {font-size:14px}
+    .bumalo-card-compare {font-size:11px;white-space:normal}
+    .bumalo-card-sizes {gap:3px}
+    .bumalo-size-chip {padding:3px 5px}
+    .bumalo-card-badges {left:6px;top:6px}
+    .bumalo-card-badges .bumalo-badge {font-size:9px;padding:4px}
+    .bumalo-wishlist-btn {top:3px;right:3px;width:32px;height:32px;font-size:17px}
+    .spotlight-item {padding:0 4%}
+    .spotlight-item h2 {font-size:24px}
+    .spotlight-item img {width:44%}
+    .ops-shortcuts a {font-size:12px;padding:8px 12px}
+    .admin-topbar h1 {font-size:17px}
+    .ops .admin-table-wrap {padding:0}
+}
+@media(max-width:600px){
+    .brandline {gap:clamp(26px,calc((100vw - 228px) / 3),56px)}
+    .campaign {height:clamp(470px,116vw,560px)}
+    .campaign-slide {align-items:flex-end;background:#101010}
+    .campaign-slide img {height:57%;object-position:74% 50%;mask-image:linear-gradient(black 78%,transparent)}
+    .campaign-slide:nth-child(2) img {object-position:94% 50%}
+    .pitch {margin:0 0 36px 6%;padding:0}
+    .showroom .pitch :is(h1,h2) {font-size:clamp(48px,12.5vw,66px);margin:12px 0 17px}
+    .collection-label {font-size:10px;gap:8px}
+    .collection-label:before {width:23px}
+    .campaign-dots {left:auto;transform:none;right:var(--gutter);bottom:79px;gap:5px}
+    .campaign-dots button:before {width:24px}
+    .campaign .switcher {bottom:38px}
+    .spotlight {height:400px}
+    .spotlight-item {flex-direction:column-reverse;justify-content:center;align-items:flex-start;gap:0;padding:0 6% 24px}
+    .spotlight-item img {height:54%;width:100%}
+    .spotlight-item h2 {margin:12px 0}
+    .spotlight .switcher {bottom:10px}
+    .coupon {padding:20px}
+}
 @media(max-width:390px){
-    .bumalo-logo .wordmark {font-size:23px;letter-spacing:-1.6px}
-    .bumalo-nav-actions .nav-pill-btn {padding:0 6px}
+    .bumalo-nav-actions {gap:0}
+    .bumalo-nav-actions .nav-icon-btn,.bumalo-nav-actions .mobile-menu-toggle {width:32px}
+    .bumalo-nav-actions .nav-pill-btn.primary {display:none}
+    .wordmark {font-size:23px}
+    .collection-head h2 {font-size:22px}
+    .bumalo-card-cta {font-size:11px}
+}
+@media(max-width:355px){
+    .bumalo-nav-actions a[title="Favorit saya"] {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+    html {scroll-behavior:auto}
+    [data-home-slide],.bumalo-card-media img,.explore svg {transition:none}
+}
+.ops a:hover {text-decoration:underline}
+
+/* Interactive shopping */
+.bumalo-header .nav-search {position:relative}
+.suggestions:empty,#preview p:empty,.photo-strip:empty {display:none}
+.suggestions {background:#fff;padding:12px;max-height:55vh;overflow:auto;font-size:13px;color:#111}
+.nav-search .suggestions {position:absolute;right:0;top:100%;width:360px;border:1px solid #ddd;box-shadow:0 18px 24px #0001}
+.suggestions a {display:flex;align-items:center;gap:12px;padding:6px}
+.suggestions img {width:50px;height:50px;object-fit:contain}
+.suggestions a:hover,.suggestions a:focus {background:#f2f2f2;color:black}
+.suggestions small {margin-left:auto;white-space:nowrap}
+.sport-links,.variant-options {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.sport-links a,.variant-options a {font-size:14px;font-weight:bold;padding:9px 18px;border:1px solid #ddd;border-radius:25px}
+.sport-links a:hover,.variant-options a:hover,.variant-options a[aria-current] {background:#111;color:white}
+.sport-tag {font-size:13px;font-weight:bold}
+.photo-strip {display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.photo-strip button {padding:0;background:#fff;border:1px solid #eee;cursor:pointer;width:13%}
+.photo-strip button[aria-pressed=true] {border-color:#111}
+.photo-strip img {width:100%;aspect-ratio:1;object-fit:contain}
+.quick-open {position:absolute;bottom:9px;right:9px;background:white;color:black;border:none;padding:8px 13px;font:bold 12px Arial;border-radius:24px;cursor:pointer}
+.quick-open:hover {background:black;color:white}
+.sale-time {display:block;font-weight:bold;font-size:13px;color:#b23400;margin:0 0 10px;font-variant-numeric:tabular-nums}
+#preview {color:#111;padding:26px;max-height:90dvh;width:min(92%,720px);border:none;margin:auto}
+#preview::backdrop {background:#0008}
+.preview-close {position:absolute;right:5px;top:3px;z-index:2;width:38px;border:none;background:none;font-size:26px;cursor:pointer}
+.preview-grid:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+#preview .detail-gallery {position:static}
+#preview .detail-photo img {width:100%;aspect-ratio:1;object-fit:contain;background:#f5f5f5}
+#preview h2 {font:400 30px/1.2 Anton,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+#preview label {display:block;margin:18px 0;font-size:14px}
+#preview select {display:block;margin-top:5px;padding:10px;width:100%;border:1px solid #ddd;background:white}
+#preview button:disabled {opacity:.45}
+@media(max-width:767px){
+    .quick-open {padding:6px 9px;right:4px;bottom:4px}
+    .quick-open span {display:none}
+    .sport-links {gap:6px}
+    .sport-links a {padding:7px 10px;font-size:12px}
+    .preview-grid:not([hidden]) {grid-template-columns:1fr;gap:10px}
+    #preview .detail-photo img {height:25vh}
+    #preview h2 {font-size:24px}
+}
+
+.brand-title {display:flex;align-items:center;gap:22px}
+.brand-title img {width:80px;height:64px;object-fit:contain;filter:brightness(0)}
+.showroom .sport-links {margin:30px 0 0;justify-content:center}
+.campaign .pitch {max-width:39%}
+.campaign .pitch :is(h1,h2) {overflow-wrap:anywhere}
+#preview .detail-photo {background:#f5f5f5}
+#preview .detail-photo img {mix-blend-mode:multiply;background:white}
+@media(max-width:600px){
+    .campaign .pitch {max-width:70%}
+    .campaign .explore {max-width:68vw}
+    .showroom .sport-links {justify-content:flex-start;overflow:auto;flex-wrap:nowrap;margin-top:15px;scrollbar-width:none;white-space:nowrap}
+}
+
+/* Product and order summaries */
+#preview .preview-description {color:#555;font-size:14px;line-height:1.55;margin:12px 0;overflow-wrap:anywhere}
+.order-product {display:flex;align-items:center;gap:14px;min-width:0;margin-top:14px;overflow-wrap:anywhere;color:var(--bumalo-ink)}
+.order-product img {object-fit:contain;background:#f4f4f4;border-radius:8px;flex:none}
+.order-product p {margin:4px 0 0;font-size:13px;color:var(--bumalo-muted)}
+.order-detail-line .order-product {margin:0}
+.order-detail-card,.order-detail-head,.shop-page-heading,.shop-page .rail {min-width:0;overflow-wrap:anywhere}
+.order-detail-line>span:last-child {white-space:nowrap}
+@media(max-width:575px) {
+    .order-product img {width:62px;height:62px}
+    .order-product {gap:12px;font-size:14px}
+    body:not(.dark) .pagination {flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
+    body:not(.dark) .pagination .page-link {display:grid;place-items:center;padding:5px;min-width:30px;height:36px;margin:0;border-radius:5px;font-size:13px}
+    .catalog-body nav[role=navigation] {max-width:100%}
+    #preview .preview-description {font-size:13px;line-height:1.45}
+}
+
+.order-event span {display:block;font-size:13px;color:var(--bumalo-muted);margin-top:3px}
+.order-event p {margin:12px 0 0;font-size:14px}
+.order-event:hover {border-color:#777}
+@media(max-width:575px) {
+    .order-tools {gap:6px}
+    .order-tools a,.order-tools button {font-size:12px;padding:10px 12px;gap:4px}
+    .order-tools details {min-width:0}
+    .pagination:has(.page-item:nth-child(8)) .page-item:not(:first-child,:last-child,:nth-child(2),:nth-last-child(2),.active,:has(+ .active),.active + .page-item) {display:none}
+    .dark .admin-pagination .pagination .page-link {min-width:30px;padding-inline:5px}
 }

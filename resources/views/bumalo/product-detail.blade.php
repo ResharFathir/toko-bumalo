@@ -14,12 +14,9 @@
         .detail-gallery { position: sticky; top: 96px; }
         .detail-photo {
             overflow: hidden;
-            border-radius: 20px;
-            border: 1px solid var(--bumalo-border);
-            background: #fff;
-            box-shadow: 0 18px 46px rgba(30, 29, 26, .08);
+            background: var(--bumalo-paper);
         }
-        .detail-photo img { display: block; width: 100%; aspect-ratio: 1 / 0.96; object-fit: contain; transition: transform .4s ease; }
+        .detail-photo img { mix-blend-mode: multiply; display: block; width: 100%; aspect-ratio: 1 / 0.96; object-fit: contain; transition: transform .4s ease; }
         .detail-photo:hover img { transform: scale(1.04); }
 
         .detail-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; color: var(--bumalo-muted); font-size: 13px; }
@@ -32,18 +29,18 @@
             font-size: 12px; font-weight: 700; color: #7e520a;
         }
         .detail-rating-pill i { color: #e29524; }
-        .detail-title { margin: 0 0 10px; font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
+        .detail-title { margin: 0 0 10px; font: 400 clamp(30px, 3.6vw, 44px)/1.16 Anton, sans-serif; text-transform: uppercase; }
         .detail-price { font-size: 26px; font-weight: 800; color: var(--bumalo-accent); margin-bottom: 18px; display: block; }
         .detail-desc { color: var(--bumalo-muted); font-size: 14.5px; line-height: 1.8; margin-bottom: 22px; white-space: pre-line; }
 
         .detail-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
         .detail-badge-chip {
             display: inline-flex; align-items: center; gap: 6px;
-            padding: 7px 12px; border-radius: 10px; border: 1px solid var(--bumalo-border); background: #fff;
+            padding: 7px 12px; border-radius: 3px; border: 1px solid var(--bumalo-border); background: #fff;
             font-size: 12px; font-weight: 600; color: #4c4842;
         }
 
-        .detail-form-box { padding: 24px; border-radius: 18px; border: 1px solid var(--bumalo-border); background: #fff; }
+        .detail-form-box { padding: 24px; border-radius: 3px; border: 1px solid var(--bumalo-border); background: #fff; }
         .size-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
         .size-header label { font-size: 13px; font-weight: 700; margin: 0; }
         .size-guide-btn {
@@ -83,7 +80,7 @@
         .detail-sub-actions { display: flex; gap: 10px; margin-top: 12px; }
         .detail-outline-btn {
             flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-            height: 42px; border-radius: 10px; border: 1px solid var(--bumalo-border); background: #fff;
+            height: 42px; border-radius: 3px; border: 1px solid var(--bumalo-border); background: #fff;
             font-size: 12.5px; font-weight: 700; color: var(--bumalo-ink); cursor: pointer;
         }
         .detail-outline-btn:hover { border-color: var(--bumalo-accent); color: var(--bumalo-accent); }
@@ -140,11 +137,11 @@
                     <div class="detail-photo">
                         <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
                     </div>
-                    @if($photo = $product->catalogPhoto())
-                        <div class="photo-info">
-                            <b>{{ $photo['reference'] ? 'Foto referensi' : 'Foto produk' }}</b>
-                            <span>{{ $photo['model'] }}</span>
-                            <a href="{{ $photo['source'] }}" target="_blank" rel="noopener noreferrer">Sumber foto ↗</a>
+                    @if($product->gallery)
+                        <div class="photo-strip">
+                            @foreach($product->galleryUrls() as $url)
+                                <button type="button" aria-pressed="{{ $loop->first?'true':'false' }}" aria-label="Gambar {{ $loop->iteration }}"><img src="{{ $url }}" alt=""></button>
+                            @endforeach
                         </div>
                     @endif
                 </div>
@@ -159,15 +156,24 @@
                         @endif
                     </div>
 
+                    @if($product->sport)<a class="sport-tag" href="{{ route('products',['sport'=>$product->sport]) }}">{{ $product->sport }} ↗</a>@endif
                     <h1 id="product-name" class="detail-title">{{ $product->name }}</h1>
                     <div class="d-flex flex-wrap align-items-baseline" style="gap: 10px;">
-                        <span class="detail-price">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</span>
+                        <span class="detail-price">Rp {{ number_format((float) $product->sellingPrice(), 0, ',', '.') }}</span>
                         @if ($product->isDiscounted())
-                            <del class="text-muted" style="font-size: 15px;">Rp {{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</del>
+                            <del class="text-muted" style="font-size: 15px;">Rp {{ number_format((float) $product->originalPrice(), 0, ',', '.') }}</del>
                             <span class="badge badge-danger">Diskon {{ $product->discountPercentage() }}%</span>
                         @endif
                     </div>
 
+                    @if($product->flashActive())<span class="sale-time" data-deadline="{{ $product->flash_end->timestamp }}">Flash Sale</span>@endif
+                    @if($variants->isNotEmpty())
+                        <div class="variant-options"><b>Warna</b>
+                            @foreach($variants as $variant)
+                                <a href="{{ route('products.show',$variant) }}" @if($variant->is($product)) aria-current="page" @endif>{{ $variant->color }}{{ $variant->stock ? '' : ' · Habis' }}</a>
+                            @endforeach
+                        </div>
+                    @endif
                     <p class="detail-desc">{{ $product->description ?: 'Sepatu pilihan Bumalo.id untuk kenyamanan dan performa di setiap langkahmu.' }}</p>
 
                     <div class="detail-badges">
@@ -311,7 +317,7 @@
                                         @endfor
                                     </div>
                                     <div class="form-group mb-3">
-                                        <textarea name="comment" rows="3" class="form-control" style="border-radius: 10px; font-size: 13px;" placeholder="Ceritakan kenyamanan, ukuran, atau kualitas bahan..." maxlength="1000">{{ old('comment', $userReview?->comment) }}</textarea>
+                                        <textarea name="comment" rows="3" class="form-control" style="border-radius: 3px; font-size: 13px;" placeholder="Ceritakan kenyamanan, ukuran, atau kualitas bahan..." maxlength="1000">{{ old('comment', $userReview?->comment) }}</textarea>
                                     </div>
                                     <button type="submit" class="shop-primary-button" style="min-height: 42px;">
                                         {{ $userReview ? 'Simpan Perubahan Ulasan' : 'Kirim Ulasan' }}
@@ -380,7 +386,7 @@
     <!-- Size Chart Modal -->
     <div class="modal fade" id="sizeGuideModal" tabindex="-1" role="dialog" aria-labelledby="sizeGuideModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content" style="border-radius: 18px; border: 0; overflow: hidden;">
+            <div class="modal-content" style="border-radius: 3px; border: 0; overflow: hidden;">
                 <div class="modal-header" style="background: var(--bumalo-paper); border-bottom: 1px solid var(--bumalo-border);">
                     <h5 class="modal-title font-weight-bold" id="sizeGuideModalLabel">Panduan Ukuran Sepatu (EU)</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">

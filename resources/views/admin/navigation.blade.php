@@ -10,7 +10,8 @@
             ['stok','cubes','Stok & katalog'],
             ['stock-alerts','bell-o','Permintaan stok'],
             ['vouchers','ticket','Voucher'],
-            ['home-slides','picture-o','Slider beranda'],
+            ['banners','picture-o','Banner utama'],
+            ['home-slides','star-o','Produk pilihan'],
         ],
         'Pelanggan' => [
             ['pelanggan','users','Akun pelanggan'],

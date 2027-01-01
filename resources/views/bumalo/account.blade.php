@@ -23,7 +23,11 @@
         @endif
         <h2>Notifikasi pesanan</h2>
         @forelse($events as $event)
-            <a class="sheet" href="{{ route('orders.show',$event->order_id) }}"><small>{{ $event->order_number }} · {{ $event->created_at }}</small><br>{{ $event->message }}</a>
+            <a class="sheet order-event" href="{{ route('orders.show',$event->order_id) }}">
+                <strong>{{ $event->order_number }}</strong>
+                <span>{{ \Illuminate\Support\Carbon::parse($event->created_at)->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</span>
+                <p>{{ $event->message }}</p>
+            </a>
         @empty
             <p>Perubahan status pesanan akan muncul di sini.</p>
         @endforelse

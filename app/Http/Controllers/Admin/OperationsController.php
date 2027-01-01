@@ -36,14 +36,14 @@ class OperationsController extends Controller
                 return response()->streamDownload(function () use ($query) {
                     $file = fopen('php://output', 'w');
                     fwrite($file, "\xEF\xBB\xBF");
-                    fputcsv($file, ['Tanggal', 'Pesanan', 'Subtotal', 'Diskon', 'Ongkir', 'Total'], ';', '"', '');
+                    fputcsv($file, ['Tanggal', 'Pesanan', 'Subtotal', 'Diskon', 'Ongkir', 'Retur', 'Total bersih'], ';', '"', '');
                     foreach ($query->cursor() as $o) {
-                        fputcsv($file, [$o->created_at, $o->order_number, $o->subtotal, $o->discount_amount, $o->shipping_cost, $o->total], ';', '"', '');
+                        fputcsv($file, [$o->created_at, $o->order_number, $o->subtotal, $o->discount_amount, $o->shipping_cost, $o->return_status === 'Selesai' ? $o->return_amount : 0, $o->netTotal()], ';', '"', '');
                     }
                     fclose($file);
                 }, "bumalo-$from-$to.csv", ['Content-Type' => 'text/csv']);
             }
-            $data += compact('from', 'to') + ['total' => $query->sum('total'), 'discount' => $query->sum('discount_amount'), 'shipping' => $query->sum('shipping_cost'), 'rows' => $query->get()];
+            $data += compact('from', 'to') + ['total' => $query->sum(DB::raw('total - '.Order::REFUND_SQL)), 'discount' => $query->sum('discount_amount'), 'shipping' => $query->sum('shipping_cost'), 'rows' => $query->get()];
         } elseif ($page === 'pengaturan') {
             $data['settings'] = Store::settings();
         } else {
@@ -76,6 +76,18 @@ class OperationsController extends Controller
     public function settings(Request $request): RedirectResponse
     {
         $data = $request->validate(['bank' => 'required|string|max:150', 'local' => 'required|integer|between:0,1000000', 'regular' => 'required|integer|between:0,1000000', 'hours' => 'required|integer|between:1,168']);
+        if ($request->has('shipping_zones')) {
+            $request->validate(['shipping_zones' => 'nullable|string|max:4000']);
+            $zones = [];
+            foreach (preg_split('/\R/', trim((string) $request->input('shipping_zones')), -1, PREG_SPLIT_NO_EMPTY) as $line) {
+                if (! preg_match('/^([1-9]\d{0,4})\s*=\s*(\d{1,7})$/', trim($line), $matches) || (int) $matches[2] > 1000000) {
+                    return back()->withInput()->withErrors(['shipping_zones' => 'Gunakan satu awalan kode pos dan tarif per baris, misalnya 28=25000.']);
+                }
+                $zones[$matches[1]] = (int) $matches[2];
+            }
+            krsort($zones, SORT_NUMERIC);
+            $data['shipping_zones'] = json_encode($zones);
+        }
         DB::table('store_settings')->updateOrInsert(['id' => 1], $data);
         Store::log('Pengaturan toko diperbarui.');
 
@@ -124,7 +136,9 @@ class OperationsController extends Controller
                     abort_unless($o->return_status === 'Diajukan' && $o->status === 'completed' && $o->payment_status === 'paid', 422);
                     if ($data['action'] === 'accept') {
                         Store::release($o, true);
-                        $o->update(['return_status' => 'Selesai', 'payment_status' => 'refunded']);
+                        $count = $o->items->sum('return_qty');
+                        $full = ! $count || $count === $o->items->sum('quantity');
+                        $o->update(['return_status' => 'Selesai', 'payment_status' => $full ? 'refunded' : 'paid', 'return_amount' => $full ? $o->grandTotal() : $o->return_amount]);
                         $message = 'Barang kembali dan refund dikonfirmasi admin.';
                     } else {
                         $o->update(['return_status' => 'Ditolak']);

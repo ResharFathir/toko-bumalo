@@ -22,7 +22,12 @@ class Store
     // Caller holds the order lock inside the transaction.
     public static function release(Order $order, bool $return = false): void
     {
+        $partial = $return && $order->items->sum('return_qty') > 0;
         foreach ($order->items as $item) {
+            $quantity = $partial ? $item->return_qty : $item->quantity;
+            if (! $quantity) {
+                continue;
+            }
             $product = Product::lockForUpdate()->find($item->product_id);
             if (! $product) {
                 continue;
@@ -32,9 +37,10 @@ class Store
             if ($stock->wasRecentlyCreated) {
                 $product->update(['sizes' => array_values(array_unique([...($product->sizes ?? []), $item->size]))]);
             }
-            $stock->increment('stock', $item->quantity);
-            $product->increment('stock', $item->quantity);
-            self::log("Stok masuk • {$product->name} EU {$item->size} +{$item->quantity} • {$order->order_number}", null, 'Sistem');
+            $stock->increment('stock', $quantity);
+            $product->increment('stock', $quantity);
+            DB::afterCommit(fn () => app(RestockNotifier::class)->send($product->id));
+            self::log("Stok masuk • {$product->name} EU {$item->size} +{$quantity} • {$order->order_number}", null, 'Sistem');
         }
         if (! $return && $order->voucher_code) {
             Voucher::where('code', $order->voucher_code)->where('used_count', '>', 0)->decrement('used_count');
@@ -43,7 +49,7 @@ class Store
 
     public static function expire(): void
     {
-        $due = Order::where('due_at', '<=', now())->where('status', 'pending')->whereIn('payment_method', ['manual_transfer', 'demo'])->where('payment_status', 'pending')->whereNull('payment_proof');
+        $due = Order::where('due_at', '<=', now())->where('status', 'pending')->whereIn('payment_method', ['manual_transfer', 'demo', 'midtrans'])->where('payment_status', 'pending')->whereNull('payment_proof');
         foreach ($due->pluck('id') as $id) {
             DB::transaction(function () use ($due, $id) {
                 $order = (clone $due)->lockForUpdate()->find($id);

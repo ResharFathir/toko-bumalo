@@ -19,7 +19,7 @@
                         <tr>
                             <td>
                                 <div class="product-primary">
-                                    <img class="product-thumb" src="{{ $slide->product->imageUrl() }}" alt="{{ $slide->product->name }}">@if($slide->product->isReferencePhoto())<small>Foto referensi</small>@endif
+                                    <img class="product-thumb" src="{{ $slide->product->imageUrl() }}" alt="{{ $slide->product->name }}">
                                     <div><p class="font-medium text-default">{{ $slide->product->name }}</p><p class="text-xs text-subtle">{{ $slide->product->brand }} · {{ $slide->product->category }}</p></div>
                                 </div>
                             </td>

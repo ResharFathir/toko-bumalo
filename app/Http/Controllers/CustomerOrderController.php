@@ -26,7 +26,7 @@ class CustomerOrderController extends Controller
         return view('bumalo.orders.index', [
             'orders' => $request->user()
                 ->orders()
-                ->with('items')
+                ->with('items.product')
                 ->when($status, fn ($query) => $query->where('status', $status))
                 ->latest()
                 ->paginate(10)
@@ -40,7 +40,7 @@ class CustomerOrderController extends Controller
         abort_unless($request->user()?->role === 'customer' && $order->user_id === $request->user()->id, 404);
 
         return view('bumalo.orders.show', [
-            'order' => $order->load('items'),
+            'order' => $order->load('items.product'),
             'shippingLabel' => $shippingService->label($order->shipping_method),
         ]);
     }

@@ -89,7 +89,7 @@ class OrderController extends Controller
             $unpaid = $lockedOrder->payment_status !== 'paid';
             $processing = ! in_array($newStatus, ['pending', 'cancelled'], true);
             $requiresProof = $lockedOrder->payment_method === 'manual_transfer';
-            $invalidDemo = $lockedOrder->payment_method === 'demo' && $unpaid && ($payment === 'paid' || $processing);
+            $invalidDemo = in_array($lockedOrder->payment_method, ['demo', 'midtrans'], true) && $unpaid && ($payment === 'paid' || $processing);
             $invalidTransfer = $requiresProof && (($payment === 'paid' && ! $lockedOrder->payment_proof && $unpaid) || ($processing && $payment !== 'paid'));
             $invalidRefund = $lockedOrder->payment_status === 'refunded' || $payment === 'refunded';
             if ($invalidDemo || $invalidTransfer || $invalidRefund || ((! $unpaid || $newStatus === 'completed') && $payment !== 'paid')) {

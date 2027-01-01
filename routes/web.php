@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HomeSlideController as AdminHomeSlideController;
@@ -17,6 +18,7 @@ use App\Http\Controllers\CustomerOrderController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductComparisonController;
 use App\Http\Controllers\ProductDetailController;
 use App\Http\Controllers\ProfileController;
@@ -25,6 +27,12 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\StockAlertController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
+
+Route::post('/payments/midtrans/notification', [PaymentController::class, 'notification'])->middleware('throttle:60,1')->name('payments.notification');
+Route::middleware(['auth', 'throttle:12,1'])->group(function () {
+    Route::post('/orders/{order}/pay', [PaymentController::class, 'start'])->name('payments.start');
+    Route::post('/orders/{order}/check', [PaymentController::class, 'check'])->name('payments.check');
+});
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -39,7 +47,10 @@ Route::get('/contact', function () {
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1')->name('contact.store');
 Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('throttle:10,1')->name('newsletter.store');
 
+Route::get('/brand/{brand}', [CatalogController::class, 'brand'])->name('brand.show');
+Route::get('/cari', [CatalogController::class, 'suggestions'])->middleware('throttle:90,1')->name('suggestions');
 Route::get('/products', [CatalogController::class, 'index'])->name('products');
+Route::get('/products/{product}/preview', [ProductDetailController::class, 'preview'])->name('products.preview');
 Route::get('/products/{product}', [ProductDetailController::class, 'show'])->name('products.show');
 Route::get('/compare', [ProductComparisonController::class, 'index'])->name('comparison.index');
 Route::post('/compare/{product}', [ProductComparisonController::class, 'store'])->name('comparison.store');
@@ -87,6 +98,11 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('/banners', [BannerController::class, 'index'])->name('banners.index');
+    Route::post('/banners/{banner?}', [BannerController::class, 'save'])->whereNumber('banner')->name('banners.save');
+    Route::delete('/banners/{banner}', [BannerController::class, 'destroy'])->whereNumber('banner')->name('banners.destroy');
+    Route::post('/products/assign-sport', [AdminProductController::class, 'assignSport'])->name('products.assign-sport');
+    Route::post('/photos', [AdminProductController::class, 'photos'])->name('products.photos');
     Route::resource('products', AdminProductController::class)->except('show');
     Route::resource('home-slides', AdminHomeSlideController::class)->except('show');
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
@@ -142,5 +158,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 });
 
 Route::post('/admin/pemulihan/{user}', [RecoveryController::class, 'issue'])->middleware(['auth', 'admin', 'throttle:10,1'])->name('admin.recovery');
+Route::post('/pemulihan/email', [RecoveryController::class, 'email'])->middleware('throttle:5,1')->name('recovery.email');
+Route::view('/pemulihan/{token}', 'auth.recovery')->name('password.reset');
 Route::view('/pemulihan', 'auth.recovery')->name('recovery');
 Route::post('/pemulihan', [RecoveryController::class, 'reset'])->middleware('throttle:6,1')->name('recovery.reset');

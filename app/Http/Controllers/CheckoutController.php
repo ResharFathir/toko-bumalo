@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -26,7 +27,8 @@ class CheckoutController extends Controller
     ): View|RedirectResponse {
         abort_unless($request->user()?->role === 'customer', 403);
 
-        $cart = $request->session()->get('cart', []);
+        $direct = $request->boolean('direct');
+        $cart = $request->session()->get($direct ? 'direct_cart' : 'cart', []);
         $cart = is_array($cart) ? $cart : [];
         $items = $cartService->items($cart);
 
@@ -42,23 +44,23 @@ class CheckoutController extends Controller
         foreach ($items as $item) {
             $checkoutSnapshot[$item['product']->id][$item['size']] = [
                 'quantity' => $item['quantity'],
-                'unit_price' => (string) $item['product']->price,
+                'unit_price' => (string) $item['product']->sellingPrice(),
             ];
         }
-        $request->session()->put('checkout_snapshot', $checkoutSnapshot);
+        $request->session()->put($direct ? 'direct_snapshot' : 'checkout_snapshot', $checkoutSnapshot);
 
         $subtotal = $cartService->subtotal($items);
-        $voucherCode = $request->session()->get('applied_voucher');
+        $voucherCode = $direct ? null : $request->session()->get('applied_voucher');
         $voucherResult = $voucherService->resolve($voucherCode, $subtotal);
 
         if ($voucherCode !== null && $voucherResult['error'] !== null) {
             $request->session()->forget('applied_voucher');
         }
 
-        $request->session()->put('quote', [$voucherResult['voucher']?->code, $voucherResult['discount'], $shippingService->options()]);
+        $request->session()->put($direct ? 'direct_quote' : 'quote', [$voucherResult['voucher']?->code, (string) $voucherResult['discount'], $shippingService->quote()]);
 
         return view('bumalo.checkout', [
-            'items' => $items,
+            'methods' => PaymentController::methods(), 'direct' => $direct, 'items' => $items,
             'subtotal' => $subtotal,
             'customer' => $request->user(),
             'addresses' => DB::table('addresses')->where('user_id', $request->user()->id)->get(),
@@ -77,25 +79,38 @@ class CheckoutController extends Controller
         $data = $request->validate([
             'customer_name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:25'],
-            'address' => ['required', 'string', 'max:1200'],
+            'address' => ['exclude_if:shipping_method,pickup', 'required', 'string', 'max:1200'],
+            'postal_code' => ['nullable', 'digits:5'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'shipping_method' => ['required', "in:{$shippingKeys}"],
-            'payment_method' => ['required', 'in:cod,manual_transfer,demo'],
+            'payment_method' => ['required', Rule::in(PaymentController::methods())],
             'save_profile' => ['nullable', 'boolean'],
         ]);
 
-        $cart = $request->session()->get('cart', []);
+        $direct = $request->boolean('direct');
+        $cart = $request->session()->get($direct ? 'direct_cart' : 'cart', []);
         $cart = is_array($cart) ? $cart : [];
         $items = app(CartService::class)->items($cart);
-        $checkoutSnapshot = $request->session()->get('checkout_snapshot', []);
-        $appliedVoucherCode = $request->session()->get('applied_voucher');
+        $checkoutSnapshot = $request->session()->get($direct ? 'direct_snapshot' : 'checkout_snapshot', []);
+        $appliedVoucherCode = $direct ? null : $request->session()->get('applied_voucher');
 
         if ($items === []) {
             return redirect()->route('cart.index')->withErrors(['cart' => 'Keranjang masih kosong.']);
         }
 
-        $order = DB::transaction(function () use ($request, $data, $cart, $checkoutSnapshot, $shippingService, $appliedVoucherCode): Order {
-            $shippingCost = $shippingService->cost($data['shipping_method']);
+        $order = DB::transaction(function () use ($direct, $request, $data, $cart, $checkoutSnapshot, $shippingService, $appliedVoucherCode): Order {
+            if (($request->session()->get($direct ? 'direct_quote' : 'quote')[2] ?? null) !== $shippingService->quote()) {
+                throw ValidationException::withMessages(['cart' => 'Tarif berubah. Periksa kembali checkout.']);
+            }
+            $method = $data['shipping_method'];
+            $postal = $data['postal_code'] ?? '';
+            if ($method === 'regular' && ! $postal) {
+                throw ValidationException::withMessages(['postal_code' => 'Masukkan kode pos tujuan pengiriman reguler.']);
+            }
+            if ($method === 'local' && ! str_contains(strtolower($data['address']), 'pekanbaru')) {
+                throw ValidationException::withMessages(['address' => 'Kurir lokal hanya untuk alamat di Pekanbaru. Cantumkan nama kota.']);
+            }
+            $shippingCost = $shippingService->cost($method, $postal);
             $settings = Store::settings();
             $order = Order::create([
                 'bank_details' => $settings->bank,
@@ -104,7 +119,7 @@ class CheckoutController extends Controller
                 'order_number' => 'BM-'.now()->format('ymdHis').'-'.Str::upper(Str::random(4)),
                 'customer_name' => $data['customer_name'],
                 'phone' => $data['phone'],
-                'address' => $data['address'],
+                'address' => $method === 'pickup' ? 'Ambil di toko · Jl. Durian, Pekanbaru' : $data['address'].($method === 'regular' ? ' · '.$postal : ''),
                 'notes' => $data['notes'] ?? null,
                 'shipping_method' => $data['shipping_method'],
                 'shipping_cost' => $shippingCost,
@@ -142,8 +157,9 @@ class CheckoutController extends Controller
                         throw ValidationException::withMessages(['cart' => 'Salah satu produk tidak lagi tersedia.']);
                     }
 
+                    $unitPrice = $product->sellingPrice();
                     $snapshot = $checkoutSnapshot[$productId][$size] ?? null;
-                    if (! is_array($snapshot) || (int) ($snapshot['quantity'] ?? 0) !== $quantity || ($snapshot['unit_price'] ?? null) !== (string) $product->price) {
+                    if (! is_array($snapshot) || (int) ($snapshot['quantity'] ?? 0) !== $quantity || ($snapshot['unit_price'] ?? null) !== (string) $unitPrice) {
                         throw ValidationException::withMessages(['cart' => 'Harga atau jumlah produk berubah. Periksa kembali checkout sebelum membuat pesanan.']);
                     }
 
@@ -163,15 +179,15 @@ class CheckoutController extends Controller
                     $sizeStock->decrement('stock', $quantity);
                     $product->decrement('stock', $quantity);
                     Store::log("Stok keluar • {$product->name} EU {$size} −{$quantity} • {$order->order_number}");
-                    $lineTotal = round((float) $product->price * $quantity, 2);
+                    $lineTotal = round((float) $unitPrice * $quantity, 2);
                     $subtotal += $lineTotal;
 
                     $order->items()->create([
                         'product_id' => $product->id,
-                        'product_name' => $product->name,
+                        'product_name' => $product->displayName(),
                         'brand' => $product->brand,
                         'size' => $size,
-                        'unit_price' => $product->price,
+                        'unit_price' => $unitPrice,
                         'quantity' => $quantity,
                         'line_total' => $lineTotal,
                     ]);
@@ -194,11 +210,14 @@ class CheckoutController extends Controller
                 }
             }
 
-            if ($appliedVoucherCode !== $voucherCode || $request->session()->get('quote') !== [$voucherCode, $discountAmount, $shippingService->options()]) {
+            if ($appliedVoucherCode !== $voucherCode || $request->session()->get($direct ? 'direct_quote' : 'quote') !== [$voucherCode, (string) $discountAmount, $shippingService->quote()]) {
                 throw ValidationException::withMessages(['cart' => 'Diskon atau ongkir berubah. Periksa kembali total pesanan.']);
             }
             $total = max(0.0, round($subtotal + $shippingCost - $discountAmount, 2));
 
+            if ($data['payment_method'] === 'midtrans' && ($total < 1 || floor($total) !== $total)) {
+                throw ValidationException::withMessages(['payment_method' => 'Pilih COD untuk nominal ini.']);
+            }
             $order->update([
                 'subtotal' => $subtotal,
                 'voucher_code' => $voucherCode,
@@ -207,7 +226,7 @@ class CheckoutController extends Controller
             ]);
 
             $user = $request->user();
-            if ($request->boolean('save_profile')) {
+            if ($method !== 'pickup' && $request->boolean('save_profile')) {
                 $user->update(['phone' => $data['phone'], 'address' => $data['address']]);
             }
             Store::log('Pesanan dibuat. Stok sudah dialokasikan.', $order);
@@ -215,7 +234,7 @@ class CheckoutController extends Controller
             return $order;
         });
 
-        $request->session()->forget(['cart', 'checkout_snapshot', 'applied_voucher']);
+        $request->session()->forget($direct ? ['direct_cart', 'direct_snapshot', 'direct_quote'] : ['cart', 'checkout_snapshot', 'applied_voucher', 'quote']);
 
         return redirect()->route('orders.show', $order)->with('status', 'Pesanan berhasil dibuat! Simpan nomor pesananmu untuk memantau proses pengiriman.');
     }

@@ -51,7 +51,7 @@ class CartService
                     'size' => $size,
                     'quantity' => $quantity,
                     'stock' => $stock,
-                    'line_total' => round((float) $product->price * $quantity, 2),
+                    'line_total' => round((float) $product->sellingPrice() * $quantity, 2),
                     'available' => $product->is_active && $stock >= $quantity,
                 ];
             }

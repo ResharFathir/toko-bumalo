@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Product;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreProductRequest extends FormRequest
 {
@@ -40,6 +42,17 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'sport' => ['nullable', Rule::in(Product::SPORTS)],
+            'variant_group' => 'nullable|required_with:color|string|max:80',
+            'color' => ['nullable', 'required_with:variant_group', 'string', 'max:50',
+                Rule::unique('products', 'color')->where('brand', $this->input('brand'))->where('variant_group', $this->input('variant_group'))->ignore($this->route('product'))],
+            'flash_price' => 'nullable|required_with:flash_start,flash_end|integer|min:1|lt:price',
+            'flash_start' => 'nullable|required_with:flash_price|date',
+            'flash_end' => 'nullable|required_with:flash_price|date|after:flash_start',
+            'gallery' => 'nullable|array|max:6',
+            'gallery.*' => 'required|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'remove_photos' => 'nullable|array',
+            'remove_photos.*' => 'integer|min:0',
             'name' => ['required', 'string', 'max:160'],
             'brand' => ['required', 'string', 'max:100'],
             'category' => ['required', 'string', 'max:80'],

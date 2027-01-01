@@ -22,13 +22,13 @@
         @endforeach
     </div>
     <div class="admin-table-wrap">
-        <table><thead><tr><th>Tanggal</th><th>Pesanan</th><th>Subtotal</th><th>Diskon</th><th>Ongkir</th><th>Total</th></tr></thead>
+        <table><thead><tr><th>Tanggal</th><th>Pesanan</th><th>Subtotal</th><th>Diskon</th><th>Ongkir</th><th>Retur</th><th>Total bersih</th></tr></thead>
         <tbody>
         @forelse($rows as $o)
             <tr><td>{{ $o->created_at->format('d/m/Y') }}</td><td><a href="{{ route('invoice',$o) }}">{{ $o->order_number }}</a></td>
-            @foreach([$o->subtotal,$o->discount_amount,$o->shipping_cost,$o->total] as $number)<td>{{ $rupiah($number) }}</td>@endforeach</tr>
+            @foreach([$o->subtotal,$o->discount_amount,$o->shipping_cost,$o->return_status==='Selesai'?$o->return_amount:0,$o->netTotal()] as $number)<td>{{ $rupiah($number) }}</td>@endforeach</tr>
         @empty
-            <tr><td colspan="6">Belum ada penjualan pada periode ini.</td></tr>
+            <tr><td colspan="7">Belum ada penjualan pada periode ini.</td></tr>
         @endforelse
         </tbody></table>
     </div>
@@ -36,10 +36,14 @@
     <form method="post" action="{{ route('admin.settings') }}" class="ops-settings">
         @csrf
         <h2>Pengiriman & pembayaran</h2>
-        <p>Perubahan berlaku untuk checkout berikutnya. Gunakan informasi simulasi.</p>
-        @foreach(['bank'=>'Rekening contoh','local'=>'Kurir lokal (Rp)','regular'=>'Reguler (Rp)','hours'=>'Batas pembayaran (1–168 jam)'] as $key=>$label)
+        <p>Perubahan berlaku untuk checkout berikutnya.</p>
+        @foreach(['bank'=>'Rekening toko','local'=>'Kurir lokal (Rp)','regular'=>'Reguler (Rp)','hours'=>'Batas pembayaran (1–168 jam)'] as $key=>$label)
             <label>{{ $label }}<input name="{{ $key }}" type="{{ $key==='bank'?'text':'number' }}" required value="{{ old($key,$settings->$key) }}"></label>
         @endforeach
+        <label>Tarif reguler per awalan kode pos
+            <textarea name="shipping_zones" rows="5" class="admin-textarea" placeholder="28=20000">{{ old('shipping_zones',collect(json_decode($settings->shipping_zones ?? '{}',true))->map(fn ($price,$code)=>"$code=$price")->implode("\n")) }}</textarea>
+        </label>
+        <small>Contoh 28=20000. Satu tarif per baris. Awalan paling spesifik diutamakan. Wilayah lainnya mengikuti tarif reguler.</small>
         <button>Simpan pengaturan</button>
     </form>
 @else
@@ -72,7 +76,7 @@
                 @break
             @case('stok')
                 <img src="{{ $r->imageUrl() }}" class="product-thumb" alt="">
-                <div><b>{{ $r->name }}</b> @if($r->isReferencePhoto())<small>Foto referensi</small>@endif · {{ $r->stock }} pasang<br>
+                <div><b>{{ $r->name }}</b>  · {{ $r->stock }} pasang<br>
                 @foreach($r->sizeStockOptions() as $size)<small>EU {{ $size['size'] }} ({{ $size['stock'] }}) &nbsp;</small>@endforeach</div>
                 <a href="{{ route('admin.products.edit',$r) }}">Edit stok →</a>
                 @break

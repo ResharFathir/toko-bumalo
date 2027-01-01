@@ -14,7 +14,7 @@
         .checkout-card h2 { margin: 0 0 20px; font-size: 19px; font-weight: 800; }
         .checkout-form { display: grid; gap: 18px; }
         .checkout-field { display: grid; gap: 7px; color: var(--bumalo-ink); font-size: 13px; font-weight: 700; }
-        .checkout-field input, .checkout-field textarea {
+        .checkout-field > input, .checkout-field textarea {
             width: 100%; min-height: 46px; padding: 11px 14px; border: 1px solid var(--bumalo-border);
             border-radius: 10px; background: var(--bumalo-cream); color: var(--bumalo-ink); font: inherit; font-size: 13.5px; font-weight: 500;
         }
@@ -62,6 +62,7 @@
                     <h2>Informasi Penerima & Pengiriman</h2>
                     <form id="checkout-form" class="checkout-form" method="POST" action="{{ route('checkout.store') }}">
                         @csrf
+                        @if($direct)<input type="hidden" name="direct" value="1"><p>Beli sekarang · Isi keranjang dan vouchernya tetap tersimpan.</p>@endif
                         @if($addresses->isNotEmpty())
                             <label class="checkout-field">Buku alamat
                                 <select class="form-control" onchange="const o=this.selectedOptions[0];if(this.value){for(const k of ['customer_name','phone','address'])this.form.elements[k].value=o.getAttribute('data-'+k);this.form.elements.save_profile.checked=false}">
@@ -78,10 +79,13 @@
                         <label class="checkout-field">Nomor Telepon
                             <input name="phone" value="{{ old('phone', $customer->phone) }}" maxlength="25" placeholder="Contoh: 081234567890" autocomplete="tel" inputmode="tel" required>
                         </label>
-                        <label class="checkout-field">Alamat Lengkap Pengiriman
-                            <textarea name="address" maxlength="1200" placeholder="Jalan, nomor rumah, kelurahan, kecamatan, kota..." autocomplete="street-address" required>{{ old('address', $customer->address) }}</textarea>
+                        <label class="checkout-field" id="address-field">Alamat Lengkap Pengiriman
+                            <textarea name="address" maxlength="1200" placeholder="Jalan, nomor rumah, kelurahan, kecamatan, kota..." autocomplete="street-address">{{ old('address', $customer->address) }}</textarea>
                         </label>
-                        <label class="d-inline-flex align-items-center" style="gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--bumalo-muted); cursor: pointer;">
+                        <label class="checkout-field" id="postal-field">Kode pos tujuan
+                            <input name="postal_code" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" value="{{ old('postal_code') }}" placeholder="5 digit">
+                        </label>
+                        <label id="save-address" style="gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--bumalo-muted); cursor: pointer;">
                             <input type="checkbox" name="save_profile" value="1" @checked(old("save_profile")) style="accent-color: var(--bumalo-accent);">
                             Simpan nomor telepon & alamat ini ke profil saya untuk checkout berikutnya
                         </label>
@@ -116,22 +120,33 @@
                                         </span>
                                     </span>
                                 </label>
+                                @if(in_array('manual_transfer',$methods))
                                 <label class="checkout-option-card">
                                     <span class="checkout-option-left">
                                         <input type="radio" name="payment_method" value="manual_transfer" @checked(old('payment_method') === 'manual_transfer')>
                                         <span>
                                             <strong>Transfer Bank Manual</strong>
-                                            <span>Unggah gambar contoh di halaman pesanan untuk diverifikasi admin.</span>
+                                            <span>Unggah bukti pembayaran untuk verifikasi admin.</span>
                                         </span>
                                     </span>
                                 </label>
+                                @endif
+                                @if(in_array('midtrans',$methods))
+                                <label class="checkout-option-card"><span class="checkout-option-left">
+                                    <input type="radio" name="payment_method" value="midtrans" @checked(old('payment_method')==='midtrans')>
+                                    <span><strong>Midtrans {{ config('services.midtrans.production')?'':'· Sandbox' }}</strong><span>QRIS dan virtual account sesuai opsi merchant</span></span>
+                                </span></label>
+                                @endif
+                                @if(in_array('demo',$methods))
                                 <label class="checkout-option-card"><span class="checkout-option-left">
                                     <input type="radio" name="payment_method" value="demo" @checked(old('payment_method')==='demo')>
                                     <span><strong>Simulasi pembayaran instan</strong><span>Klik bayar di halaman pesanan. Tanpa transfer uang.</span></span>
                                 </span></label>
+                                @endif
                             </div>
                             <div class="checkout-bank-info mt-1">
-                                <strong>Rekening simulasi</strong> {{ $bank }} · Jangan kirim uang asli.
+                                @if(in_array('demo',$methods))<strong>Rekening simulasi</strong> {{ $bank }} · Jangan kirim uang asli.
+                                @elseif(!str_contains(strtolower($bank),'demo'))<strong>Rekening toko</strong> {{ $bank }}@endif
                             </div>
                         </div>
 
@@ -146,7 +161,7 @@
                     @foreach ($items as $item)
                         <div class="checkout-summary-item">
                             <div>
-                                <strong>{{ $item['product']->name }}</strong>
+                                <strong>{{ $item['product']->displayName() }}</strong>
                                 <small>Ukuran {{ $item['size'] }} × {{ $item['quantity'] }}</small>
                             </div>
                             <span class="font-weight-bold">Rp {{ number_format($item['line_total'], 0, ',', '.') }}</span>
@@ -192,14 +207,28 @@
             const totalEl = document.querySelector('[data-summary-total]');
             const formatRupiah = (amount) => 'Rp ' + Math.round(amount).toLocaleString('id-ID');
 
-            document.querySelectorAll('input[name="shipping_method"]').forEach((radio) => {
-                radio.addEventListener('change', () => {
-                    const cost = Number(radio.dataset.shippingCost ?? 0);
-                    const total = Math.max(0, subtotal + cost - discount);
-                    if (shippingEl) shippingEl.textContent = cost > 0 ? formatRupiah(cost) : 'Gratis';
-                    if (totalEl) totalEl.textContent = formatRupiah(total);
-                });
-            });
+            const form = document.getElementById('checkout-form');
+            const zones = @json($shippingOptions['regular']['zones']);
+            const postal = form.elements.postal_code;
+            const update = () => {
+                const radio = form.querySelector('[name=shipping_method]:checked');
+                const regular = radio.value === 'regular';
+                const pickup = radio.value === 'pickup';
+                document.getElementById('postal-field').style.display = regular ? '' : 'none';
+                document.getElementById('address-field').style.display = pickup ? 'none' : '';
+                document.getElementById('save-address').style.display = pickup ? 'none' : '';
+                postal.required = regular;
+                postal.disabled = !regular;
+                form.elements.address.required = !pickup;
+                const zone = Object.keys(zones).sort((a,b)=>b.length-a.length).find(code=>postal.value.startsWith(code));
+                const cost = regular && zone ? Number(zones[zone]) : Number(radio.dataset.shippingCost);
+                form.querySelector('[value=regular]').closest('label').querySelector('.checkout-option-price').textContent = formatRupiah(zone ? zones[zone] : @json($shippingOptions['regular']['cost']));
+                shippingEl.textContent = cost > 0 ? formatRupiah(cost) : 'Gratis';
+                totalEl.textContent = formatRupiah(Math.max(0,subtotal+cost-discount));
+            };
+            form.addEventListener('change',update);
+            postal.addEventListener('input',update);
+            update();
         })();
     </script>
 @endpush

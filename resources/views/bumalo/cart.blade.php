@@ -82,11 +82,10 @@
                         @foreach ($items as $item)
                             <article class="cart-item">
                                 <a href="{{ route('products.show', $item['product']) }}">
-                                    <img class="cart-item-image" src="{{ $item['product']->imageUrl() }}" alt="{{ $item['product']->name }}">
+                                    <img class="cart-item-image" src="{{ $item['product']->imageUrl() }}" alt="{{ $item['product']->displayName() }}">
                                 </a>
                                 <div>
-                                    <h2><a href="{{ route('products.show', $item['product']) }}">{{ $item['product']->name }}</a></h2>
-                                    @if($item['product']->isReferencePhoto())<small>Foto referensi</small>@endif
+                                    <h2><a href="{{ route('products.show', $item['product']) }}">{{ $item['product']->displayName() }}</a></h2>
                                     <p class="cart-item-meta">{{ $item['product']->brand }} · Ukuran {{ $item['size'] }} · {{ $item['stock'] }} tersedia</p>
                                     <span class="cart-item-price">Rp {{ number_format((float) $item['line_total'], 0, ',', '.') }}</span>
                                     @if (! $item['available'])
@@ -96,7 +95,7 @@
                                         @csrf @method('PATCH')
                                         <input type="hidden" name="product_id" value="{{ $item['product']->id }}">
                                         <input type="hidden" name="size" value="{{ $item['size'] }}">
-                                        <label class="sr-only" for="quantity-{{ $item['product']->id }}-{{ $loop->index }}">Jumlah {{ $item['product']->name }}</label>
+                                        <label class="sr-only" for="quantity-{{ $item['product']->id }}-{{ $loop->index }}">Jumlah {{ $item['product']->displayName() }}</label>
                                         <input id="quantity-{{ $item['product']->id }}-{{ $loop->index }}" type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="{{ max(1, $item['stock']) }}" required>
                                         <button class="cart-small-button" type="submit">Perbarui</button>
                                     </form>

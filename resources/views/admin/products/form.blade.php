@@ -34,8 +34,23 @@
             <label class="product-field">Nama produk<input class="form-control admin-input" name="name" value="{{ old('name', $product->name) }}" maxlength="160" required></label>
             <label class="product-field">Brand<input class="form-control admin-input" name="brand" value="{{ old('brand', $product->brand) }}" maxlength="100" required></label>
             <label class="product-field">Kategori<input class="form-control admin-input" list="categories" name="category" maxlength="80" value="{{ old('category',$product->category) }}" required><datalist id="categories">@foreach(\App\Models\Product::distinct()->pluck('category')->merge(['Pria','Wanita','Anak-anak','Unisex'])->unique() as $category)<option value="{{ $category }}"></option>@endforeach</datalist></label>
+            <label class="product-field">Jenis olahraga
+                <select name="sport" class="form-control admin-input"><option value="">Belum diklasifikasikan</option>
+                    @foreach(\App\Models\Product::SPORTS as $sport)
+                        <option @selected(old('sport',$product->sport)===$sport)>{{ $sport }}</option>
+                    @endforeach
+                </select>
+            </label>
+            <label class="product-field">Kode model (varian)<input class="form-control admin-input" name="variant_group" maxlength="80" placeholder="Contoh PEGASUS-40" value="{{ old('variant_group',$product->variant_group) }}"></label>
+            <label class="product-field">Warna<input class="form-control admin-input" name="color" maxlength="50" placeholder="Contoh Hitam / Putih" value="{{ old('color',$product->color) }}"></label>
+            <p class="field-wide field-help">Buat produk terpisah untuk setiap warna dengan merek dan kode model yang sama. Foto, harga dan stok masing-masing warna dikelola sendiri.</p>
             <label class="product-field">Harga (Rupiah)<input class="form-control admin-input" type="number" name="price" value="{{ old('price', $product->price) }}" min="0" step="1000" required></label>
             <label class="product-field">Harga sebelum diskon (opsional)<input class="form-control admin-input" type="number" name="compare_at_price" value="{{ old('compare_at_price', $product->compare_at_price) }}" min="0" step="1000"><span class="field-help">Isi lebih tinggi dari harga jual untuk menampilkan label diskon.</span></label>
+            <label class="product-field">Harga Flash Sale (Rp)<input type="number" class="form-control admin-input" name="flash_price" min="1" value="{{ old('flash_price',$product->flash_price) }}"></label>
+            @foreach(['flash_start'=>'Mulai','flash_end'=>'Berakhir'] as $key=>$label)
+                <label class="product-field">{{ $label }} (WIB)<input class="form-control admin-input" name="{{ $key }}" type="datetime-local" value="{{ old($key,$product->$key?->copy()->setTimezone('Asia/Jakarta')->format('Y-m-d\TH:i')) }}"></label>
+            @endforeach
+            <p class="field-help">Kosongkan harga dan kedua tanggal untuk menonaktifkan Flash Sale.</p>
             <div class="product-field field-wide">
                 <div><span>Ukuran dan stok</span><span class="field-help">Atur jumlah stok untuk setiap ukuran. Total stok produk dihitung otomatis.</span></div>
                 @if ($hasLegacyStock)
@@ -63,10 +78,15 @@
             @if($product->exists)
                 <div class="field-wide">
                     <img class="product-thumb" style="width:120px;height:100px" src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
-                    @if($product->isReferencePhoto())<p>Foto referensi · {{ $product->catalogPhoto()['model'] }}</p>@endif
                 </div>
             @endif
             <label class="product-field field-wide">Foto produk<span class="field-help">JPG, PNG, atau WebP · maksimal 4 MB</span><input class="form-control admin-input" type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+            <label class="product-field field-wide">Galeri foto (maksimal 6 foto tambahan, 4 MB per foto)
+                <input type="file" multiple name="gallery[]" class="form-control admin-input" accept="image/jpeg,image/png,image/webp">
+            </label>
+            @foreach($product->gallery ?? [] as $index=>$photo)
+                <label class="product-field"><img src="{{ asset('storage/'.$photo) }}" width="100" alt="Foto {{ $index+1 }}"><span><input type="checkbox" name="remove_photos[]" value="{{ $index }}"> Hapus saat disimpan</span></label>
+            @endforeach
             @if ($product->exists)<label class="product-field field-wide product-visible"><span><input class="form-check-input" type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active))> Tampilkan produk di katalog pelanggan</span></label>@endif
         </div>
         <div class="product-form-footer"><a href="{{ route('admin.products.index') }}" class="btn btn-subtle-neutral">Batal</a><button class="btn btn-primary" type="submit">{{ $product->exists ? 'Simpan perubahan' : 'Simpan produk' }}</button></div>

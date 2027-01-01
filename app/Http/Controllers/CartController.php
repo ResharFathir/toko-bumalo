@@ -58,7 +58,7 @@ class CartController extends Controller
         }
 
         $currentQuantity = (int) ($cart[$productId][$size] ?? 0);
-        $requestedQuantity = $currentQuantity + (int) $data['quantity'];
+        $requestedQuantity = ($request->boolean('buy_now') ? 0 : $currentQuantity) + (int) $data['quantity'];
         $availableStock = $product->availableStockForSize($size);
 
         if ($availableStock < 1 || $requestedQuantity > $availableStock) {
@@ -69,13 +69,16 @@ class CartController extends Controller
             ]);
         }
 
+        if ($request->boolean('buy_now')) {
+            $request->session()->put('direct_cart', [$productId => [$size => $requestedQuantity]]);
+            $request->session()->forget('direct_snapshot');
+
+            return redirect()->route('checkout.create', ['direct' => 1]);
+        }
+
         $cart[$productId][$size] = $requestedQuantity;
         $request->session()->put('cart', $cart);
         $request->session()->forget('checkout_snapshot');
-
-        if ($request->boolean('buy_now')) {
-            return redirect()->route('checkout.create');
-        }
 
         return redirect()->route('cart.index')->with('status', 'Produk ditambahkan ke keranjang.');
     }

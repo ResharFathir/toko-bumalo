@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'store_demo' => env('STORE_DEMO', in_array(env('APP_ENV'), ['local', 'testing'])),
+    'midtrans' => [
+        'key' => env('MIDTRANS_SERVER_KEY'),
+        'production' => env('MIDTRANS_PRODUCTION', false),
+    ],
 
     /*
     |--------------------------------------------------------------------------

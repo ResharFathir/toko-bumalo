@@ -11,6 +11,14 @@ use Illuminate\Support\Str;
 
 class RecoveryController extends Controller
 {
+    public function email(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['email' => 'required|email|max:255']);
+        Password::sendResetLink($data + ['role' => 'customer', 'blocked' => false]);
+
+        return back()->with('status', 'Jika email terdaftar dan akun aktif, tautan pemulihan akan dikirim. Periksa juga folder spam.');
+    }
+
     public function issue(User $user): RedirectResponse
     {
         abort_unless($user->role === 'customer' && ! $user->blocked, 403);

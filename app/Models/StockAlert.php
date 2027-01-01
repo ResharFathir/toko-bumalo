@@ -22,7 +22,7 @@ class StockAlert extends Model
     protected function casts(): array
     {
         return [
-            'handled_at' => 'datetime',
+            'notified_at' => 'datetime', 'handled_at' => 'datetime',
         ];
     }
 }

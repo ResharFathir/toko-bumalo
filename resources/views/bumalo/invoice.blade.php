@@ -6,7 +6,7 @@
 <button onclick="window.print()">Cetak / Simpan PDF</button>
 <h1>Bumalo.id</h1>
 <h2>Invoice · {{ $order->order_number }}</h2>
-{{ $order->created_at->format('d/m/Y H:i') }} · {{ $order->statusLabel() }} · {{ $order->paymentStatusLabel() }}
+{{ $order->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB · {{ $order->statusLabel() }} · {{ $order->paymentStatusLabel() }}
 <p><b>{{ $order->customer_name }}</b><br>{{ $order->phone }}<br>{{ $order->address }}</p>
 <table><thead><tr><th>Produk</th><th>Jumlah</th><th>Harga</th><th>Total</th></tr></thead><tbody>
 @foreach($order->items as $item)
@@ -15,5 +15,6 @@
 </tbody></table>
 <footer><p>Subtotal {{ $rp($order->subtotal) }}<br>Diskon {{ $order->voucher_code }} − {{ $rp($order->discount_amount) }}<br>Ongkir {{ $rp($order->shipping_cost) }}</p>
 <h2>Total {{ $rp($order->grandTotal()) }}</h2></footer>
-<small>Simulasi toko lokal · Dokumen latihan, tidak berlaku sebagai bukti pembayaran.</small>
+@if($order->return_status==='Selesai')<p>Refund {{ $rp($order->return_amount) }} · Total bersih {{ $rp($order->netTotal()) }}</p>@endif
+@if(config('services.store_demo') || $order->payment_method==='demo')<small>Simulasi toko lokal · Dokumen latihan, tidak berlaku sebagai bukti pembayaran.</small>@endif
 </body></html>

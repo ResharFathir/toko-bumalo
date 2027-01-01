@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\RestockNotifier;
 use App\Services\Store;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -10,3 +11,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::call(fn () => Store::expire())->everyMinute();
+
+Schedule::call(fn () => app(RestockNotifier::class)->send())->name('stock-alerts')->everyFiveMinutes()->withoutOverlapping();

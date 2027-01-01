@@ -54,7 +54,7 @@ class DashboardController extends Controller
             ->where('status', '!=', 'cancelled')
             ->where('payment_status', '!=', 'refunded')
             ->where(fn ($q) => $q->where('payment_status', 'paid')->orWhere('status', 'completed'))
-            ->sum('total');
+            ->sum(DB::raw('total - '.Order::REFUND_SQL));
 
         return view('admin.dashboard', [
             'productCount' => Product::count(),
@@ -151,7 +151,7 @@ class DashboardController extends Controller
                 ->selectRaw('DATE(created_at) as date, COUNT(*) as value')
                 ->where('role', 'customer'),
             default => DB::table('orders')
-                ->selectRaw('DATE(created_at) as date, SUM(total) as value')
+                ->selectRaw('DATE(created_at) as date, SUM(total - '.Order::REFUND_SQL.') as value')
                 ->where('status', '!=', 'cancelled')
                 ->where('payment_status', '!=', 'refunded')
                 ->where(fn ($q) => $q->where('payment_status', 'paid')->orWhere('status', 'completed')),

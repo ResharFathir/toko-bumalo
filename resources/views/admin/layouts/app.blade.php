@@ -48,7 +48,7 @@
         .admin-section-head h3 { margin: 0 0 5px !important; }
         .admin-section-head p { margin: 0; color: #aeb9e1; font-size: 13px; }
         .admin-filter-card { margin-bottom: 24px; padding: 22px; }
-        .filter-grid { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(150px, .7fr) minmax(150px, .65fr) auto auto; align-items: end; gap: 16px; }
+        .filter-grid { display: grid; grid-template-columns: minmax(240px, 1.45fr) minmax(180px, 1fr) minmax(180px, 1fr) auto; align-items: end; gap: 16px; }
         .filter-field, .product-field { display: flex; flex-direction: column; gap: 9px; color: #c5cfee; font-size: 13px; line-height: 1.45; }
         .filter-actions { display: flex; gap: 10px; }
         .admin-table-wrap { padding: 8px 24px; }
@@ -96,7 +96,7 @@
         .size-stock-row .product-field { min-width: 0; }
         .size-stock-remove { min-height: 44px; }
         .size-stock-add { align-self: flex-start; }
-        @media (max-width: 1050px) { .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filter-search { grid-column: 1 / -1; } .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 1050px) { .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filter-search, .filter-actions { grid-column: 1 / -1; } .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 680px) { .admin-content { padding: 26px 16px 44px !important; } .admin-topbar { padding: 14px 16px !important; } .admin-page-head { align-items: flex-start; flex-direction: column; } .stat-grid { grid-template-columns: 1fr; gap: 12px; } .stat-card { min-height: auto; padding: 20px; } .filter-grid, .product-form-grid { grid-template-columns: 1fr; gap: 18px; } .filter-search, .field-wide { grid-column: auto; } .size-stock-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .size-stock-remove { grid-column: 1 / -1; justify-self: end; } .admin-filter-card { padding: 16px; } .product-form-grid { padding: 22px 18px; } .product-form-footer { padding: 16px 18px; } .admin-section-head, .table-summary { align-items: flex-start; padding: 18px; } .admin-table-wrap { padding: 4px 12px; } .admin-store-link { font-size: 12px; } .admin-pagination { padding: 0 12px 14px; } .admin-content ul.pagination { gap: 4px; padding-top: 14px; } .admin-content .pagination .page-link { min-width: 34px; min-height: 34px; padding: 0 8px; font-size: 12px; } }
         @media (max-width: 680px) { .admin-topbar { gap: 10px; } .admin-topbar-left { gap: 10px; min-width: 0; } .admin-topbar-actions { gap: 8px; } .admin-dashboard-link { padding: 7px 9px; font-size: 11px; } .admin-store-link { font-size: 11px; } }
     </style>
@@ -139,9 +139,9 @@
                 </div>
                 <div class="admin-topbar-actions">
                     @if (! request()->routeIs('admin.dashboard'))
-                        <a href="{{ route('admin.dashboard') }}" class="admin-dashboard-link"><span aria-hidden="true">&larr;</span> Dashboard</a>
+                        <a href="{{ route('admin.dashboard') }}" class="admin-dashboard-link" aria-label="Dashboard"><span aria-hidden="true">&larr;</span><span class="top-link-text">Dashboard</span></a>
                     @endif
-                    <a href="{{ route('home') }}" class="admin-store-link">Lihat toko &nbsp; ↗</a>
+                    <a href="{{ route('home') }}" class="admin-store-link" aria-label="Lihat toko"><span class="top-link-text">Lihat toko &nbsp;</span><i class="fa fa-external-link" aria-hidden="true"></i></a>
                 </div>
             </header>
             <div class="admin-content px-6 py-8 lg:px-10">

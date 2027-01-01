@@ -11,6 +11,9 @@ class ShippingService
     {
         $settings = Store::settings();
 
+        $zones = json_decode($settings->shipping_zones ?? '{}', true) ?: [];
+        uksort($zones, fn ($a, $b) => strlen((string) $b) <=> strlen((string) $a));
+
         return [
             'pickup' => [
                 'key' => 'pickup',
@@ -27,7 +30,7 @@ class ShippingService
                 'cost' => (float) $settings->local,
             ],
             'regular' => [
-                'key' => 'regular',
+                'key' => 'regular', 'zones' => $zones,
                 'label' => 'Ekspedisi Reguler Nasional',
                 'description' => 'Pengiriman ke seluruh Indonesia dengan resi pelacakan.',
                 'eta' => '2–5 hari kerja',
@@ -48,9 +51,24 @@ class ShippingService
         return $this->options()[$key] ?? null;
     }
 
-    public function cost(?string $key): float
+    public function cost(?string $key, string $postalCode = ''): float
     {
-        return $this->find($key)['cost'] ?? 0.0;
+        $option = $this->find($key);
+        if ($key === 'regular') {
+            foreach ($option['zones'] as $prefix => $price) {
+                if (str_starts_with($postalCode, (string) $prefix)) {
+                    return (float) $price;
+                }
+            }
+        }
+
+        return $option['cost'] ?? 0.0;
+    }
+
+    public function quote(): string
+    {
+        // Keep the comparison stable when the JSON session driver converts 0.0 to 0.
+        return json_encode($this->options(), JSON_THROW_ON_ERROR);
     }
 
     public function label(?string $key): string

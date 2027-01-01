@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Product;
+use App\Services\CatalogDescriptions;
 use Illuminate\Database\Seeder;
 
 class ComparisonProductSeeder extends Seeder
@@ -48,7 +49,7 @@ class ComparisonProductSeeder extends Seeder
                 'compare_at_price' => $number % 3 === 0 ? $price + 150000 : null,
                 'stock' => $stock,
                 'sizes' => $category['sizes'],
-                'description' => sprintf('Produk contoh %03d untuk mencoba fitur perbandingan sepatu.', $number),
+                'description' => CatalogDescriptions::forProduct($name, $brand, $category['name'], $number),
                 'image' => $category['image'],
                 'is_active' => true,
             ];

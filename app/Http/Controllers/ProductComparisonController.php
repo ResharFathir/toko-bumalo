@@ -43,7 +43,7 @@ class ProductComparisonController extends Controller
             ->unique()
             ->sortBy(fn (string $size): float => (float) $size)
             ->values();
-        $lowestPrice = $products->min(fn (Product $product): float => (float) $product->price);
+        $lowestPrice = $products->min(fn (Product $product): float => (float) $product->sellingPrice());
 
         return view('bumalo.comparison.index', [
             'products' => $products,

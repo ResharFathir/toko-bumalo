@@ -238,7 +238,7 @@
                 <tbody>
                     @forelse ($recentProducts as $product)
                         <tr>
-                            <td><a class="dash-thumb" href="{{ route('admin.products.edit',$product) }}"><img src="{{ $product->imageUrl() }}" alt=""><span>{{ $product->name }}@if($product->isReferencePhoto())<small>Foto referensi</small>@endif</span></a></td><td>{{ $product->brand }}</td><td>{{ $product->category }}</td>
+                            <td><a class="dash-thumb" href="{{ route('admin.products.edit',$product) }}"><img src="{{ $product->imageUrl() }}" alt=""><span>{{ $product->name }}</span></a></td><td>{{ $product->brand }}</td><td>{{ $product->category }}</td>
                             <td>Rp {{ number_format((float) $product->price, 0, ',', '.') }}</td><td><span class="block">{{ $product->stock }}</span></td>
                             <td><a class="text-primary no-underline" href="{{ route('admin.products.edit', $product) }}">Edit</a></td>
                         </tr>

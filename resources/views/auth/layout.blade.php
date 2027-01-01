@@ -1,43 +1,39 @@
 <!doctype html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') · Bumalo.id</title>
-    <link rel="stylesheet" href="{{ asset('dashdark/assets/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/studio.css') }}">
     <style>
-        body { min-height: 100vh; display: grid; place-items: center; padding: 36px 18px; color: #eef2ff; background: radial-gradient(ellipse at 75% 5%, rgba(113, 68, 189, .28), transparent 40%), radial-gradient(ellipse at 10% 95%, rgba(0, 194, 255, .12), transparent 36%), #080f25; }
-        .auth-card { width: min(100%, 470px); }
-        .auth-card .card { overflow: hidden; border: 1px solid rgba(169,187,236,.2); border-radius: 20px; background: rgba(15,27,58,.72); box-shadow: 0 24px 80px rgba(0,0,0,.32); backdrop-filter: blur(22px); }
-        .auth-card .card-body { padding: clamp(24px, 6vw, 38px) !important; }
-        .auth-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 26px; color: #f4f6ff; font-size: 22px; font-weight: 700; text-decoration: none; }
-        .auth-kicker { margin: 0 0 9px; color: #db7bff; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-        .auth-title { margin: 0 0 9px !important; color: #f4f6ff; font-size: 25px !important; line-height: 1.25 !important; }
-        .auth-copy { margin: 0 0 25px; color: #aeb9e1; font-size: 14px; line-height: 1.6; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; padding: 36px 20px; display: grid; place-items: center; color: var(--bumalo-ink); background: var(--bumalo-paper); }
+        .auth-card { width: min(100%, 470px); min-width: 0; }
+        .auth-brand { display: block; text-align: center; margin-bottom: 28px; color: inherit; }
+        .card-body { padding: clamp(24px, 6vw, 40px); background: white; }
+        .auth-kicker { margin: 0 0 10px; font-size: 11px; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; }
+        .auth-title { margin: 0 0 10px; font: 400 32px/1.16 Anton,sans-serif; text-transform: uppercase; }
+        .auth-copy { margin: 0 0 24px; color: var(--bumalo-muted); font-size: 14px; line-height: 1.6; }
         .auth-form { display: grid; gap: 18px; }
-        .auth-field { display: grid; gap: 8px; color: #c5cfee; font-size: 13px; font-weight: 500; }
-        .auth-input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 11px 14px !important; border: 1px solid rgba(169,187,236,.22) !important; border-radius: 10px !important; background: rgba(9,18,43,.72) !important; color: #f4f6ff !important; font: inherit; font-size: 14px; }
-        .auth-input:focus { border-color: #cb3cff !important; box-shadow: 0 0 0 3px rgba(203,60,255,.14) !important; }
-        .auth-remember { display: flex; align-items: center; gap: 9px; color: #aeb9e1; font-size: 13px; }
-        .auth-submit { min-height: 48px; margin-top: 2px; border-radius: 10px !important; font-weight: 600; }
-        .auth-alert { margin: 0 0 20px; padding: 12px 14px; border: 1px solid rgba(255,90,101,.3); border-radius: 10px; background: rgba(255,90,101,.1); color: #ff9ca3; font-size: 13px; line-height: 1.5; }
-        .auth-status { margin: 0 0 20px; padding: 12px 14px; border: 1px solid rgba(59,217,147,.28); border-radius: 10px; background: rgba(59,217,147,.1); color: #8ce6b9; font-size: 13px; line-height: 1.5; }
-        .auth-bottom { margin: 23px 0 0; color: #aeb9e1; font-size: 13px; text-align: center; line-height: 1.8; }
-        .auth-legal { margin: 18px 0 0; color: #8492b7; font-size: 12px; text-align: center; }
-        .auth-link { color: #db7bff; text-decoration: none; }
-        .auth-link:hover { text-decoration: underline; }
-        .password-field { position: relative; }
-        .password-field { display: block; width: 100%; }
-        .password-field .auth-input { padding-right: 100px !important; }
-        .password-toggle { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); border: 0; background: transparent; color: #db7bff; font: inherit; font-size: 12px; cursor: pointer; }
+        .auth-field { display: grid; gap: 8px; font-size: 13px; font-weight: bold; }
+        .auth-input { width: 100%; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid #ccc; border-radius: 3px; font-size: 16px; }
+        .auth-input:focus { outline: 2px solid #111; }
+        .auth-remember { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+        .auth-submit { cursor: pointer; min-height: 48px; border: none; border-radius: 30px; background: #111; color: white; font-weight: bold; font-size: 15px; }
+        .auth-submit:hover { background: #333; }
+        .auth-alert,.auth-status { margin: 0 0 20px; padding: 12px 14px; background: #fff0ee; color: #942c1b; font-size: 13px; line-height: 1.5; }
+        .auth-status { background: #edf9f2; color: var(--bumalo-success); }
+        .auth-bottom,.auth-legal { margin: 22px 0 0; text-align: center; font-size: 13px; line-height: 1.9; color: var(--bumalo-muted); }
+        .auth-bottom a { color: #111; font-weight: bold; text-underline-offset: 3px; }
+        .password-field { position: relative; display: block; }
+        .password-field .auth-input { padding-right: 100px; }
+        .password-toggle { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); border: 0; background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
     </style>
-<link rel="stylesheet" href="{{ asset('assets/css/studio.css') }}">
 </head>
-<body class="bg-default text-default">
+<body>
     <main class="auth-card">
         <a href="{{ route('home') }}" class="auth-brand">
-            <img src="{{ asset('dashdark/image/logo.svg') }}" alt="" width="32" height="32">
-            <span>Bumalo<span class="text-primary">.id</span></span>
+            <span class="wordmark">Bumalo<i>.id</i></span>
         </a>
         <section class="card">
             <div class="card-body">

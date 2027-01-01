@@ -29,7 +29,7 @@
                         <tr>
                             <td>{{ $stockAlert->product?->name ?? 'Produk dihapus' }}</td>
                             <td>{{ $stockAlert->size }}</td>
-                            <td>{{ $stockAlert->email }}</td>
+                            <td>{{ $stockAlert->email }} @if($stockAlert->notified_at)<br><small>Notifikasi diproses {{ $stockAlert->notified_at->format('d/m H:i') }}</small>@endif</td>
                             <td>
                                 @if ($stockAlert->handled_at)
                                     Ditindaklanjuti{{ $stockAlert->handledBy ? ' oleh '.$stockAlert->handledBy->name : '' }}

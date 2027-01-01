@@ -7,6 +7,7 @@
     <h1 class="auth-title">Selamat datang kembali</h1>
     <p class="auth-copy">Masuk untuk melihat koleksi sepatu pilihan Bumalo.</p>
 
+    @if(session('status'))<p class="auth-status">{{ session('status') }}</p>@endif
     @if ($errors->any())
         <div class="auth-alert" role="alert">{{ $errors->first() }}</div>
     @endif

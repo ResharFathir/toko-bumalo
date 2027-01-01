@@ -23,7 +23,15 @@
         .customer-order-bottom strong { color: var(--bumalo-ink); font-size: 15px; }
         .customer-order-link { color: var(--bumalo-accent); font-weight: 700; font-size: 13px; }
         .customer-orders-empty { padding: 54px 20px; border: 1px dashed #d8d0c8; border-radius: 16px; background: #fff; text-align: center; }
-        @media (max-width: 575px) { .customer-order-top, .customer-order-bottom { align-items: flex-start; flex-direction: column; } }
+        .customer-order-card { overflow-wrap: anywhere; }
+        .customer-order-top { padding-bottom:16px; border-bottom:1px solid var(--bumalo-border); flex-wrap:wrap; }
+        .customer-order-link { display:inline-flex; align-items:center; padding:10px 16px; border-radius:30px; background:#111; color:#fff; }
+        .customer-order-link:hover { background:#333; color:white; }
+        @media (max-width: 575px) {
+            .customer-order-card { padding:16px; }
+            .customer-order-bottom { align-items:stretch; flex-direction:column; }
+            .customer-order-link { justify-content:center; }
+        }
     </style>
 
     <main class="shop-page">
@@ -49,9 +57,13 @@
             @if ($orders->isEmpty())
                 <div class="customer-orders-empty">
                     <i class="fa fa-shopping-cart fa-2x mb-3" style="color: var(--bumalo-accent);"></i>
-                    <h2 class="h5 font-weight-bold">Belum ada pesanan</h2>
+                    <h2 class="h5 font-weight-bold">{{ $status ? 'Tidak ada pesanan dengan status ini' : 'Belum ada pesanan' }}</h2>
+                    @if($status)
+                        <a href="{{ route('orders.index') }}" class="customer-order-link">Lihat semua pesanan</a>
+                    @else
                     <p class="text-muted mb-4" style="font-size: 13.5px;">Produk yang kamu checkout akan tercatat rapi di sini.</p>
                     <a class="shop-primary-button" style="max-width: 220px;" href="{{ route('products') }}">Mulai Belanja</a>
+                    @endif
                 </div>
             @else
                 <div class="customer-order-list">
@@ -60,10 +72,24 @@
                             <div class="customer-order-top">
                                 <div>
                                     <p class="customer-order-number">{{ $order->order_number }}</p>
-                                    <p class="customer-order-date">{{ $order->created_at->format('d M Y, H:i') }} · {{ $order->items->sum('quantity') }} pasang sepatu</p>
+                                    <p class="customer-order-date">{{ $order->created_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB · {{ $order->items->sum('quantity') }} pasang sepatu</p>
                                 </div>
                                 <span class="customer-order-status status-{{ $order->status }}">{{ $order->statusLabel() }}</span>
                             </div>
+                            @foreach ($order->items->take(2) as $item)
+                                <div class="order-product">
+                                    @if($item->product)
+                                        <img src="{{ $item->product->imageUrl() }}" alt="" loading="lazy" width="76" height="76">
+                                    @endif
+                                    <div>
+                                        <strong>{{ $item->product_name }}</strong>
+                                        <p>EU {{ $item->size }} &middot; {{ $item->quantity }} pasang</p>
+                                    </div>
+                                </div>
+                            @endforeach
+                            @if($order->items->count() > 2)
+                                <p class="customer-order-date">+ {{ $order->items->count() - 2 }} produk lainnya</p>
+                            @endif
                             <div class="customer-order-bottom">
                                 <div>
                                     <span>Total pembayaran</span><br>
